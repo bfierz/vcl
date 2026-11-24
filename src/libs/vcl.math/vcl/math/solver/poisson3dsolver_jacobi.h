@@ -47,8 +47,8 @@ namespace Vcl::Mathematics::Solver
 	public:
 		Poisson3DJacobiCtx(Eigen::Vector3ui dim)
 		: _dim(dim)
-		, _unknowns(nullptr, dim.x() * dim.y())
-		, _rhs(nullptr, dim.x() * dim.y())
+		, _unknowns(nullptr, dim.x() * dim.y() * dim.z())
+		, _rhs(nullptr, dim.x() * dim.y() * dim.z())
 		{
 			_next.setZero(dim.x() * dim.y() * dim.z());
 			for (auto& A : _laplacian)

@@ -43,8 +43,6 @@ namespace Vcl::Mathematics::Solver::Cuda
 		const Eigen::Vector3ui& dim)
 	: ConjugateGradientsContext(ctx, queue, dim.x() * dim.y() * dim.z())
 	, _dim(dim)
-	, _unknowns(nullptr, map_t{ nullptr, 0 })
-	, _rhs(nullptr, map_t{ nullptr, 0 })
 	{
 		using namespace Vcl::Mathematics;
 
@@ -57,43 +55,30 @@ namespace Vcl::Mathematics::Solver::Cuda
 
 	Poisson3DCgCtx::~Poisson3DCgCtx()
 	{
-		if (std::get<1>(_unknowns).data() != nullptr)
-			_ownerCtx->release(std::get<0>(_unknowns));
-		if (std::get<1>(_rhs).data() != nullptr)
-			_ownerCtx->release(std::get<0>(_rhs));
+		for (auto& buf : _laplacian)
+			_ownerCtx->release(buf);
+
+		_unknowns.release(*_ownerCtx);
+		_rhs.release(*_ownerCtx);
 	}
 
 	void Poisson3DCgCtx::setData(map_t unknowns, const_map_t rhs)
 	{
-		if (std::get<1>(_unknowns).data() != nullptr)
-			_ownerCtx->release(std::get<0>(_unknowns));
-		if (std::get<1>(_rhs).data() != nullptr)
-			_ownerCtx->release(std::get<0>(_rhs));
+		_unknowns.mapHost(*_ownerCtx, unknowns.data(), size());
+		_rhs.mapHost(*_ownerCtx, rhs.data(), size());
 
-		std::get<0>(_unknowns) = static_pointer_cast<Compute::Cuda::Buffer>(_ownerCtx->createBuffer(Compute::BufferAccess::None, size() * sizeof(float)));
-		new (&std::get<1>(_unknowns)) map_t(unknowns);
-		std::get<0>(_rhs) = static_pointer_cast<Compute::Cuda::Buffer>(_ownerCtx->createBuffer(Compute::BufferAccess::None, size() * sizeof(float)));
-		new (&std::get<1>(_rhs)) const_map_t(rhs);
+		_queue->write(_unknowns.device, unknowns.data(), true);
+		_queue->write(_rhs.device, rhs.data(), true);
 
-		_queue->write(std::get<0>(_unknowns), unknowns.data(), true);
-		_queue->write(std::get<0>(_rhs), rhs.data(), true);
-
-		_devX = std::get<0>(_unknowns);
+		_devX = _unknowns.device;
 	}
 
 	void Poisson3DCgCtx::setData(ref_ptr<Compute::Cuda::Buffer> unknowns, ref_ptr<Compute::Cuda::Buffer> rhs)
 	{
-		if (std::get<1>(_unknowns).data() != nullptr)
-			_ownerCtx->release(std::get<0>(_unknowns));
-		if (std::get<1>(_rhs).data() != nullptr)
-			_ownerCtx->release(std::get<0>(_rhs));
+		_unknowns.borrowDevice(*_ownerCtx, unknowns);
+		_rhs.borrowDevice(*_ownerCtx, rhs);
 
-		std::get<0>(_unknowns) = unknowns;
-		new (&std::get<1>(_unknowns)) map_t(nullptr, 0);
-		std::get<0>(_rhs) = rhs;
-		new (&std::get<1>(_rhs)) const_map_t(nullptr, 0);
-
-		_devX = std::get<0>(_unknowns);
+		_devX = _unknowns.device;
 	}
 
 	void Poisson3DCgCtx::updatePoissonStencil(float h, float k, float o, Eigen::Map<const Eigen::Matrix<unsigned char, Eigen::Dynamic, 1>> skip)
@@ -184,8 +169,8 @@ namespace Vcl::Mathematics::Solver::Cuda
 			(float*)_laplacian[4]->devicePtr(),
 			(float*)_laplacian[5]->devicePtr(),
 			(float*)_laplacian[6]->devicePtr(),
-			(float*)std::get<0>(_rhs)->devicePtr(),
-			(float*)std::get<0>(_unknowns)->devicePtr(),
+			(float*)_rhs.device->devicePtr(),
+			(float*)_unknowns.device->devicePtr(),
 			(float*)_devResidual->devicePtr(),
 			(float*)_devDirection->devicePtr()));
 
@@ -218,8 +203,8 @@ namespace Vcl::Mathematics::Solver::Cuda
 		cuMemcpyDtoH(Az_l.data(), _laplacian[5]->devicePtr(), size * sizeof(float));
 		cuMemcpyDtoH(Az_r.data(), _laplacian[6]->devicePtr(), size * sizeof(float));
 
-		cuMemcpyDtoH(f.data(), std::get<0>(_unknowns)->devicePtr(), size * sizeof(float));
-		cuMemcpyDtoH(b.data(), std::get<0>(_rhs)->devicePtr(), size * sizeof(float));
+		cuMemcpyDtoH(f.data(), _unknowns.device->devicePtr(), size * sizeof(float));
+		cuMemcpyDtoH(b.data(), _rhs.device->devicePtr(), size * sizeof(float));
 		cuMemcpyDtoH(r.data(), _devResidual->devicePtr(), size * sizeof(float));
 		cuMemcpyDtoH(d.data(), _devDirection->devicePtr(), size * sizeof(float));
 

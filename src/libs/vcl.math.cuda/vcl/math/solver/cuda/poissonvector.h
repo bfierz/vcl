@@ -1,0 +1,88 @@
+/*
+ * This file is part of the Visual Computing Library (VCL) release under the
+ * MIT license.
+ *
+ * Copyright (c) 2026 Basil Fierz
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+#pragma once
+
+// VCL configuration
+#include <vcl/config/global.h>
+
+// VCL
+#include <vcl/compute/cuda/buffer.h>
+#include <vcl/compute/cuda/context.h>
+
+namespace Vcl { namespace Mathematics { namespace Solver { namespace Cuda {
+	//! \brief One vector of a CUDA Poisson solver (unknowns or right-hand side)
+	//!
+	//! The vector either mirrors host memory the caller passed in, or uses a
+	//! device buffer the caller passed in:
+	//! - Host-mapped: the host memory is borrowed, and the context owns the
+	//!   device buffer it allocated as a working copy.
+	//! - Device: the caller's device buffer is borrowed, and there is no host
+	//!   memory.
+	//!
+	//! \tparam T `float` for the unknowns, `const float` for the right-hand side
+	template<typename T>
+	struct PoissonVector
+	{
+		//! Device buffer the solver works on
+		ref_ptr<Compute::Cuda::Buffer> device;
+
+		//! Host memory the caller passed in, nullptr if the caller passed a device buffer
+		T* host{ nullptr };
+
+		//! True if the context allocated `device` and must release it
+		bool ownsDevice{ false };
+
+		//! \returns True if the caller passed host memory
+		bool isHostMapped() const { return host != nullptr; }
+
+		//! Use host memory, with a device buffer the context allocated
+		void mapHost(Compute::Context& ctx, T* data, size_t size)
+		{
+			release(ctx);
+			device = static_pointer_cast<Compute::Cuda::Buffer>(ctx.createBuffer(Compute::BufferAccess::None, size * sizeof(float)));
+			host = data;
+			ownsDevice = true;
+		}
+
+		//! Use the caller's device buffer
+		void borrowDevice(Compute::Context& ctx, ref_ptr<Compute::Cuda::Buffer> buffer)
+		{
+			release(ctx);
+			device = buffer;
+			host = nullptr;
+			ownsDevice = false;
+		}
+
+		//! Release the device buffer if the context owns it, and forget the data
+		void release(Compute::Context& ctx)
+		{
+			if (ownsDevice && device)
+				ctx.release(device);
+			device = nullptr;
+			host = nullptr;
+			ownsDevice = false;
+		}
+	};
+}}}}

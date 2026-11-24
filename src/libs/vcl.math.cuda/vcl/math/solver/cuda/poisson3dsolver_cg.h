@@ -36,6 +36,7 @@
 #include <vcl/compute/cuda/buffer.h>
 #include <vcl/compute/cuda/context.h>
 #include <vcl/compute/cuda/module.h>
+#include <vcl/math/solver/cuda/poissonvector.h>
 #include <vcl/math/cuda/conjugategradientscontext.h>
 
 namespace Vcl::Mathematics::Solver::Cuda
@@ -67,6 +68,19 @@ namespace Vcl::Mathematics::Solver::Cuda
 		//! \name Access internal solver state
 		//! \{
 		std::array<ref_ptr<Compute::Cuda::Buffer>, 7> matrix() const { return _laplacian; }
+
+		//! \returns True if the unknowns were passed as host memory, which the
+		//!          context copies to and from a device buffer it owns
+		bool unknownsHostMapped() const { return _unknowns.isHostMapped(); }
+
+		//! \returns True if the context owns the device buffer of the unknowns
+		bool ownsUnknownsBuffer() const { return _unknowns.ownsDevice; }
+
+		//! \returns True if the right-hand side was passed as host memory
+		bool rhsHostMapped() const { return _rhs.isHostMapped(); }
+
+		//! \returns True if the context owns the device buffer of the right-hand side
+		bool ownsRhsBuffer() const { return _rhs.ownsDevice; }
 		//! \}
 
 		//! \name Interface implementation
@@ -86,9 +100,9 @@ namespace Vcl::Mathematics::Solver::Cuda
 		std::array<ref_ptr<Compute::Cuda::Buffer>, 7> _laplacian;
 
 		//! Left-hand side
-		std::tuple<ref_ptr<Compute::Cuda::Buffer>, map_t> _unknowns;
+		PoissonVector<float> _unknowns;
 
 		//! Right-hand side
-		std::tuple<ref_ptr<Compute::Cuda::Buffer>, map_t> _rhs;
+		PoissonVector<const float> _rhs;
 	};
 }
