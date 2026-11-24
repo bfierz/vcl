@@ -27,6 +27,9 @@
 // VCL configuration
 #include <vcl/config/global.h>
 
+// C++ standard library
+#include <type_traits>
+
 // VCL
 #include <vcl/compute/cuda/buffer.h>
 #include <vcl/compute/cuda/context.h>
@@ -61,7 +64,7 @@ namespace Vcl { namespace Mathematics { namespace Solver { namespace Cuda {
 		void mapHost(Compute::Context& ctx, T* data, size_t size)
 		{
 			release(ctx);
-			device = static_pointer_cast<Compute::Cuda::Buffer>(ctx.createBuffer(Compute::BufferAccess::None, size * sizeof(float)));
+			device = static_pointer_cast<Compute::Cuda::Buffer>(ctx.createBuffer(Compute::BufferAccess::None, size * sizeof(std::remove_const_t<T>)));
 			host = data;
 			ownsDevice = true;
 		}

@@ -70,7 +70,7 @@ namespace Vcl::Mathematics::Solver::Cuda
 		std::array<ref_ptr<Compute::Cuda::Buffer>, 7> matrix() const { return _laplacian; }
 
 		//! \returns True if the unknowns were passed as host memory, which the
-		//!          context copies to and from a device buffer it owns
+		//!          context uploads to a device buffer it owns
 		bool unknownsHostMapped() const { return _unknowns.isHostMapped(); }
 
 		//! \returns True if the context owns the device buffer of the unknowns
