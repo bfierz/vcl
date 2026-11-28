@@ -37,7 +37,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 	{
 	public:
 		Sampler(const SamplerDescription& desc);
-		virtual ~Sampler();
+		~Sampler() override;
 
 	private:
 		void convert(FilterType filter, bool enable_mipmap, GLenum& min, GLenum& mag, GLenum& compare_mode) const;

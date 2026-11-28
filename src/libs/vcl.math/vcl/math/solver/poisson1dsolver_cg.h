@@ -74,7 +74,7 @@ namespace Vcl { namespace Mathematics { namespace Solver {
 
 	public:
 		// d = r = b - A*x
-		virtual void computeInitialResidual() override
+		void computeInitialResidual() override
 		{
 			auto X = static_cast<const ptrdiff_t>(_dim);
 
@@ -105,7 +105,7 @@ namespace Vcl { namespace Mathematics { namespace Solver {
 		}
 
 		// q = A*d
-		virtual void computeQ() override
+		void computeQ() override
 		{
 			unsigned int X = _dim;
 

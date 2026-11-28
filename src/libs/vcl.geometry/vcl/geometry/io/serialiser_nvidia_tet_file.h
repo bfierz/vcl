@@ -38,9 +38,9 @@ namespace Vcl { namespace Geometry { namespace IO {
 	class NvidiaTetSerialiser : public Serialiser
 	{
 	public: // Read mesh file
-		virtual void load(AbstractDeserialiser* deserialiser, const std::string& path) const override;
+		void load(AbstractDeserialiser* deserialiser, const std::string& path) const override;
 
 	public: // Write mesh file
-		virtual void store(AbstractSerialiser* serialiser, const std::string& path) const override;
+		void store(AbstractSerialiser* serialiser, const std::string& path) const override;
 	};
 }}}

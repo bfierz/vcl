@@ -90,7 +90,7 @@ namespace Vcl { namespace Geometry {
 		MultiIndexTriMesh() = default;
 		MultiIndexTriMesh(const MultiIndexTriMesh& rhs) = default;
 		MultiIndexTriMesh(MultiIndexTriMesh&& rhs) = default;
-		virtual ~MultiIndexTriMesh() = default;
+		~MultiIndexTriMesh() override = default;
 
 	public:
 		MultiIndexTriMesh& operator=(const MultiIndexTriMesh& rhs) = default;

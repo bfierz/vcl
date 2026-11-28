@@ -37,10 +37,10 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 	{
 	public:
 		Gaussian(ImageProcessor* processor);
-		virtual ~Gaussian() = default;
+		~Gaussian() override = default;
 
 	public:
-		virtual void process(ImageProcessing::ImageProcessor* processor) override;
+		void process(ImageProcessing::ImageProcessor* processor) override;
 
 	private:
 		size_t _horizontalKernelId;

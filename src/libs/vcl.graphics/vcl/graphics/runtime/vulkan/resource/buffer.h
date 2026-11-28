@@ -45,7 +45,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 	{
 	public:
 		Buffer(Vcl::Graphics::Vulkan::Context* context, const BufferDescription& desc, const BufferInitData* init_data = nullptr, Vcl::Graphics::Vulkan::Memory* memory = nullptr);
-		virtual ~Buffer();
+		~Buffer() override;
 
 		Vcl::Graphics::Vulkan::Memory* memory() const { return _memory; }
 

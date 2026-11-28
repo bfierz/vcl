@@ -35,6 +35,6 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 	{
 	public:
 		Tonemap();
-		virtual ~Tonemap() = default;
+		~Tonemap() override = default;
 	};
 }}}

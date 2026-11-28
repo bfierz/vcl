@@ -74,7 +74,7 @@ namespace Vcl { namespace RTTI {
 			return this;
 		}
 
-		virtual void destruct(void* ptr) const override
+		void destruct(void* ptr) const override
 		{
 			VCL_UNREFERENCED_PARAMETER(ptr);
 			static_cast<T*>(ptr)->~T();
@@ -112,7 +112,7 @@ namespace Vcl { namespace RTTI {
 		template<size_t N, typename AttribT>
 		DynamicConstructableType<T>* addAttribute(const char (&name)[N], const AttribT& (MetaType::*getter)() const, void (MetaType::*setter)(const AttribT&));
 
-		virtual void destruct(void* ptr) const override
+		void destruct(void* ptr) const override
 		{
 			static_cast<T*>(ptr)->~T();
 		}

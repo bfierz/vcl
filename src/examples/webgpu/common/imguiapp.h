@@ -33,7 +33,7 @@ class ImGuiApplication : public Application
 {
 public:
 	ImGuiApplication(const char* title);
-	~ImGuiApplication();
+	~ImGuiApplication() override;
 
 protected:
 	void updateFrame() override;

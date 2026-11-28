@@ -38,6 +38,6 @@ namespace Vcl { namespace Geometry { namespace IO {
 	class TetGenSerialiser : public Serialiser
 	{
 	public: // Read mesh file
-		virtual void load(AbstractDeserialiser* deserialiser, const std::string& path) const override;
+		void load(AbstractDeserialiser* deserialiser, const std::string& path) const override;
 	};
 }}}

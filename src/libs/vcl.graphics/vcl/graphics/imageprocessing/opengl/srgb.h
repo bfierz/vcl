@@ -37,10 +37,10 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 	{
 	public:
 		SRGB(ImageProcessor* processor);
-		virtual ~SRGB() = default;
+		~SRGB() override = default;
 
 	public:
-		virtual void process(ImageProcessing::ImageProcessor* processor) override;
+		void process(ImageProcessing::ImageProcessor* processor) override;
 
 	private:
 		size_t _kernelId;

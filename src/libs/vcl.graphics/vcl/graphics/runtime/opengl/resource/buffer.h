@@ -89,7 +89,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 	{
 	public:
 		Buffer(const BufferDescription& desc, const BufferInitData* init_data = nullptr);
-		virtual ~Buffer();
+		~Buffer() override;
 
 		//! Bind the buffer to the GL pipeline
 		BufferBindPoint bind(GLenum target);

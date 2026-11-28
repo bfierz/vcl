@@ -68,7 +68,7 @@ namespace Vcl { namespace Graphics {
 	{
 	public:
 		PerspectiveShadowMapVolume(std::shared_ptr<MatrixFactory> factory);
-		virtual ~PerspectiveShadowMapVolume();
+		~PerspectiveShadowMapVolume() override;
 
 	public:
 		std::shared_ptr<MatrixFactory> matrixFactory() const
@@ -120,7 +120,7 @@ namespace Vcl { namespace Graphics {
 			const Eigen::Vector3f& direction,
 			const Eigen::Vector3f& right,
 			const Eigen::Vector3f& up);
-		virtual ~OrthographicShadowMapVolume();
+		~OrthographicShadowMapVolume() override;
 
 	public:
 		std::shared_ptr<MatrixFactory> matrixFactory() const
@@ -186,7 +186,7 @@ namespace Vcl { namespace Graphics {
 			float lambda,
 			const Eigen::Vector3f& direction,
 			const Vcl::Graphics::PerspectiveViewFrustum<float>* frustum = nullptr);
-		virtual ~ParallelSplitOrthographicShadowMapVolume();
+		~ParallelSplitOrthographicShadowMapVolume() override;
 
 	public:
 		void update(const Vcl::Graphics::PerspectiveViewFrustum<float>* frustum);

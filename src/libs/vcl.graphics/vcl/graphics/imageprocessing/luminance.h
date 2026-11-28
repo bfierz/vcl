@@ -35,6 +35,6 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 	{
 	public:
 		Luminance();
-		virtual ~Luminance() = default;
+		~Luminance() override = default;
 	};
 }}}

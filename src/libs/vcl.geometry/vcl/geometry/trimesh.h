@@ -83,7 +83,7 @@ namespace Vcl { namespace Geometry {
 		TriMesh() = default;
 		TriMesh(const TriMesh& rhs) = default;
 		TriMesh(TriMesh&& rhs) = default;
-		virtual ~TriMesh() = default;
+		~TriMesh() override = default;
 
 	public:
 		TriMesh& operator=(const TriMesh& rhs) = default;

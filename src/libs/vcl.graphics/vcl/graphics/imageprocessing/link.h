@@ -70,7 +70,7 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 	{
 	public:
 		InputSlot(const std::string& id, Task* task);
-		virtual ~InputSlot() = default;
+		~InputSlot() override = default;
 
 	public:
 		void setSource(OutputSlot* src);
@@ -80,14 +80,14 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 		void setResource(const Runtime::Texture* input, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 	public:
-		virtual const Runtime::Texture* resource() const override;
+		const Runtime::Texture* resource() const override;
 		OutputSlot* source() const { return _source; }
 
 	public:
-		virtual unsigned int x() const override;
-		virtual unsigned int y() const override;
-		virtual unsigned int width() const override;
-		virtual unsigned int height() const override;
+		unsigned int x() const override;
+		unsigned int y() const override;
+		unsigned int width() const override;
+		unsigned int height() const override;
 
 	private:
 		//! Disconnects this input slot from other task's output
@@ -114,7 +114,7 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 
 	public:
 		OutputSlot(const std::string& id, Task* task);
-		virtual ~OutputSlot() = default;
+		~OutputSlot() override = default;
 
 	public:
 		const std::vector<InputSlot*> connections() const { return _connections; }
@@ -125,13 +125,13 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 		void setResource(const std::shared_ptr<Runtime::Texture>& res, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 	public:
-		virtual const Runtime::Texture* resource() const override;
+		const Runtime::Texture* resource() const override;
 
 	public:
-		virtual unsigned int x() const override;
-		virtual unsigned int y() const override;
-		virtual unsigned int width() const override;
-		virtual unsigned int height() const override;
+		unsigned int x() const override;
+		unsigned int y() const override;
+		unsigned int width() const override;
+		unsigned int height() const override;
 
 	private:
 		//! List of input connected to this output slot

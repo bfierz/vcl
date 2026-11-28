@@ -35,6 +35,6 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 	{
 	public:
 		IntegerConversion();
-		virtual ~IntegerConversion() = default;
+		~IntegerConversion() override = default;
 	};
 }}}

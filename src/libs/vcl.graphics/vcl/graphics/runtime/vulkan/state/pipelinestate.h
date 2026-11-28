@@ -45,7 +45,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 			Vcl::Graphics::Vulkan::Context* context,
 			const Vcl::Graphics::Vulkan::DescriptorHeap* heap,
 			const PipelineStateDescription& desc);
-		~GraphicsPipelineState();
+		~GraphicsPipelineState() override;
 
 		//! Convert to Vulkan ID
 		inline operator VkPipeline() const { return _state; }
@@ -79,7 +79,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 			Vcl::Graphics::Vulkan::Context* context,
 			const Vcl::Graphics::Vulkan::DescriptorHeap* heap,
 			const MeshPipelineStateDescription& desc);
-		~MeshPipelineState();
+		~MeshPipelineState() override;
 
 		//! Convert to Vulkan ID
 		inline operator VkPipeline() const { return _state; }
@@ -102,7 +102,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 	{
 	public:
 		ComputePipelineState(Vcl::Graphics::Vulkan::Context* context, const Vcl::Graphics::Vulkan::DescriptorHeap* heap, const ComputePipelineStateDescription& desc);
-		~ComputePipelineState();
+		~ComputePipelineState() override;
 
 		//! Convert to Vulkan ID
 		inline operator VkPipeline() const { return _state; }

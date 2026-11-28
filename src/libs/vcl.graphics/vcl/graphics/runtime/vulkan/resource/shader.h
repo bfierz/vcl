@@ -45,7 +45,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 	public:
 		Shader(VkDevice device, ShaderType type, int tag, stdext::span<const uint32_t> data);
 		Shader(Shader&& rhs);
-		virtual ~Shader();
+		~Shader() override;
 
 		//! Convert the shader type to the Vulkan stage flag
 		static VkShaderStageFlagBits convert(ShaderType type);

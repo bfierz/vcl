@@ -37,10 +37,10 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 	{
 	public:
 		Luminance(ImageProcessor* processor);
-		virtual ~Luminance() = default;
+		~Luminance() override = default;
 
 	public:
-		virtual void process(ImageProcessing::ImageProcessor* processor) override;
+		void process(ImageProcessing::ImageProcessor* processor) override;
 
 	private:
 		//! Kernel computing the luminance of each fragment

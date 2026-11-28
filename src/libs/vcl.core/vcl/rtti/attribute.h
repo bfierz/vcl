@@ -113,26 +113,26 @@ namespace Vcl { namespace RTTI {
 		}
 
 	public:
-		virtual void set(void* object, const std::any& param) const override
+		void set(void* object, const std::any& param) const override
 		{
 			VclRequire(_setter, "Setter is valid.");
 
 			set(*static_cast<MetaType*>(object), std::any_cast<T>(param));
 		}
-		virtual void set(void* object, const std::string& param) const override
+		void set(void* object, const std::string& param) const override
 		{
 			VclRequire(_setter, "Setter is valid.");
 
 			set(*static_cast<MetaType*>(object), from_string<T>(param));
 		}
-		virtual void get(const void* object, std::any& result) const override
+		void get(const void* object, std::any& result) const override
 		{
 			VclRequire(_getter, "Getter is valid.");
 
 			const auto* obj = static_cast<const MetaType*>(object);
 			result = get(*obj);
 		}
-		virtual void get(const void* object, std::string& result) const override
+		void get(const void* object, std::string& result) const override
 		{
 			VclRequire(_getter, "Getter is valid.");
 
@@ -140,7 +140,7 @@ namespace Vcl { namespace RTTI {
 			result = to_string(get(*obj));
 		}
 
-		virtual void serialize(Serializer& ser, const void* object) const override
+		void serialize(Serializer& ser, const void* object) const override
 		{
 			T val = get(*static_cast<const MetaType*>(object));
 			std::string str = to_string(val);
@@ -148,7 +148,7 @@ namespace Vcl { namespace RTTI {
 			ser.writeAttribute(this->name(), str);
 		}
 
-		virtual void deserialize(Deserializer& deser, void* object) const override
+		void deserialize(Deserializer& deser, void* object) const override
 		{
 			VclRequire(deser.hasAttribute(this->name()), "Attribute is available.");
 
@@ -199,19 +199,19 @@ namespace Vcl { namespace RTTI {
 		}
 
 	public:
-		virtual void set(void* object, const std::any& param) const override
+		void set(void* object, const std::any& param) const override
 		{
 			VclRequire(_setter, "Setter is valid.");
 
 			set(*static_cast<MetaType*>(object), std::any_cast<T>(param));
 		}
-		virtual void set(void* object, const std::string& param) const override
+		void set(void* object, const std::string& param) const override
 		{
 			VclRequire(_setter, "Setter is valid.");
 
 			set(*static_cast<MetaType*>(object), from_string<T>(param));
 		}
-		virtual void get(const void* object, std::any& result) const override
+		void get(const void* object, std::any& result) const override
 		{
 			VCL_UNREFERENCED_PARAMETER(object);
 			VCL_UNREFERENCED_PARAMETER(result);
@@ -219,14 +219,14 @@ namespace Vcl { namespace RTTI {
 
 			//_getter()
 		}
-		virtual void get(const void* object, std::string& result) const override
+		void get(const void* object, std::string& result) const override
 		{
 			VCL_UNREFERENCED_PARAMETER(object);
 			VCL_UNREFERENCED_PARAMETER(result);
 			VclDebugError("Not implemented.");
 		}
 
-		virtual void serialize(Serializer& ser, const void* object) const override
+		void serialize(Serializer& ser, const void* object) const override
 		{
 			const auto& val = get(*static_cast<const MetaType*>(object));
 			std::string str = to_string(val);
@@ -234,7 +234,7 @@ namespace Vcl { namespace RTTI {
 			ser.writeAttribute(this->name(), str);
 		}
 
-		virtual void deserialize(Deserializer& deser, void* object) const override
+		void deserialize(Deserializer& deser, void* object) const override
 		{
 			VclRequire(deser.hasAttribute(this->name()), "Attribute is available.");
 
@@ -282,28 +282,28 @@ namespace Vcl { namespace RTTI {
 		}
 
 	public:
-		virtual void set(void* object, const std::any& param) const override
+		void set(void* object, const std::any& param) const override
 		{
 			VclRequire(object, "Object is set.");
 
 			auto ptr = std::any_cast<T*>(param);
 			(static_cast<MetaType*>(object)->*_setter)(AttrT(ptr));
 		}
-		virtual void set(void* object, const std::string& param) const override
+		void set(void* object, const std::string& param) const override
 		{
 			VCL_UNREFERENCED_PARAMETER(object);
 			VCL_UNREFERENCED_PARAMETER(param);
 
 			VclDebugError("Not implemented.");
 		}
-		virtual void get(const void* object, std::any& result) const override
+		void get(const void* object, std::any& result) const override
 		{
 			VCL_UNREFERENCED_PARAMETER(object);
 			VCL_UNREFERENCED_PARAMETER(result);
 
 			VclDebugError("Not implemented.");
 		}
-		virtual void get(const void* object, std::string& result) const override
+		void get(const void* object, std::string& result) const override
 		{
 			VCL_UNREFERENCED_PARAMETER(object);
 			VCL_UNREFERENCED_PARAMETER(result);
@@ -311,7 +311,7 @@ namespace Vcl { namespace RTTI {
 			VclDebugError("Not implemented.");
 		}
 
-		virtual void serialize(Serializer& ser, const void* object) const override
+		void serialize(Serializer& ser, const void* object) const override
 		{
 			// Write attribute name
 			ser.writeAttribute(this->name(), "");
@@ -321,7 +321,7 @@ namespace Vcl { namespace RTTI {
 			type->serialize(ser, object);
 		}
 
-		virtual void deserialize(Deserializer& deser, void* object) const override
+		void deserialize(Deserializer& deser, void* object) const override
 		{
 			VclRequire(deser.hasAttribute(this->name()), "Attribute is available.");
 

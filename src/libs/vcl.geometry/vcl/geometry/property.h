@@ -161,7 +161,7 @@ namespace Vcl { namespace Geometry {
 
 	public:
 		//! Create a deep copy of the property
-		virtual std::unique_ptr<PropertyBase> clone() const override
+		std::unique_ptr<PropertyBase> clone() const override
 		{
 			auto prop = std::make_unique<Property<T, index_type>>(name());
 
@@ -176,7 +176,7 @@ namespace Vcl { namespace Geometry {
 			return std::move(prop);
 		}
 
-		virtual std::unique_ptr<PropertyBase> create() const override
+		std::unique_ptr<PropertyBase> create() const override
 		{
 			auto prop = std::make_unique<Property<T, index_type>>(name());
 
@@ -279,7 +279,7 @@ namespace Vcl { namespace Geometry {
 		}
 
 		//! Clear the current content
-		virtual void clear() override
+		void clear() override
 		{
 			size_t count = size();
 			setSize(0);
@@ -289,7 +289,7 @@ namespace Vcl { namespace Geometry {
 		}
 
 		//! Resize the container.
-		virtual void resize(size_t count) override
+		void resize(size_t count) override
 		{
 			VclRequire(size() <= _allocated, "Used size is smaller/equal to allocated size.");
 
@@ -337,7 +337,7 @@ namespace Vcl { namespace Geometry {
 
 		// Reserve additional memory without resizing the property.
 		// This requires allocating a new block of new memory and copying the old elements.
-		virtual void reserve(size_t count) override
+		void reserve(size_t count) override
 		{
 			VclRequire(size() <= _allocated, "Used size is smaller/equal to allocated size.");
 

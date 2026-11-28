@@ -63,7 +63,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		Texture(const Texture&);
 
 	public:
-		virtual ~Texture();
+		~Texture() override;
 
 	public:
 		static GLenum toSurfaceFormat(SurfaceFormat type);

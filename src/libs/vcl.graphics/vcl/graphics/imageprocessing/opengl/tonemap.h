@@ -43,10 +43,10 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 
 	public:
 		Tonemap(ImageProcessor* processor);
-		virtual ~Tonemap() = default;
+		~Tonemap() override = default;
 
 	public:
-		virtual void process(ImageProcessing::ImageProcessor* processor) override;
+		void process(ImageProcessing::ImageProcessor* processor) override;
 
 	private:
 		size_t _reinhardKernelId;

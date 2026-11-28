@@ -39,7 +39,7 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 		IntegerConversion(ImageProcessor* processor);
 
 	public:
-		virtual void process(ImageProcessing::ImageProcessor* processor) override;
+		void process(ImageProcessing::ImageProcessor* processor) override;
 
 	private:
 		size_t _kernelId;

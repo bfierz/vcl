@@ -46,8 +46,8 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 		size_t buildKernel(const char* source);
 
 	public:
-		virtual ImagePtr requestImage(int w, int h, SurfaceFormat fmt) override;
-		virtual void enqueKernel(
+		ImagePtr requestImage(int w, int h, SurfaceFormat fmt) override;
+		void enqueKernel(
 			size_t kernel,
 			int w,
 			int h,

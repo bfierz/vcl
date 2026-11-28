@@ -144,7 +144,7 @@ namespace Vcl { namespace RTTI {
 	public:
 		using ParameterBase::pack;
 
-		virtual std::any pack(const std::string& value) const override
+		std::any pack(const std::string& value) const override
 		{
 			return from_string<T>(value);
 		}
@@ -162,7 +162,7 @@ namespace Vcl { namespace RTTI {
 	public:
 		using ParameterBase::pack;
 
-		virtual std::any pack(void* link) const override
+		std::any pack(void* link) const override
 		{
 			return link;
 		}
@@ -180,7 +180,7 @@ namespace Vcl { namespace RTTI {
 	public:
 		using ParameterBase::pack;
 
-		virtual std::any pack(std::shared_ptr<void> link) const override
+		std::any pack(std::shared_ptr<void> link) const override
 		{
 			return link;
 		}

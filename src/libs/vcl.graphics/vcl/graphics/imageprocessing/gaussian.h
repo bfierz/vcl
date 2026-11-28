@@ -35,6 +35,6 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 	{
 	public:
 		Gaussian();
-		virtual ~Gaussian() = default;
+		~Gaussian() override = default;
 	};
 }}}

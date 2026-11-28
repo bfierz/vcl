@@ -35,6 +35,6 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 	{
 	public:
 		SRGB();
-		virtual ~SRGB() = default;
+		~SRGB() override = default;
 	};
 }}}
