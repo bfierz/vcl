@@ -114,10 +114,10 @@ namespace Vcl { namespace Util { namespace Detail {
 			_function();
 		}
 
-	private:
 		ScopeGuard(const ScopeGuard& other) = delete;
 		void* operator new(size_t) = delete;
 
+	private:
 		FunctionType _function;
 	};
 
@@ -149,10 +149,10 @@ namespace Vcl { namespace Util { namespace Detail {
 			}
 		}
 
-	private:
 		ScopeGuardForNewException(const ScopeGuardForNewException& other) = delete;
 		void* operator new(size_t) = delete;
 
+	private:
 		FunctionType _function;
 		UncaughtExceptionCounter _exceptionCounter;
 	};

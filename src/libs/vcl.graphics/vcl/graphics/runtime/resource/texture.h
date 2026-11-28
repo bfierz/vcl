@@ -239,9 +239,8 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 		Texture() = default;
 		Texture(const Texture&) = default;
 
-		Texture& operator=(const Texture&) = delete;
-
 	public:
+		Texture& operator=(const Texture&) = delete;
 		virtual ~Texture() = default;
 
 	public:

@@ -51,9 +51,6 @@ namespace Vcl { namespace Core {
 		{
 			friend class BitVector;
 
-			reference() = delete;
-			reference(const reference&) = delete;
-
 			reference(uint16_t* ptr, const uint16_t* generation)
 			: _dataPtr(ptr)
 			, _generationPtr(generation)
@@ -63,6 +60,8 @@ namespace Vcl { namespace Core {
 			}
 
 		public:
+			reference() = delete;
+			reference(const reference&) = delete;
 			~reference() = default;
 
 			operator bool() const noexcept
