@@ -27,7 +27,7 @@
 // VCL configuration
 #include <vcl/config/global.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime {
 	enum class ShaderType
 	{
 		VertexShader,     //!< Shader executing programs on single vertices
@@ -59,4 +59,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 		//! Type of this shader
 		ShaderType _type;
 	};
-}}}
+}

@@ -33,7 +33,7 @@
 #include <vcl/core/flags.h>
 #include <vcl/graphics/runtime/resource/buffer.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU {
 	class Buffer : public Runtime::Buffer
 	{
 	public:
@@ -67,4 +67,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
 		//!
 		WGPUBuffer _resource;
 	};
-}}}}
+}

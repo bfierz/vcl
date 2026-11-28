@@ -37,7 +37,7 @@
 #include <vcl/rtti/constructorbase.h>
 #include <vcl/util/hashedstring.h>
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI {
 	// Forward declaration
 	class AttributeBase;
 	class Serializer;
@@ -136,4 +136,4 @@ namespace Vcl { namespace RTTI {
 		//! List of general methods
 		stdext::span<const void*> _methods;
 	};
-}}
+}

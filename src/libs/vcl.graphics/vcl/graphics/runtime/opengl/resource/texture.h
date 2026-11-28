@@ -37,7 +37,7 @@
 #include <vcl/graphics/runtime/opengl/resource/resource.h>
 #include <vcl/graphics/runtime/resource/texture.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	class TextureBindPoint
 	{
 	public:
@@ -85,4 +85,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		virtual void allocImpl(GLenum colour_fmt) = 0;
 		virtual void updateImpl(const TextureResource& data) = 0;
 	};
-}}}}
+}

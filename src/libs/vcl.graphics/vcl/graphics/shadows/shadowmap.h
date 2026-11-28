@@ -37,7 +37,7 @@
 #include <vcl/graphics/surfaceformat.h>
 
 // Declaration
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics {
 	enum class ShadowMapType
 	{
 		None,
@@ -83,4 +83,4 @@ namespace Vcl { namespace Graphics {
 		//! Description of the single layers
 		std::array<SurfaceFormat, 8> _layers;
 	};
-}}
+}

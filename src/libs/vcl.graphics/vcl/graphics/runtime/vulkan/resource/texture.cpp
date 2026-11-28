@@ -36,7 +36,7 @@
 #include <vcl/graphics/vulkan/device.h>
 #include <vcl/graphics/vulkan/tools.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan {
 	GenericTextureDescription::GenericTextureDescription(TextureType type, const Texture1DDescription& desc)
 	{
 		Type = type;
@@ -370,4 +370,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 	VCL_VULKAN_DEFINE_TEXTURE(TextureCubeArray, TextureCubeDescription)
 
 #undef VCL_VULKAN_DEFINE_TEXTURE
-}}}}
+}

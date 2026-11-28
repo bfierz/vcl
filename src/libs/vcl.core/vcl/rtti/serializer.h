@@ -30,7 +30,7 @@
 // C++ standard library
 #include <string_view>
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI {
 	class Serializer
 	{
 	public:
@@ -62,4 +62,4 @@ namespace Vcl { namespace RTTI {
 
 		virtual std::string readAttribute(const std::string_view name) = 0;
 	};
-}}
+}

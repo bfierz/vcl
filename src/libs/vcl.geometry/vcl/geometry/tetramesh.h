@@ -42,7 +42,7 @@
 #include <vcl/geometry/propertygroup.h>
 #include <vcl/geometry/simplex.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry {
 	class TetraMesh;
 
 	template<>
@@ -153,4 +153,4 @@ namespace Vcl { namespace Geometry {
 
 	private: // Embedders
 	};
-}}
+}

@@ -30,7 +30,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU {
 	WGPUBufferUsage toWGPU(Flags<BufferUsage> flags)
 	{
 		WGPUBufferUsage wgpu_flags = 0;
@@ -186,4 +186,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
 		src_region.right = srcOffset + size;
 		ctx->CopySubresourceRegion(target.handle(), 0, dstOffset, 0, 0, _buffer, 0, &src_region);
 	}*/
-}}}}
+}

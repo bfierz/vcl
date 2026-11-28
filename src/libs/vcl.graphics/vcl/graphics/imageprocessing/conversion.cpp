@@ -24,7 +24,7 @@
  */
 #include <vcl/graphics/imageprocessing/conversion.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing {
 	IntegerConversion::IntegerConversion()
 	{
 		TaskDescription desc;
@@ -37,4 +37,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 
 		initialize(desc);
 	}
-}}}
+}

@@ -39,7 +39,7 @@
 #	include <vcl/core/span.h>
 #	include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan {
 	class Shader : public Runtime::Shader
 	{
 	public:
@@ -68,5 +68,5 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 		//! Size of the push-constants
 		uint32_t _pushConstantSize{ 0 };
 	};
-}}}}
+}
 #endif // VCL_VULKAN_SUPPORT

@@ -36,7 +36,7 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/matrixfactory.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics {
 	/*!
 	 *	\brief	Basic camera, projection a 3D scene to a 2D space.
 	 *
@@ -225,4 +225,4 @@ namespace Vcl { namespace Graphics {
 		//! Dirty flag: Projection
 		mutable bool _changedProjection;
 	};
-}}
+}

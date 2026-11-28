@@ -34,7 +34,7 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/runtime/state/blendstate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan {
 	VkPipelineColorBlendAttachmentState toVulkan(const RenderTargetBlendDescription& desc);
 
 	//! Convert the blend description
@@ -42,4 +42,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 	//! \param attachments Storage for the converted per render-target states, one entry per render-target
 	//! \returns The blend state referencing \p attachments
 	VkPipelineColorBlendStateCreateInfo toVulkan(const BlendDescription& desc, stdext::span<VkPipelineColorBlendAttachmentState> attachments);
-}}}}
+}

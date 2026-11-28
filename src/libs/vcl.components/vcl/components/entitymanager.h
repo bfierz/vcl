@@ -37,7 +37,7 @@
 #include <vcl/components/componentstore.h>
 #include <vcl/components/entity.h>
 
-namespace Vcl { namespace Components {
+namespace Vcl::Components {
 	/*!
 	 *	\class EntityManager
 	 *	\brief Create and manage the live time of all entities
@@ -187,4 +187,4 @@ namespace Vcl { namespace Components {
 		//! Per type stortage of multi-components per entity
 		std::unordered_map<size_t, std::unique_ptr<ComponentStoreBase>> _multiComponents;
 	};
-}}
+}

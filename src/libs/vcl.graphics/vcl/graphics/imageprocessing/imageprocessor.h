@@ -38,7 +38,7 @@
 #include <vcl/graphics/imageprocessing/task.h>
 #include <vcl/graphics/runtime/resource/texture.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing {
 	class ImageProcessor
 	{
 	public:
@@ -74,4 +74,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 			std::set<Task*>& permanent,
 			std::set<Task*>& temporary);
 	};
-}}}
+}

@@ -34,7 +34,7 @@
 #	undef Success
 #endif
 
-namespace Vcl { namespace Graphics { namespace OpenGL {
+namespace Vcl::Graphics::OpenGL {
 	enum class ContextType
 	{
 		Core,
@@ -126,4 +126,4 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 		//! Affected by glVertexArrayAttribIFormat bug
 		static bool _vertex_array_attrib_iformat_bug;
 	};
-}}}
+}

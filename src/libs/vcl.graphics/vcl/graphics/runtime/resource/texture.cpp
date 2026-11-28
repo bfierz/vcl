@@ -31,7 +31,7 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime {
 	void Texture::initializeTexture(
 		TextureType t,
 		const TextureBaseDescription& desc,
@@ -63,4 +63,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 
 		return std::find(_viewFormats.begin(), _viewFormats.end(), format) != _viewFormats.end();
 	}
-}}}
+}

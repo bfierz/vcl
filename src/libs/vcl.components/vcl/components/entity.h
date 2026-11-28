@@ -33,7 +33,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Core {
+namespace Vcl::Core {
 	template<typename Derived, typename T = unsigned int>
 	class GenericId
 	{
@@ -146,7 +146,7 @@ namespace Vcl { namespace Core {
 		IdType _id;
 		GenerationType _generation;
 	};
-}}
+}
 
 // Instantiate a generic, typed ID
 #define VCL_CREATE_ID(type_name, idx_type_name)                                           \
@@ -164,7 +164,7 @@ namespace Vcl { namespace Core {
 		explicit type_name(idx_type_name id, gen_type_name gen) : GenerationalId(id, gen) {}    \
 	}
 
-namespace Vcl { namespace Components {
+namespace Vcl::Components {
 	// Forward declaration
 	class EntityManager;
 
@@ -205,7 +205,7 @@ namespace Vcl { namespace Components {
 		//! Id of the Entity
 		EntityId _id;
 	};
-}}
+}
 
 namespace std {
 	template<>

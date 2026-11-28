@@ -37,7 +37,7 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/runtime/state/sampler.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime {
 	//! Sampler baked into the bindless layout.
 	//! HLSL: register(s<Register>, space1); Vulkan: set 1, binding <Register>
 	struct StaticSampler
@@ -263,4 +263,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 		//! Released slots in order of their fence values
 		std::deque<RetiredSlot> _retired;
 	};
-}}}
+}

@@ -35,7 +35,7 @@
 // http://www.altdevblogaday.com/2011/10/27/quasi-compile-time-string-hashing/
 // https://notes.underscorediscovery.com/constexpr-fnv1a/
 
-namespace Vcl { namespace Util {
+namespace Vcl::Util {
 	// Source for prime-numbers:
 	// https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function
 	constexpr uint32_t fnv1a_32_offset = 0x811c9dc5;
@@ -161,4 +161,4 @@ namespace Vcl { namespace Util {
 			return calculateFnv1a64(str, N);
 		}
 	}
-}}
+}

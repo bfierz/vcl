@@ -27,7 +27,7 @@
 // VCL
 #include <vcl/math/rotation33_torque_impl.h>
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics {
 	int Rotation(const Eigen::Matrix<float, 3, 3>& A, Eigen::Matrix<float, 3, 3>& R)
 	{
 		return Impl::Rotation<float>(A, R);
@@ -49,4 +49,4 @@ namespace Vcl { namespace Mathematics {
 	{
 		return Impl::Rotation<double>(A, R);
 	}
-}}
+}

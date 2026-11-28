@@ -36,7 +36,7 @@
 #include <vcl/compute/kernel.h>
 #include <vcl/core/memory/smart_ptr.h>
 
-namespace Vcl { namespace Compute {
+namespace Vcl::Compute {
 	class Module
 	{
 	public:
@@ -52,4 +52,4 @@ namespace Vcl { namespace Compute {
 		//! Access a kernel object through its name
 		virtual Core::ref_ptr<Kernel> kernel(const std::string& name) = 0;
 	};
-}}
+}

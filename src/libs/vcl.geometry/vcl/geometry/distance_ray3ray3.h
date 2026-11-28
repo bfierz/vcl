@@ -32,7 +32,7 @@
 #include <vcl/core/simd/vectorscalar.h>
 #include <vcl/geometry/ray.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry {
 	template<typename Real>
 	struct Result
 	{
@@ -56,4 +56,4 @@ namespace Vcl { namespace Geometry {
 		const Ray<float16, 3>& ray_a,
 		const Ray<float16, 3>& ray_b,
 		Result<float16>* result);
-}}
+}

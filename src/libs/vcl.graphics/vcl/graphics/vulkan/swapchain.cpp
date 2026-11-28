@@ -35,7 +35,7 @@
 #include <vcl/graphics/vulkan/device.h>
 #include <vcl/graphics/vulkan/tools.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan {
 	Surface::Surface(VkInstance instance, VkPhysicalDevice device, unsigned int queue_family_index, VkSurfaceKHR surface)
 	: _instance(instance)
 	, _device(device)
@@ -366,4 +366,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 
 		return surface;
 	}
-}}}
+}

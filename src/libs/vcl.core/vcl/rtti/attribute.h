@@ -52,7 +52,7 @@
 	}
 #define VCL_RTTI_REGISTER_ATTRS(Object) type->registerAttributes(VCL_PP_JOIN(Object, _attribute_bases));
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI {
 	template<typename T>
 	class EnumAttribute : public EnumAttributeBase
 	{
@@ -349,4 +349,4 @@ namespace Vcl { namespace RTTI {
 		/// Function pointer to the stored setter
 		Setter _setter;
 	};
-}}
+}

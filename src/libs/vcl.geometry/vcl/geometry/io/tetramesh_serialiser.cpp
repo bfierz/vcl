@@ -27,7 +27,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Geometry { namespace IO {
+namespace Vcl::Geometry::IO {
 	void TetraMeshDeserialiser::begin()
 	{
 	}
@@ -81,4 +81,4 @@ namespace Vcl { namespace Geometry { namespace IO {
 	void TetraMeshDeserialiser::addNormal(const Vector3f&)
 	{
 	}
-}}}
+}

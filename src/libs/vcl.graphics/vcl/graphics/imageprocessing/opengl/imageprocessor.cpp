@@ -31,7 +31,7 @@
 #include <vcl/graphics/runtime/opengl/resource/texture2d.h>
 #include <vcl/util/hashedstring.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL {
 	ImageProcessor::ImageProcessor()
 	{
 		Runtime::SamplerDescription desc;
@@ -151,4 +151,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 		// Insert buffer write barrier
 		glMemoryBarrier(GL_SHADER_IMAGE_ACCESS_BARRIER_BIT | GL_SHADER_STORAGE_BARRIER_BIT);
 	}
-}}}}
+}

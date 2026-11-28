@@ -33,7 +33,7 @@
 // VCL
 #include <vcl/core/simd/vectorscalar.h>
 
-namespace Vcl { namespace Util {
+namespace Vcl::Util {
 	template<int N>
 	struct FastMath
 	{
@@ -80,4 +80,4 @@ namespace Vcl { namespace Util {
 			return x & static_cast<T>(127);
 		}
 	};
-}}
+}

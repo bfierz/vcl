@@ -35,7 +35,7 @@
 #include <vcl/core/memory/allocator.h>
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry {
 	class PropertyBase
 	{
 	public:
@@ -502,4 +502,4 @@ namespace Vcl { namespace Geometry {
 	private:
 		const Property<value_type, index_type>* _property;
 	};
-}}
+}

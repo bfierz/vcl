@@ -36,7 +36,7 @@
 #include <vcl/graphics/runtime/opengl/state/sampler.h>
 #include <vcl/graphics/runtime/opengl/state/shaderprogram.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL {
 	class ImageProcessor : public ImageProcessing::ImageProcessor
 	{
 	public:
@@ -71,4 +71,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 		//! Linear sampler to handle texture input
 		std::unique_ptr<Runtime::OpenGL::Sampler> _linearSampler;
 	};
-}}}}
+}

@@ -32,7 +32,7 @@
 #include <vcl/graphics/runtime/opengl/resource/buffer.h>
 #include <vcl/graphics/runtime/opengl/state/shaderprogram.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics {
 	class Histogram
 	{
 	public:
@@ -78,4 +78,4 @@ namespace Vcl { namespace Graphics {
 		//! Buffer accumulating the partial results
 		owner_ptr<Runtime::OpenGL::Buffer> _partialHistograms;
 	};
-}}
+}

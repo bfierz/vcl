@@ -32,7 +32,7 @@
 #include <vcl/graphics/opengl/commandstream.h>
 #include <vcl/graphics/runtime/state/rasterizerstate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	/*!
 	 *	\brief OpenGL abstraction of the rasterization related pipeline states
 	 */
@@ -69,4 +69,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		//! Description of the rasterization state
 		RasterizerDescription _desc;
 	};
-}}}}
+}

@@ -27,10 +27,10 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute {
+namespace Vcl::Compute {
 	Kernel::Kernel(const std::string& name)
 	: _name(name)
 	{
 		VclRequire(!name.empty(), "Name of function is valid.");
 	}
-}}
+}

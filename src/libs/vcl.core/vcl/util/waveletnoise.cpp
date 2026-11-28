@@ -136,7 +136,7 @@ namespace {
 #undef ADD_WEIGHTED
 }
 
-namespace Vcl { namespace Util {
+namespace Vcl::Util {
 	using namespace Details;
 
 	template<int N>
@@ -524,7 +524,7 @@ namespace Vcl { namespace Util {
 	template class WaveletNoise<32>;
 	template class WaveletNoise<64>;
 	template class WaveletNoise<128>;
-}}
+}
 #if defined(VCL_COMPILER_MSVC) && defined(VCL_CHECK_CORE_GUIDELINES) && (_MSC_VER >= 1910)
 #	pragma warning(pop)
 #elif defined(VCL_COMPILER_CLANG)

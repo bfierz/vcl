@@ -31,7 +31,7 @@
 #include <vcl/core/contract.h>
 #include <vcl/math/math.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry {
 	namespace detail {
 		template<typename Real>
 		VCL_STRONG_INLINE Real inv(const Real& x)
@@ -367,4 +367,4 @@ namespace Vcl { namespace Geometry {
 	{
 		return distanceImpl(tri, p, barycentric, r);
 	}
-}}
+}

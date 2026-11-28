@@ -35,7 +35,7 @@
 #include <vcl/components/entitymanager.h>
 #include <vcl/components/system.h>
 
-namespace Vcl { namespace Components {
+namespace Vcl::Components {
 	/*!
 	 * \class SystemManager
 	 * \brief Base for all systems
@@ -98,4 +98,4 @@ namespace Vcl { namespace Components {
 		//! Systems updated by this manager
 		std::vector<Core::owner_ptr<System>> _systems;
 	};
-}}
+}

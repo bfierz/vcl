@@ -72,7 +72,7 @@ namespace std {
 // Scope guard presentation:
 // https://github.com/CppCon/CppCon2015/blob/master/Presentations/Declarative%20Control%20Flow/Declarative%20Control%20Flow%20-%20Andrei%20Alexandrescu%20-%20CppCon%202015.pdf
 
-namespace Vcl { namespace Util { namespace Detail {
+namespace Vcl::Util::Detail {
 	class UncaughtExceptionCounter
 	{
 	public:
@@ -192,7 +192,7 @@ namespace Vcl { namespace Util { namespace Detail {
 		return ScopeGuard<typename std::decay<FunctionType>::type>(
 			std::forward<FunctionType>(fn));
 	}
-}}}
+}
 
 #define VCL_SCOPE_EXIT \
 	auto VCL_ANONYMOUS_VARIABLE(VCL_SCOPE_EXIT_STATE) = ::Vcl::Util::Detail::ScopeGuardOnExit() + [&]() noexcept

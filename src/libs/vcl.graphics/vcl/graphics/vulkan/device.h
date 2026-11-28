@@ -41,7 +41,7 @@
 #include <vcl/graphics/vulkan/context.h>
 #include <vcl/graphics/vulkan/memory.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan {
 	class Device final
 	{
 	public:
@@ -139,4 +139,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 		//! Sorted memory configurations
 		std::vector<MemoryHeap> _memoryHeaps;
 	};
-}}}
+}

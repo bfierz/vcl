@@ -35,7 +35,7 @@
 #include <vcl/graphics/cameracontroller.h>
 #include <vcl/graphics/trackball.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics {
 	class TrackballCameraController : public CameraController
 	{
 	public:
@@ -80,4 +80,4 @@ namespace Vcl { namespace Graphics {
 		//! Accumulated rotation around the object
 		Eigen::Transform<float, 3, Eigen::Affine> _objAccumTransform{ Eigen::Transform<float, 3, Eigen::Affine>::Identity() };
 	};
-}}
+}

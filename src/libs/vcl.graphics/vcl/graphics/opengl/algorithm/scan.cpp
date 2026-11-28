@@ -32,7 +32,7 @@
 #include "scan.glslinc"
 #include "scan.comp"
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics {
 	namespace {
 		unsigned int factorRadix2(unsigned int& log2L, unsigned int L)
 		{
@@ -224,4 +224,4 @@ namespace Vcl { namespace Graphics {
 		// Insert buffer write barrier
 		glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT);
 	}
-}}
+}

@@ -39,7 +39,7 @@
 #include <vcl/graphics/vulkan/context.h>
 #include <vcl/graphics/vulkan/memory.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan {
 	struct GenericTextureDescription : public TextureBaseDescription
 	{
 		GenericTextureDescription(TextureType type, const Texture1DDescription& desc);
@@ -131,4 +131,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 	VCL_VULKAN_DECLARE_TEXTURE(TextureCubeArray, TextureCubeDescription);
 
 #undef VCL_VULKAN_DECLARE_TEXTURE
-}}}}
+}

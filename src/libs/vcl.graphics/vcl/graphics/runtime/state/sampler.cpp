@@ -27,7 +27,7 @@
 // C++ Standard Library
 #include <limits>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime {
 	SamplerDescription::SamplerDescription()
 	{
 		Filter = FilterType::MinMagMipLinear;
@@ -49,4 +49,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 	: _desc(desc)
 	{
 	}
-}}}
+}

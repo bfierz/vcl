@@ -30,7 +30,7 @@
 // C++ standard library
 #include <limits>
 
-namespace Vcl { namespace Mathematics { namespace Solver {
+namespace Vcl::Mathematics::Solver {
 	class JacobiContext
 	{
 	public:
@@ -91,4 +91,4 @@ namespace Vcl { namespace Mathematics { namespace Solver {
 		//! Number of iterations the solver needed
 		int _iterations = 0;
 	};
-}}}
+}

@@ -36,7 +36,7 @@
 #include <vcl/core/memory/smart_ptr.h>
 #include <vcl/graphics/runtime/resource/buffer.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime {
 	//! Range of a buffer
 	class BufferRange
 	{
@@ -106,4 +106,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 		: BufferView(std::move(view)) {}
 		T* operator->() { return reinterpret_cast<T*>(data()); }
 	};
-}}}
+}

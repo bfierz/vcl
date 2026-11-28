@@ -27,7 +27,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics {
 	void TrackballCameraController::reset()
 	{
 		if (!camera())
@@ -229,4 +229,4 @@ namespace Vcl { namespace Graphics {
 		camera()->setPosition(position);
 		camera()->setTarget(target);
 	}
-}}
+}

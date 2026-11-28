@@ -56,13 +56,13 @@ struct SecondaryNameComponent
 	std::string Name;
 };
 
-namespace Vcl { namespace Components {
+namespace Vcl::Components {
 	template<>
 	struct ComponentTraits<SecondaryNameComponent>
 	{
 		static const bool IsUnique{ false };
 	};
-}}
+}
 
 TEST(EntityManagerTest, CreateDestroyEntites)
 {

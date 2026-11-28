@@ -52,7 +52,7 @@
 #endif
 // clang-format on
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	class FbBindPoint
 	{
 	public:
@@ -303,4 +303,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 			VCL_NO_SWITCH_DEFAULT;
 		}
 	}
-}}}}
+}

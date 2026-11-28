@@ -27,7 +27,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace OpenGL {
+namespace Vcl::Graphics::OpenGL {
 	const char* GL::getProfileInfo()
 	{
 		GLint profile;
@@ -217,4 +217,4 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 			return false;
 		}
 	}
-}}}
+}

@@ -30,7 +30,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace OpenGL {
+namespace Vcl::Graphics::OpenGL {
 	void CommandStream::bind()
 	{
 		for (auto tok = _commands.begin(); tok != _commands.end(); ++tok)
@@ -322,4 +322,4 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 	{
 		return *(float*)&tok;
 	}
-}}}
+}

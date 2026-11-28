@@ -24,7 +24,7 @@
  */
 #include <vcl/graphics/runtime/state/devicefeatures.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime {
 	namespace {
 		bool isDualSourceFactor(Blend factor)
 		{
@@ -126,4 +126,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 
 		return {};
 	}
-}}}
+}

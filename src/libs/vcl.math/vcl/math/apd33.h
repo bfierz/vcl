@@ -31,7 +31,7 @@
 // VCL
 #include <vcl/core/simd/vectorscalar.h>
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics {
 	/**
 	 * Original implementation by:
 	 *  2018 - Kugelstadt, Koschier, Bender - Fast Corotated FEM using Operator Splitting
@@ -45,4 +45,4 @@ namespace Vcl { namespace Mathematics {
 	int AnalyticPolarDecomposition(const Eigen::Matrix<float8, 3, 3>& A, Eigen::Quaternion<float8>& Q);
 	int AnalyticPolarDecomposition(const Eigen::Matrix<float16, 3, 3>& A, Eigen::Quaternion<float16>& Q);
 	int AnalyticPolarDecomposition(const Eigen::Matrix3d& A, Eigen::Quaterniond& q);
-}}
+}

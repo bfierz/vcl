@@ -37,7 +37,7 @@
 #include <vcl/graphics/vulkan/context.h>
 #include <vcl/graphics/vulkan/descriptorheap.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan {
 	class GraphicsPipelineState : public Runtime::PipelineState
 	{
 	public:
@@ -120,4 +120,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 		//! Vulkan pipeline state
 		VkPipeline _state{ VK_NULL_HANDLE };
 	};
-}}}}
+}

@@ -36,7 +36,7 @@
 // VCL
 #include <vcl/graphics/runtime/state/inputlayout.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan {
 	//! Convert the input layout description
 	//! \param desc Input layout to convert
 	//! \param bindings Storage for the converted vertex buffer bindings
@@ -46,4 +46,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 		const InputLayoutDescription& desc,
 		std::vector<VkVertexInputBindingDescription>& bindings,
 		std::vector<VkVertexInputAttributeDescription>& attributes);
-}}}}
+}

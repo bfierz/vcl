@@ -31,7 +31,7 @@
 #include <vcl/core/flags.h>
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime {
 	VCL_DECLARE_FLAGS(BufferUsage,
 
 					  //! Buffer is mappable so the it is readable by the CPU
@@ -108,4 +108,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 		//! Buffer usage
 		Flags<BufferUsage> _usage2;
 	};
-}}}
+}

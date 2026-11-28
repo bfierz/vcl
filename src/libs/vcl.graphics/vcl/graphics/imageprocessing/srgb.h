@@ -30,11 +30,11 @@
 // VCL
 #include <vcl/graphics/imageprocessing/task.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing {
 	class SRGB : public Task
 	{
 	public:
 		SRGB();
 		~SRGB() override = default;
 	};
-}}}
+}

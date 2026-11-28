@@ -35,7 +35,7 @@
 #include <vcl/graphics/runtime/webgpu/state/rasterizerstate.h>
 #include <vcl/graphics/webgpu/webgpu.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU {
 	WGPUPrimitiveTopology convert(PrimitiveType type)
 	{
 		// clang-format off
@@ -159,4 +159,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
 
 		_pipeline = wgpuDeviceCreateComputePipeline(device, &compute_pipeline_desc);
 	}
-}}}}
+}

@@ -28,7 +28,7 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics {
 	enum class Handedness
 	{
 		LeftHanded = 0,
@@ -174,4 +174,4 @@ namespace Vcl { namespace Graphics {
 				Handedness handedness = Handedness::RightHanded) const override;
 		};
 	}
-}}
+}

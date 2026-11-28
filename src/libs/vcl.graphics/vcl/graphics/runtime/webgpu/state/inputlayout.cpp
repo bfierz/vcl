@@ -26,7 +26,7 @@
 
 // VCL
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU {
 	WGPUVertexFormat toWebGPU(SurfaceFormat format)
 	{
 		// clang-format off
@@ -99,4 +99,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
 
 		return { webgpu_buffer_desc, webgpu_attrib_desc };
 	}
-}}}}
+}

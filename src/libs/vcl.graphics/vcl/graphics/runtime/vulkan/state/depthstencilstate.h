@@ -34,7 +34,7 @@
 #include <vcl/graphics/runtime/state/common.h>
 #include <vcl/graphics/runtime/state/depthstencilstate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan {
 	VkCompareOp toVulkan(ComparisonFunction func);
 	VkPipelineDepthStencilStateCreateInfo toVulkan(const DepthStencilDescription& desc);
-}}}}
+}

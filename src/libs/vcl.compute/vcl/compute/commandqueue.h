@@ -36,7 +36,7 @@
 #include <vcl/compute/buffer.h>
 #include <vcl/core/memory/smart_ptr.h>
 
-namespace Vcl { namespace Compute {
+namespace Vcl::Compute {
 	class CommandQueue
 	{
 	protected:
@@ -69,4 +69,4 @@ namespace Vcl { namespace Compute {
 		void write(ref_ptr<Vcl::Compute::Buffer> dst, const void* src, bool blocking = false);
 		void fill(ref_ptr<Vcl::Compute::Buffer> dst, const void* pattern, size_t pattern_size);
 	};
-}}
+}

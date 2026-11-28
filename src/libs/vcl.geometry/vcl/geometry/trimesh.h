@@ -42,7 +42,7 @@
 #include <vcl/geometry/propertygroup.h>
 #include <vcl/geometry/simplex.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry {
 	class TriMesh;
 
 	template<>
@@ -160,4 +160,4 @@ namespace Vcl { namespace Geometry {
 			return faceProperties().property<T>(name);
 		}
 	};
-}}
+}

@@ -27,7 +27,7 @@
 // VCL
 #include <vcl/util/hashedstring.h>
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI {
 	// Stores pointer to instatiated type objects.
 	// This registry is non-owning. Initialization and cleanup
 	// must be performed by the calling code.
@@ -77,4 +77,4 @@ namespace Vcl { namespace RTTI {
 		const auto meta = metas.find(hash);
 		return (meta == metas.end()) ? nullptr : meta->second;
 	}
-}}
+}

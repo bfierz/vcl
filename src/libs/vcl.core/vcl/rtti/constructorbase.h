@@ -46,7 +46,7 @@
 #include <vcl/core/contract.h>
 #include <vcl/core/span.h>
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI {
 	template<typename T, typename... Ts>
 	auto& head(std::tuple<T, Ts...> t)
 	{
@@ -329,4 +329,4 @@ namespace Vcl { namespace RTTI {
 		//! Indicate whether a standard ctor is available
 		bool _hasStandardConstructor{ false };
 	};
-}}
+}

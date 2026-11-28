@@ -28,7 +28,7 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/webgpu/webgpu.h>
 
-namespace Vcl { namespace Graphics { namespace WebGPU {
+namespace Vcl::Graphics::WebGPU {
 	namespace {
 		WGPUPresentMode toWebGPU(PresentMode mode)
 		{
@@ -161,4 +161,4 @@ namespace Vcl { namespace Graphics { namespace WebGPU {
 		auto swap_chain = static_cast<SwapChain*>(userdata1);
 		swap_chain->_completedFrames = swap_chain->_requestedFrame;
 	}
-}}}
+}

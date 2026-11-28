@@ -32,7 +32,7 @@
 #include <stdexcept>
 #include <utility>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	/// Generic VCL OpenGL error
 	class gl_error : public std::runtime_error
 	{
@@ -72,4 +72,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		//! OpenGL resource Id
 		GLuint _glId{ 0 };
 	};
-}}}}
+}

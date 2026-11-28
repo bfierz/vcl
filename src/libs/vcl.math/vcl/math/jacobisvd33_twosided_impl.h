@@ -44,7 +44,7 @@ VCL_END_EXTERNAL_HEADERS
 //#define VCL_MATH_TWOSIDEDJACOBI_USE_RSQRT
 //#define VCL_MATH_TWOSIDEDJACOBI_USE_RCP
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics {
 	template<typename T>
 	struct TwoSidedJacobiTraits
 	{};
@@ -504,4 +504,4 @@ namespace Vcl { namespace Mathematics {
 
 		return iter;
 	}
-}}
+}

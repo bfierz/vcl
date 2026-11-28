@@ -32,7 +32,7 @@
 // VCL library
 #include <vcl/util/stringparser.h>
 
-namespace Vcl { namespace Geometry { namespace IO {
+namespace Vcl::Geometry::IO {
 	static int convertToIndex(const std::string& str, int latest_idx)
 	{
 		int idx = atoi(str.c_str());
@@ -265,4 +265,4 @@ namespace Vcl { namespace Geometry { namespace IO {
 		// End writing the mesh
 		serialiser->end();
 	}
-}}}
+}

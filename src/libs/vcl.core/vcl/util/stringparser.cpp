@@ -29,7 +29,7 @@
 #include <stdexcept>
 #include <sstream>
 
-namespace Vcl { namespace Util {
+namespace Vcl::Util {
 	StringParser::StringParser()
 	: _streamBuffer(BufferSize)
 	, _currentBuffer(_streamBuffer.data())
@@ -237,4 +237,4 @@ namespace Vcl { namespace Util {
 
 		return true;
 	}
-}}
+}

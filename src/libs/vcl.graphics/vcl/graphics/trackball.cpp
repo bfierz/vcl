@@ -27,7 +27,7 @@
 // VCL
 #include <vcl/math/math.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics {
 	void Trackball::reset(const Eigen::Vector3f& up)
 	{
 		_rotate = false;
@@ -121,4 +121,4 @@ namespace Vcl { namespace Graphics {
 		//Eigen::Vector3f weighted_axis = axis.normalized()*sin(phi/2.0f);
 		//return{ cos(phi / 2.0f), weighted_axis.x(), weighted_axis.y(), weighted_axis.z() };
 	}
-}}
+}

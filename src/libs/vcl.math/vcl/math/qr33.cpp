@@ -28,7 +28,7 @@
 #define VCL_MATH_JACOBIQR_USE_RSQRT
 #include <vcl/math/qr33_impl.h>
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics {
 	void JacobiQR(Eigen::Matrix<float, 3, 3>& R, Eigen::Matrix<float, 3, 3>& Q)
 	{
 		// Initialize Q
@@ -114,4 +114,4 @@ namespace Vcl { namespace Mathematics {
 		HouseholderQR<double, 0>(R, Q);
 		HouseholderQR<double, 1>(R, Q);
 	}
-}}
+}

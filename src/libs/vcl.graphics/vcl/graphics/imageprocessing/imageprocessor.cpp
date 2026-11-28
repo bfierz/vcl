@@ -27,7 +27,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing {
 	void ImageProcessor::execute(Task* filter)
 	{
 		std::stack<Task*, std::vector<Task*>> queue;
@@ -72,4 +72,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 
 		temporary.erase(task);
 	}
-}}}
+}

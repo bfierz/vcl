@@ -28,7 +28,7 @@
 
 // VCL
 
-namespace Vcl { namespace Compute {
+namespace Vcl::Compute {
 	CommandQueue::CommandQueue(CommandQueue&&)
 	{
 	}
@@ -65,4 +65,4 @@ namespace Vcl { namespace Compute {
 	{
 		fill(BufferView{ dst }, pattern, pattern_size);
 	}
-}}
+}

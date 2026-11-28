@@ -36,7 +36,7 @@
 #include <vcl/graphics/runtime/opengl/resource/resource.h>
 #include <vcl/graphics/runtime/resource/texture.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	class Framebuffer : public Resource
 	{
 	public:
@@ -74,4 +74,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		//! Depth target
 		const Runtime::Texture* _depthTarget{ nullptr };
 	};
-}}}}
+}

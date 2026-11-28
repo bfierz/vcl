@@ -27,7 +27,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL {
 	Tonemap::Tonemap(ImageProcessor* processor)
 	{
 		// Kernel source
@@ -139,4 +139,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 
 		processor->enqueKernel(_reinhardKernelId, output->width(), output->height(), &output, &output_range, nr_outputs, inputs, input_ranges, nr_inputs);
 	}
-}}}}
+}

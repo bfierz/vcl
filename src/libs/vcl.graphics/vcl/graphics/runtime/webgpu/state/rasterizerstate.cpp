@@ -30,7 +30,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU {
 	WGPUCullMode toWebGPU(CullModeMethod op)
 	{
 		switch (op)
@@ -57,4 +57,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
 		dss->depthBiasClamp = desc.SlopeScaledDepthBias;
 		dss->depthBiasSlopeScale = desc.SlopeScaledDepthBias;
 	}
-}}}}
+}

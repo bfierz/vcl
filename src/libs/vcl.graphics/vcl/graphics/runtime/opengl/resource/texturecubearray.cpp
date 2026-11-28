@@ -27,7 +27,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	TextureCubeArray::TextureCubeArray(
 		const TextureCubeDescription& desc,
 		const TextureResource* init_data)
@@ -71,4 +71,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		glTexSubImage3D(GL_TEXTURE_CUBE_MAP_ARRAY, mip, 0, 0, 0, w, h, 6 * l, img_fmt.Format, img_fmt.Type, data.data());
 #endif
 	}
-}}}}
+}

@@ -32,7 +32,7 @@
 // VCL
 #include <vcl/util/stringparser.h>
 
-namespace Vcl { namespace Geometry { namespace IO {
+namespace Vcl::Geometry::IO {
 	void TetGenSerialiser::load(AbstractDeserialiser* deserialiser, const std::string& path) const
 	{
 		using namespace std;
@@ -183,4 +183,4 @@ namespace Vcl { namespace Geometry { namespace IO {
 		fin_node.close();
 		fin_ele.close();
 	}
-}}}
+}

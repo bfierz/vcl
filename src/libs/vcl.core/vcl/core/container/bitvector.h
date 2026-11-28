@@ -34,7 +34,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Core {
+namespace Vcl::Core {
 	/*!
 	 *	Picking up an idea formulated in:
 	 *	http://upcoder.com/9/fast-resettable-flag-vector/
@@ -200,4 +200,4 @@ namespace Vcl { namespace Core {
 		//! Bits. Each short represents a single bit.
 		container_t _bits;
 	};
-}}
+}

@@ -30,11 +30,11 @@
 // VCL
 #include <vcl/graphics/imageprocessing/task.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing {
 	class Luminance : public Task
 	{
 	public:
 		Luminance();
 		~Luminance() override = default;
 	};
-}}}
+}

@@ -42,7 +42,7 @@
 #include <vcl/geometry/propertygroup.h>
 #include <vcl/geometry/simplex.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry {
 	class MultiIndexTriMesh;
 
 	template<>
@@ -116,4 +116,4 @@ namespace Vcl { namespace Geometry {
 		std::vector<PropertyPtr<DependentFace, FaceId>> _additionalFaceLayers;
 		std::vector<PropertyGroup<DependentVertedId>> _additionalVertexLayers;
 	};
-}}
+}

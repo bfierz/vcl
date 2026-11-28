@@ -32,7 +32,7 @@
 #include <vcl/graphics/imageprocessing/luminance.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL {
 	class Luminance : public ImageProcessing::Luminance
 	{
 	public:
@@ -49,4 +49,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 		//! Kernel used to down-scale the image
 		size_t _downscaleKernelId;
 	};
-}}}}
+}

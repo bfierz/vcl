@@ -38,7 +38,7 @@
 #include <vcl/geometry/tetrahedron.h>
 #include <vcl/math/math.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry {
 
 	enum class RayBoxIntersectionAlgorithm
 	{
@@ -217,4 +217,4 @@ namespace Vcl { namespace Geometry {
 	 * https://github.com/erich666/jgt-code/blob/master/Volume_07/Number_2/Ganovelli2002/tet_a_tet.h
 	 */
 	bool intersects(const Tetrahedron<float, 3>& t0, const Tetrahedron<float, 3>& t1);
-}}
+}

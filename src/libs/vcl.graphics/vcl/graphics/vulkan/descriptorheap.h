@@ -41,7 +41,7 @@
 #include <vcl/graphics/runtime/vulkan/resource/texture.h>
 #include <vcl/graphics/vulkan/context.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan {
 	class CommandBuffer;
 	class DescriptorHeap;
 
@@ -181,4 +181,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 		//! Sampler owned by each sampler slot
 		std::vector<VkSampler> _samplerObjects;
 	};
-}}}
+}

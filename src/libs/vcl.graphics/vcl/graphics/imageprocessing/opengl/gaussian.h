@@ -32,7 +32,7 @@
 #include <vcl/graphics/imageprocessing/gaussian.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL {
 	class Gaussian : public ImageProcessing::Gaussian
 	{
 	public:
@@ -46,4 +46,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 		size_t _horizontalKernelId;
 		size_t _verticalKernelId;
 	};
-}}}}
+}

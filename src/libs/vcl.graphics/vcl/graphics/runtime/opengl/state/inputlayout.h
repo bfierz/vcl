@@ -37,7 +37,7 @@
 #include <vcl/graphics/runtime/resource/buffer.h>
 #include <vcl/graphics/runtime/state/inputlayout.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	struct VertexLayoutElement
 	{
 		GLint NrComponents;
@@ -68,4 +68,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		//! Vertex array object that caches the input layout
 		GLuint _vaoID{ 0 };
 	};
-}}}}
+}

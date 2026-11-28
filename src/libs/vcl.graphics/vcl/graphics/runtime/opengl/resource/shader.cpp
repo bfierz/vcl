@@ -34,7 +34,7 @@
 
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	nonstd::expected<Shader, std::string> makeShader(ShaderType type, int tag, const char* source, std::initializer_list<const char*> headers)
 	{
 		Shader shader{ type, tag, source, headers };
@@ -178,4 +178,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 
 		return GL_NONE;
 	}
-}}}}
+}

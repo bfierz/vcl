@@ -40,7 +40,7 @@
 #	define typename_msvc typename
 #endif
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry {
 	template<typename IndexT>
 	class PropertyGroup
 	{
@@ -235,4 +235,4 @@ namespace Vcl { namespace Geometry {
 		//! Allocated storage for each property
 		size_t _propertyAllocation;
 	};
-}}
+}

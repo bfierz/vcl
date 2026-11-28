@@ -67,7 +67,7 @@
 #endif
 // clang-format on
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	void flushBufferRange(Runtime::Buffer& buffer, size_t offset, size_t size)
 	{
 		static_cast<Buffer*>(&buffer)->flushRange(offset, size);
@@ -302,4 +302,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 
 		glCopyNamedBufferSubDataVCL(_glId, target.id(), srcOffset, dstOffset, size);
 	}
-}}}}
+}

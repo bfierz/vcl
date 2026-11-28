@@ -35,7 +35,7 @@
 
 // VCL
 
-namespace Vcl { namespace Util {
+namespace Vcl::Util {
 	class StringParser
 	{
 	public:
@@ -76,4 +76,4 @@ namespace Vcl { namespace Util {
 		//! Reached end of stream?
 		bool _eos{ false };
 	};
-}}
+}

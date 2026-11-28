@@ -32,7 +32,7 @@
 #include <vcl/core/contract.h>
 #include <vcl/math/math.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry {
 	template<typename Scalar, int Dim>
 	class Tetrahedron
 	{
@@ -178,4 +178,4 @@ namespace Vcl { namespace Geometry {
 	private:
 		vector_t _data[4];
 	};
-}}
+}

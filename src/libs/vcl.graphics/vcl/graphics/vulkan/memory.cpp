@@ -30,7 +30,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan {
 	MemoryHeap::MemoryHeap(const Device* dev, size_t size, int heap_index, int type_index, MemoryHeapType type, VkMemoryPropertyFlags flags)
 	: _device(dev)
 	, _type(type)
@@ -88,4 +88,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 	{
 		vkUnmapMemory(*_context, _memory);
 	}
-}}}
+}

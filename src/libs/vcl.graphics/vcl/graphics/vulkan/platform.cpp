@@ -34,7 +34,7 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan {
 	void initializeVulkan(std::vector<VkLayerProperties>& layers, std::vector<VkExtensionProperties>& availableExtensions, std::multimap<std::string, std::string>& extensionsPerLayer)
 	{
 		VkResult res;
@@ -255,4 +255,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 
 		return _devices[idx];
 	}
-}}}
+}

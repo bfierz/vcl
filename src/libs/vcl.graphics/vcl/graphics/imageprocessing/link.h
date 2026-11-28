@@ -35,7 +35,7 @@
 // VCL
 #include <vcl/graphics/runtime/resource/texture.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing {
 	class InputSlot;
 	class OutputSlot;
 	class Task;
@@ -146,4 +146,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 		unsigned int _width{ 0 };
 		unsigned int _height{ 0 };
 	};
-}}}
+}

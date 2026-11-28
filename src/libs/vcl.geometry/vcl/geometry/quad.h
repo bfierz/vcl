@@ -28,7 +28,7 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry {
 	template<typename Scalar, int Dim>
 	class Quad
 	{
@@ -56,4 +56,4 @@ namespace Vcl { namespace Geometry {
 	private:
 		vector_t _data[4];
 	};
-}}
+}

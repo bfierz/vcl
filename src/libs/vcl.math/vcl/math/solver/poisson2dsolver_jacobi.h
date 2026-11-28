@@ -35,7 +35,7 @@
 #include <vcl/math/solver/jacobi.h>
 #include <vcl/math/solver/poisson.h>
 
-namespace Vcl { namespace Mathematics { namespace Solver {
+namespace Vcl::Mathematics::Solver {
 	template<typename Real>
 	class Poisson2DJacobiCtx : public JacobiContext
 	{
@@ -175,4 +175,4 @@ namespace Vcl { namespace Mathematics { namespace Solver {
 		//! Temporary buffer for the updated solution
 		vector_t _next;
 	};
-}}}
+}

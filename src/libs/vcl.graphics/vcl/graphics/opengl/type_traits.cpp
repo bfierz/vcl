@@ -46,7 +46,7 @@
 	const GLint RenderTypeTrait<type>::Size = sizeof(type);                   \
 	const bool RenderTypeTrait<type>::IsIntegral = integral
 
-namespace Vcl { namespace Graphics { namespace OpenGL {
+namespace Vcl::Graphics::OpenGL {
 	GLenum AnyRenderType::internalFormat() const { return _gate().internalFormat(); }
 	GLenum AnyRenderType::format() const { return _gate().format(); }
 	GLenum AnyRenderType::componentType() const { return _gate().componentType(); }
@@ -151,4 +151,4 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 	VCL_GRAPHICS_RTT(NormalizedUnsignedByte3, GL_RGB8UI,  GL_RGB,  GL_UNSIGNED_BYTE, 3, false);
 	VCL_GRAPHICS_RTT(NormalizedUnsignedByte4, GL_RGBA8UI, GL_RGBA, GL_UNSIGNED_BYTE, 4, false);
 	// clang-format on
-}}}
+}

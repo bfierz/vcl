@@ -31,7 +31,7 @@
 #include <cmath>
 #include <vector>
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics {
 	/*!
 	 *	Wavlet stack implementation from "Kim, Thürey - Wavelet Turbulence for Fluid Simulation"
 	 */
@@ -70,4 +70,4 @@ namespace Vcl { namespace Mathematics {
 		float* mBufferHighFreq;
 		float* mBufferHalfSize;
 	};
-}}
+}

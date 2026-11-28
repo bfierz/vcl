@@ -32,7 +32,7 @@
 #include <vcl/graphics/imageprocessing/tonemap.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL {
 	class Tonemap : public ImageProcessing::Tonemap
 	{
 	public:
@@ -51,4 +51,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 	private:
 		size_t _reinhardKernelId;
 	};
-}}}}
+}

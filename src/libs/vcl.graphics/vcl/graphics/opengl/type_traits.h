@@ -33,7 +33,7 @@
 #include <vcl/graphics/surfaceformat.h>
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace OpenGL {
+namespace Vcl::Graphics::OpenGL {
 	template<typename T>
 	struct RenderTypeTrait
 	{
@@ -229,4 +229,4 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 	extern template struct RenderTypeTrait<NormalizedUnsignedByte3>;
 	extern template struct RenderTypeTrait<NormalizedUnsignedByte4>;
 #endif // VCL_GRAPHICS_OPENGL_RENDERTYPETRAITS_INST
-}}}
+}

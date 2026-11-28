@@ -31,7 +31,7 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/opengl/gl.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	using namespace Vcl::Graphics::OpenGL;
 
 	RasterizerState::RasterizerState(const RasterizerDescription& desc)
@@ -183,4 +183,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 
 		return GL_INVALID_ENUM;
 	}
-}}}}
+}

@@ -30,7 +30,7 @@
 #include <vcl/rtti/metatypeconstructor.h>
 #include <vcl/rtti/metatypelookup.h>
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI {
 	template<typename T>
 	template<typename Args>
 	DynamicConstructableType<T>* DynamicConstructableType<T>::inherit()
@@ -103,4 +103,4 @@ namespace Vcl { namespace RTTI {
 
 		return this;
 	}
-}}
+}

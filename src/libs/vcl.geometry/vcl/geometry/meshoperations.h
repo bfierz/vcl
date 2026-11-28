@@ -39,7 +39,7 @@
 #include <vcl/core/span.h>
 #include <vcl/geometry/cell.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry {
 	template<typename VertexId>
 	uint64_t makeEdgeHash(VertexId p0, VertexId p1)
 	{
@@ -197,4 +197,4 @@ namespace Vcl { namespace Geometry {
 			normals[triangles[idx][2].id()] += angles.z() * n;
 		}
 	}
-}}
+}

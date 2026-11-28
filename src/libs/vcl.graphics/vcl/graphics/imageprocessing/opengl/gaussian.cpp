@@ -30,7 +30,7 @@
 // Local
 #include "3rdparty/GaussianBlur.h"
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL {
 	Gaussian::Gaussian(ImageProcessor* processor)
 	{
 		// Various Kernels from http://dev.theomader.com/gaussian-kernel-calculator/
@@ -189,4 +189,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 
 		processor->enqueKernel(_verticalKernelId, output_range.z(), output_range.w(), &voutput, &output_range, nr_outputs, &vinput, &input_range, nr_inputs);
 	}
-}}}}
+}

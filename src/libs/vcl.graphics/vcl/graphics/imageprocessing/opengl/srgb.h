@@ -32,7 +32,7 @@
 #include <vcl/graphics/imageprocessing/srgb.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL {
 	class SRGB : public ImageProcessing::SRGB
 	{
 	public:
@@ -45,4 +45,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 	private:
 		size_t _kernelId;
 	};
-}}}}
+}

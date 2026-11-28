@@ -28,7 +28,7 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics {
 	VCL_STRONG_INLINE constexpr float sq(float a) noexcept
 	{
 		return a * a;
@@ -218,4 +218,4 @@ namespace Vcl { namespace Mathematics {
 	{
 		return pi<T>() / static_cast<T>(180);
 	}
-}}
+}

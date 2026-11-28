@@ -38,7 +38,7 @@
 #include <vcl/graphics/runtime/resource/shader.h>
 #include <vcl/graphics/opengl/gl.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	class Shader : public Runtime::Shader, public Resource
 	{
 	public:
@@ -66,4 +66,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 	/// Create a new shader from a SPIR-V binary
 	/// @returns The compiled shader, or the error-string in case of failure
 	nonstd::expected<Shader, std::string> makeShader(ShaderType type, int tag, stdext::span<const uint8_t> binary_data, stdext::span<const unsigned int> spec_indices = {}, stdext::span<const unsigned int> spec_values = {});
-}}}}
+}

@@ -34,7 +34,7 @@
 // Compute shader
 #include "histogram.comp"
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics {
 	Histogram::Histogram(unsigned int nr_elements, unsigned int nr_buckets)
 	: _maxNrElements(nr_elements)
 	, _maxNrBuckets(nr_buckets)
@@ -129,4 +129,4 @@ namespace Vcl { namespace Graphics {
 		// Insert buffer write barrier
 		glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT);
 	}
-}}
+}

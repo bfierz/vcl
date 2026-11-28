@@ -35,7 +35,7 @@
 #include <vcl/graphics/runtime/vulkan/resource/texture.h>
 #include <vcl/graphics/vulkan/context.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan {
 	Semaphore::Semaphore() = default;
 
 	Semaphore::Semaphore(Context* context)
@@ -498,4 +498,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 		VkResult res = vkQueueWaitIdle(_queue);
 		VclCheck(res == VK_SUCCESS, "Command buffer recording began.");
 	}
-}}}
+}

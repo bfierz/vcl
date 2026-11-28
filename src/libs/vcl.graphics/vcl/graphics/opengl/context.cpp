@@ -125,7 +125,7 @@ namespace {
 	}
 }
 
-namespace Vcl { namespace Graphics { namespace OpenGL {
+namespace Vcl::Graphics::OpenGL {
 
 	bool Context::_vertex_array_attrib_iformat_bug = false;
 
@@ -480,4 +480,4 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 		// Register debug callback
 		glDebugMessageCallback(OpenGLDebugMessageCallback, nullptr);
 	}
-}}}
+}

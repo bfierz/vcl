@@ -29,7 +29,7 @@
 #include <vcl/core/enummap.h>
 #include <vcl/graphics/vulkan/tools.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan {
 
 	namespace {
 		// clang-format off
@@ -84,4 +84,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 
 		return vi;
 	}
-}}}}
+}

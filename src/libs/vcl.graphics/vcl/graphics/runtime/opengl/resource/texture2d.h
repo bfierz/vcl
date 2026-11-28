@@ -31,7 +31,7 @@
 // VCL
 #include <vcl/graphics/runtime/opengl/resource/texture.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	class Texture2D final : public Texture
 	{
 	public:
@@ -45,4 +45,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		void allocImpl(GLenum colour_fmt) override;
 		void updateImpl(const TextureResource& data) override;
 	};
-}}}}
+}

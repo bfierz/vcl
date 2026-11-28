@@ -36,7 +36,7 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/vulkan/device.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan {
 
 	CommandPool::CommandPool(VkDevice device, uint32_t queue_index)
 	: _device(device)
@@ -401,4 +401,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 	{
 		return _cmdPools[queueIdx][type];
 	}
-}}}
+}

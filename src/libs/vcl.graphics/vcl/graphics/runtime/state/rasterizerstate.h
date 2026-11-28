@@ -27,7 +27,7 @@
 // VCL configuration
 #include <vcl/config/global.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime {
 	enum class FillModeMethod
 	{
 		Wireframe = 2,
@@ -54,4 +54,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 		bool MultisampleEnable{ false };
 		bool AntialiasedLineEnable{ false };
 	};
-}}}
+}

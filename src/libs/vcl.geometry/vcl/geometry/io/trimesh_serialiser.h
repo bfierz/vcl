@@ -36,7 +36,7 @@
 #include <vcl/geometry/io/serialiser.h>
 #include <vcl/geometry/trimesh.h>
 
-namespace Vcl { namespace Geometry { namespace IO {
+namespace Vcl::Geometry::IO {
 	class TriMeshDeserialiser : public AbstractDeserialiser
 	{
 	public:
@@ -67,4 +67,4 @@ namespace Vcl { namespace Geometry { namespace IO {
 		std::vector<Eigen::Vector3f> _positions;
 		std::vector<std::array<unsigned int, 3>> _faces;
 	};
-}}}
+}

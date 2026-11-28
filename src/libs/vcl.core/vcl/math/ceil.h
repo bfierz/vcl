@@ -27,7 +27,7 @@
 // VCL configuration
 #include <vcl/config/global.h>
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics {
 	inline constexpr uint32_t ceil(uint32_t val, uint32_t N) noexcept
 	{
 		const uint32_t div = (val + (N - 1)) / N;
@@ -165,4 +165,4 @@ namespace Vcl { namespace Mathematics {
 		const uint64_t res = (val + 1023) & 0xfffffffffffffC00;
 		return res;
 	}
-}}
+}

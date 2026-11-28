@@ -32,7 +32,7 @@
 #include <vcl/graphics/runtime/opengl/resource/resource.h>
 #include <vcl/graphics/runtime/state/sampler.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL {
 	class Sampler : public Runtime::Sampler, public Resource
 	{
 	public:
@@ -44,4 +44,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		GLenum convert(TextureAddressMode mode) const;
 		GLenum convert(ComparisonFunction func) const;
 	};
-}}}}
+}

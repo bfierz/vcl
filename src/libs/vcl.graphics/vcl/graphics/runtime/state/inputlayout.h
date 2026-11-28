@@ -36,7 +36,7 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime {
 	template<typename VertexDataType>
 	struct InputLayoutTypeTrait
 	{
@@ -114,4 +114,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 		std::vector<InputAttributeElement> _elements;
 		std::vector<int> _locations;
 	};
-}}}
+}

@@ -34,10 +34,10 @@
 // VCL
 #include <vcl/geometry/io/serialiser.h>
 
-namespace Vcl { namespace Geometry { namespace IO {
+namespace Vcl::Geometry::IO {
 	class TetGenSerialiser : public Serialiser
 	{
 	public: // Read mesh file
 		void load(AbstractDeserialiser* deserialiser, const std::string& path) const override;
 	};
-}}}
+}

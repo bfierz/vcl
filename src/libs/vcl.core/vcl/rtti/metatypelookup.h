@@ -33,7 +33,7 @@
 // VCL
 #include <vcl/rtti/metatype.h>
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI {
 	// Forward declaration
 	class Type;
 
@@ -85,7 +85,7 @@ namespace Vcl { namespace RTTI {
 	template<typename MetaType>
 	struct MetaLookup<const MetaType*> : public MetaLookup<MetaType*>
 	{};
-}}
+}
 
 template<typename T>
 const Vcl::RTTI::Type* vcl_meta_type()

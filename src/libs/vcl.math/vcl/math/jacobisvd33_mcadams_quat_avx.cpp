@@ -60,7 +60,7 @@
 
 #	include <vcl/math/mcadams/Singular_Value_Decomposition_Preamble.hpp>
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics {
 	int McAdamsJacobiSVD(Eigen::Matrix<float8, 3, 3>& A, Eigen::Quaternion<float8>& U, Eigen::Quaternion<float8>& V, unsigned int sweeps)
 	{
 		using ::sqrt;
@@ -101,7 +101,7 @@ namespace Vcl { namespace Mathematics {
 
 		return JACOBI_CONJUGATION_SWEEPS * 3 + 3;
 	}
-}}
+}
 #	ifdef VCL_COMPILER_MSVC
 #		pragma warning(default : 4700)
 #		pragma runtime_checks("u", restore)
