@@ -50,7 +50,7 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 	class AnyRenderType
 	{
 	public:
-		typedef const AnyRenderType& (*DynamicRenderTypeGate)();
+		using DynamicRenderTypeGate = const AnyRenderType& (*)();
 
 	protected:
 		AnyRenderType(DynamicRenderTypeGate gate)
@@ -86,8 +86,8 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 	class RenderType : public AnyRenderType
 	{
 	public:
-		typedef T Type;
-		typedef RenderTypeTrait<T> TypeTrait;
+		using Type = T;
+		using TypeTrait = RenderTypeTrait<T>;
 
 	public:
 		RenderType()

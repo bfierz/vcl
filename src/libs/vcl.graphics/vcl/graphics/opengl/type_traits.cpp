@@ -29,7 +29,7 @@
 	template<>                                                                \
 	struct RenderTypeTrait<type>                                              \
 	{                                                                         \
-		typedef type Type;                                                    \
+		using Type = type;                                                    \
 		static const GLenum InternalFormat;                                   \
 		static const GLenum Format;                                           \
 		static const GLenum ComponentType;                                    \
@@ -58,7 +58,7 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 	template<>
 	struct RenderTypeTrait<void>
 	{
-		typedef void Type;
+		using Type = void;
 		static const GLenum InternalFormat;
 		static const GLenum Format;
 		static const GLenum ComponentType;
