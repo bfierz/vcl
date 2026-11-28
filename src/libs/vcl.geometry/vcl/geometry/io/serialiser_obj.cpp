@@ -194,7 +194,7 @@ namespace Vcl { namespace Geometry { namespace IO {
 	{
 		using namespace std;
 
-		if (serialiser == NULL) return;
+		if (serialiser == nullptr) return;
 
 		// Definition of the IO format
 		Eigen::IOFormat io_format(8, 0, "", " ", "", "", "", "");

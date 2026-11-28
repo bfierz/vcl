@@ -75,7 +75,7 @@ TEST_F(VulkanComputeTest, ComputeShader)
 
 	// Compile the shader stages
 	Runtime::Vulkan::Shader cs(*_context.get(), ShaderType::ComputeShader, 0, SaxpySpirvCS32);
-	EXPECT_TRUE(cs.getCreateInfo().module != 0);
+	EXPECT_TRUE(cs.getCreateInfo().module != VK_NULL_HANDLE);
 	EXPECT_EQ(cs.pushConstantSize(), sizeof(KernelParameters));
 
 	// Bindless heap, which defines the layout of all pipelines

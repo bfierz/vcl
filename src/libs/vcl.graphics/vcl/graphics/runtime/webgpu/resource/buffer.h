@@ -37,7 +37,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
 	class Buffer : public Runtime::Buffer
 	{
 	public:
-		Buffer(WGPUDevice device, const BufferDescription& desc, const BufferInitData* init_data = nullptr, WGPUQueue queue_id = 0);
+		Buffer(WGPUDevice device, const BufferDescription& desc, const BufferInitData* init_data = nullptr, WGPUQueue queue_id = nullptr);
 		virtual ~Buffer();
 
 		//! Resource handle
