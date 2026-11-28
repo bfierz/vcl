@@ -52,7 +52,7 @@ namespace std140 {
 	{
 		float x, y, z, w;
 
-		vec4() {}
+		vec4() = default;
 		vec4(float x_, float y_, float z_, float w_)
 		: x(x_), y(y_), z(z_), w(w_) {}
 		vec4(const Eigen::Vector4f& v)
@@ -63,7 +63,7 @@ namespace std140 {
 	{
 		vec4 cols[4];
 
-		mat4() {}
+		mat4() = default;
 		mat4(const Eigen::Matrix4f& m)
 		{
 			cols[0] = vec4{ Eigen::Vector4f{ m.col(0) } };

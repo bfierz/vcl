@@ -43,9 +43,7 @@ namespace Vcl { namespace Geometry {
 		: _name(name), _size(0), _allocated(0)
 		{}
 
-		inline PropertyBase(const PropertyBase& rhs)
-		: _name(rhs._name), _size(rhs._size), _allocated(rhs._allocated)
-		{}
+		inline PropertyBase(const PropertyBase& rhs) = default;
 
 		inline PropertyBase(PropertyBase&& rhs)
 		: _name(""), _size(0), _allocated(0)

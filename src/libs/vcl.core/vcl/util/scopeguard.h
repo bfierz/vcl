@@ -79,8 +79,7 @@ namespace Vcl { namespace Util { namespace Detail {
 		UncaughtExceptionCounter()
 		: _exceptionCount(std::uncaught_exceptions()) {}
 
-		UncaughtExceptionCounter(const UncaughtExceptionCounter& other)
-		: _exceptionCount(other._exceptionCount) {}
+		UncaughtExceptionCounter(const UncaughtExceptionCounter& other) = default;
 
 		bool isNewUncaughtException() noexcept
 		{

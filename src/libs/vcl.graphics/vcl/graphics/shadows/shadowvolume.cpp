@@ -34,9 +34,7 @@ VCL_END_EXTERNAL_HEADERS
 #include <vcl/math/math.h>
 
 namespace Vcl { namespace Graphics {
-	ShadowMapVolume::~ShadowMapVolume()
-	{
-	}
+	ShadowMapVolume::~ShadowMapVolume() = default;
 
 	ShadowMapAlgorithm ShadowMapVolume::shadowMapAlgorithm() const
 	{
@@ -68,9 +66,7 @@ namespace Vcl { namespace Graphics {
 	{
 	}
 
-	PerspectiveShadowMapVolume::~PerspectiveShadowMapVolume()
-	{
-	}
+	PerspectiveShadowMapVolume::~PerspectiveShadowMapVolume() = default;
 
 	const Eigen::Vector3f& PerspectiveShadowMapVolume::position() const
 	{
@@ -186,9 +182,7 @@ namespace Vcl { namespace Graphics {
 	{
 	}
 
-	OrthographicShadowMapVolume::~OrthographicShadowMapVolume()
-	{
-	}
+	OrthographicShadowMapVolume::~OrthographicShadowMapVolume() = default;
 
 	const Eigen::Vector3f& OrthographicShadowMapVolume::position() const
 	{
@@ -334,9 +328,7 @@ namespace Vcl { namespace Graphics {
 			update(frustum);
 	}
 
-	ParallelSplitOrthographicShadowMapVolume::~ParallelSplitOrthographicShadowMapVolume()
-	{
-	}
+	ParallelSplitOrthographicShadowMapVolume::~ParallelSplitOrthographicShadowMapVolume() = default;
 
 	void ParallelSplitOrthographicShadowMapVolume::update(const Vcl::Graphics::PerspectiveViewFrustum<float>* frustum)
 	{

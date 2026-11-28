@@ -71,9 +71,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
 		}
 	}
 
-	Buffer::~Buffer()
-	{
-	}
+	Buffer::~Buffer() = default;
 
 	void Buffer::unmap() const
 	{

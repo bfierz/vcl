@@ -450,9 +450,7 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 	{
 	}
 
-	CommandQueue::~CommandQueue()
-	{
-	}
+	CommandQueue::~CommandQueue() = default;
 
 	void CommandQueue::submit(
 		stdext::span<VkCommandBuffer> buffers,

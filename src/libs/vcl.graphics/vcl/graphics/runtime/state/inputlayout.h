@@ -100,14 +100,7 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 			std::swap(_locations, rhs._locations);
 		}
 
-		InputLayoutDescription& operator=(const InputLayoutDescription& rhs)
-		{
-			_bindings = rhs._bindings;
-			_elements = rhs._elements;
-			_locations = rhs._locations;
-
-			return *this;
-		}
+		InputLayoutDescription& operator=(const InputLayoutDescription& rhs) = default;
 
 	public:
 		const std::vector<InputBindingElement>& bindings() const { return _bindings; }
