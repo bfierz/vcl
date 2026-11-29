@@ -168,10 +168,10 @@ namespace Vcl::Util::Detail
 	};
 
 	template<typename FunctionType>
-	ScopeGuardForNewException<typename std::decay<FunctionType>::type, true>
+	ScopeGuardForNewException<std::decay_t<FunctionType>, true>
 	operator+(ScopeGuardOnFail, FunctionType&& fn)
 	{
-		return ScopeGuardForNewException<typename std::decay<FunctionType>::type, true>(
+		return ScopeGuardForNewException<std::decay_t<FunctionType>, true>(
 			std::forward<FunctionType>(fn));
 	}
 
@@ -180,10 +180,10 @@ namespace Vcl::Util::Detail
 	};
 
 	template<typename FunctionType>
-	ScopeGuardForNewException<typename std::decay<FunctionType>::type, false>
+	ScopeGuardForNewException<std::decay_t<FunctionType>, false>
 	operator+(ScopeGuardOnSuccess, FunctionType&& fn)
 	{
-		return ScopeGuardForNewException<typename std::decay<FunctionType>::type, false>(
+		return ScopeGuardForNewException<std::decay_t<FunctionType>, false>(
 			std::forward<FunctionType>(fn));
 	}
 
@@ -192,10 +192,10 @@ namespace Vcl::Util::Detail
 	};
 
 	template<typename FunctionType>
-	ScopeGuard<typename std::decay<FunctionType>::type>
+	ScopeGuard<std::decay_t<FunctionType>>
 	operator+(ScopeGuardOnExit, FunctionType&& fn)
 	{
-		return ScopeGuard<typename std::decay<FunctionType>::type>(
+		return ScopeGuard<std::decay_t<FunctionType>>(
 			std::forward<FunctionType>(fn));
 	}
 }

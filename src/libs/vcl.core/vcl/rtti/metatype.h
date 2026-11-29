@@ -119,7 +119,7 @@ public:                              \
 			static ConstructableType<name> init(const char (&str)[N])                                                                   \
 			{                                                                                                                           \
 				ConstructableType<name> type{ str,                                                                                      \
-											  sizeof(name), std::alignment_of<name>::value };                                           \
+											  sizeof(name), std::alignment_of_v<name> };                                                \
 				construct(&type);                                                                                                       \
 				return type;                                                                                                            \
 			}                                                                                                                           \

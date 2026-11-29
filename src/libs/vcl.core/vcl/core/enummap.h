@@ -102,7 +102,7 @@ namespace Vcl
 	template<typename From, typename To, size_t Size>
 	class EnumMap
 	{
-		static_assert(std::is_enum<From>::value, "Keys must be an enumeration.");
+		static_assert(std::is_enum_v<From>, "Keys must be an enumeration.");
 
 	public:
 		template<size_t N>
