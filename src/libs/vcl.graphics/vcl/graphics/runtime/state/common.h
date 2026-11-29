@@ -37,7 +37,8 @@
 #include <vcl/core/memory/smart_ptr.h>
 #include <vcl/graphics/runtime/resource/texture.h>
 
-namespace Vcl::Graphics::Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	enum class ComparisonFunction
 	{
 		Never = 1,

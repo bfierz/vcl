@@ -30,7 +30,8 @@
 // C++ standard library
 #include <functional>
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	enum class SurfaceFormat
 	{
 		Unknown,
@@ -88,7 +89,8 @@ namespace Vcl::Graphics {
 	bool isDepthFormat(SurfaceFormat fmt);
 }
 
-namespace std {
+namespace std
+{
 	template<>
 	struct hash<Vcl::Graphics::SurfaceFormat>
 	{

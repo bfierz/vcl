@@ -32,7 +32,8 @@
 extern uint32_t RadixSortCL[];
 extern size_t RadixSortCLSize;
 
-namespace Vcl { namespace Core { namespace OpenCL {
+namespace Vcl::Core::OpenCL
+{
 	RadixSort::RadixSort(Vcl::Compute::OpenCL::Context* ctx, unsigned int maxElements)
 	: _ownerCtx(ctx)
 	, _scan(ctx, maxElements / 2 / LocalSize * 16)
@@ -198,4 +199,4 @@ namespace Vcl { namespace Core { namespace OpenCL {
 			totalBlocks,
 			LocalMemory(2 * LocalSize * sizeof(unsigned int)));
 	}
-}}}
+}

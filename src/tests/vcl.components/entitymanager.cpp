@@ -56,7 +56,8 @@ struct SecondaryNameComponent
 	std::string Name;
 };
 
-namespace Vcl::Components {
+namespace Vcl::Components
+{
 	template<>
 	struct ComponentTraits<SecondaryNameComponent>
 	{

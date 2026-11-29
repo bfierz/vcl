@@ -35,7 +35,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::Runtime::WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	Shader::Shader(
 		WGPUDevice device,
 		ShaderType type,

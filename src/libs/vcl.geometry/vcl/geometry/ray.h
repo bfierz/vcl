@@ -31,7 +31,8 @@
 // Eigen
 #include <Eigen/Geometry>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Scalar, int Dim>
 	class Ray
 	{

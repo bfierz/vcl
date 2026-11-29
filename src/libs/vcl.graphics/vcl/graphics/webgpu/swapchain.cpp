@@ -28,8 +28,10 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/webgpu/webgpu.h>
 
-namespace Vcl::Graphics::WebGPU {
-	namespace {
+namespace Vcl::Graphics::WebGPU
+{
+	namespace
+	{
 		WGPUPresentMode toWebGPU(PresentMode mode)
 		{
 			switch (mode)

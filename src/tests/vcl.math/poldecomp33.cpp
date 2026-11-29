@@ -42,7 +42,8 @@ VCL_BEGIN_EXTERNAL_HEADERS
 VCL_END_EXTERNAL_HEADERS
 
 // Common functions
-namespace {
+namespace
+{
 	template<typename Scalar>
 	Vcl::Core::InterleavedArray<Scalar, 3, 3, -1> createRandomProblems(size_t nr_problems)
 	{

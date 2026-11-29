@@ -36,7 +36,8 @@
 #include <vcl/core/simd/intrinsics_avx.h>
 #include <vcl/core/simd/intrinsics_avx512.h>
 
-namespace Vcl::Core::Simd {
+namespace Vcl::Core::Simd
+{
 	//! Type of vectorization extension
 	enum class SimdExt
 	{
@@ -698,7 +699,8 @@ namespace Vcl::Core::Simd {
 		}
 	};
 
-	namespace Details {
+	namespace Details
+	{
 		template<typename T>
 		VCL_STRONG_INLINE T nop(T a) noexcept
 		{

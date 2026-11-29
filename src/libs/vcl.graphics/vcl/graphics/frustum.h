@@ -32,7 +32,8 @@
 #include <array>
 #include <memory>
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	// Forward declaration
 	class Camera;
 	class MatrixFactory;

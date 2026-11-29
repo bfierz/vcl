@@ -35,7 +35,8 @@
 #include <vcl/core/memory/allocator.h>
 #include <vcl/core/contract.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	class PropertyBase
 	{
 	public:
@@ -80,7 +81,8 @@ namespace Vcl::Geometry {
 		size_t _allocated;
 	};
 
-	namespace Internal {
+	namespace Internal
+	{
 		template<typename T>
 		struct PropertyMemberType
 		{

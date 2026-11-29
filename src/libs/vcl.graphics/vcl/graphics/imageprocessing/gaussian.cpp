@@ -24,7 +24,8 @@
  */
 #include <vcl/graphics/imageprocessing/gaussian.h>
 
-namespace Vcl::Graphics::ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	Gaussian::Gaussian()
 	{
 		TaskDescription desc;

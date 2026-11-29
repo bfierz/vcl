@@ -34,7 +34,8 @@
 
 #ifdef VCL_VULKAN_SUPPORT
 
-namespace Vcl::Graphics::Runtime::Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 	VkBufferUsageFlags convert(Flags<BufferUsage> usage)
 	{
 		VkBufferUsageFlags flags = 0;

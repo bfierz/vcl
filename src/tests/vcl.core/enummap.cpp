@@ -34,7 +34,8 @@ VCL_BEGIN_EXTERNAL_HEADERS
 #include <gtest/gtest.h>
 VCL_END_EXTERNAL_HEADERS
 
-namespace {
+namespace
+{
 	// Starts at one and has a gap, like the graphics state enumerations
 	enum class Colour
 	{

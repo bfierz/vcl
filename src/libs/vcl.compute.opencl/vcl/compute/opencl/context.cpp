@@ -33,7 +33,8 @@
 #include <vcl/core/memory/smart_ptr.h>
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	Context::Context(const Device& dev)
 	: Compute::Context()
 	, _dev(dev)
@@ -88,4 +89,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 		_queues.emplace_back(Core::make_owner<OpenCL::CommandQueue>(this));
 		return _queues.back();
 	}
-}}}
+}

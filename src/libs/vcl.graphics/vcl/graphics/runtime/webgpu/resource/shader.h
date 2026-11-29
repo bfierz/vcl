@@ -37,7 +37,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl::Graphics::Runtime::WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	class Shader : public Runtime::Shader
 	{
 	public:

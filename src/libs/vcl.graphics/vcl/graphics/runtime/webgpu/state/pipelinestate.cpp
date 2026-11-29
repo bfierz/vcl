@@ -35,7 +35,8 @@
 #include <vcl/graphics/runtime/webgpu/state/rasterizerstate.h>
 #include <vcl/graphics/webgpu/webgpu.h>
 
-namespace Vcl::Graphics::Runtime::WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	WGPUPrimitiveTopology convert(PrimitiveType type)
 	{
 		// clang-format off

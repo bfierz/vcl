@@ -36,7 +36,8 @@
 #include <vcl/compute/buffer.h>
 #include <vcl/core/memory/smart_ptr.h>
 
-namespace Vcl::Compute {
+namespace Vcl::Compute
+{
 	class CommandQueue
 	{
 	protected:

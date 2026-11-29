@@ -36,7 +36,8 @@
 #include <vcl/graphics/vulkan/device.h>
 #include <vcl/graphics/vulkan/tools.h>
 
-namespace Vcl::Graphics::Runtime::Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 	GenericTextureDescription::GenericTextureDescription(TextureType type, const Texture1DDescription& desc)
 	{
 		Type = type;
@@ -89,7 +90,8 @@ namespace Vcl::Graphics::Runtime::Vulkan {
 		MipLevels = std::max(1u, desc.MipLevels);
 	}
 
-	namespace {
+	namespace
+	{
 		// Every texture type is listed, all types not 1D or 3D are 2D images
 		// clang-format off
 		constexpr EnumMapping<TextureType, VkImageType> ImageTypesTable[] = {

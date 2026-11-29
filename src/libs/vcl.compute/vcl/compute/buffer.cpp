@@ -24,7 +24,8 @@
  */
 #include <vcl/compute/buffer.h>
 
-namespace Vcl::Compute {
+namespace Vcl::Compute
+{
 	ConstBufferView::ConstBufferView(ref_ptr<const Buffer> buf)
 	: ConstBufferView(buf, 0, buf->size())
 	{

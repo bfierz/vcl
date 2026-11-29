@@ -50,7 +50,8 @@
 #include "bindless.frag.spv.h"
 #include "triangle.mesh.spv.h"
 
-namespace {
+namespace
+{
 	const stdext::span<const uint32_t> VertexShader32{ reinterpret_cast<uint32_t*>(ColourSpirvVSData), ColourSpirvVSSize / 4 };
 	const stdext::span<const uint32_t> FragmentShader32{ reinterpret_cast<uint32_t*>(ColourSpirvFSData), ColourSpirvFSSize / 4 };
 	const stdext::span<const uint32_t> FullscreenVertexShader32{ reinterpret_cast<uint32_t*>(FullscreenSpirvVSData), FullscreenSpirvVSSize / 4 };

@@ -32,7 +32,8 @@
 #include <vcl/graphics/imageprocessing/gaussian.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl::Graphics::ImageProcessing::OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL
+{
 	class Gaussian : public ImageProcessing::Gaussian
 	{
 	public:

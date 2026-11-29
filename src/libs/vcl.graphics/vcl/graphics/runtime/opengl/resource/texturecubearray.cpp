@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	TextureCubeArray::TextureCubeArray(
 		const TextureCubeDescription& desc,
 		const TextureResource* init_data)

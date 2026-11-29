@@ -31,7 +31,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl::Graphics::Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	void Texture::initializeTexture(
 		TextureType t,
 		const TextureBaseDescription& desc,

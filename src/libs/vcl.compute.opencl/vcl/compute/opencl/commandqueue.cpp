@@ -28,7 +28,8 @@
 #include <vcl/compute/opencl/buffer.h>
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	CommandQueue::CommandQueue(Context* owner)
 	: Compute::CommandQueue()
 	, _ownerCtx(owner)
@@ -86,4 +87,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 
 		VCL_CL_SAFE_CALL(clEnqueueFillBuffer(_queue, (cl_mem)clBuffer, pattern, pattern_size, dst.offset(), dst.size(), 0, nullptr, nullptr));
 	}
-}}}
+}

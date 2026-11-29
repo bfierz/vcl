@@ -35,7 +35,8 @@
 #include <vcl/compute/opencl/context.h>
 #include <vcl/compute/buffer.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	class Buffer : public Compute::Buffer
 	{
 	public:
@@ -66,4 +67,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 		//! Pointer to a host shadow copy
 		void* _hostPtr{ nullptr };
 	};
-}}}
+}

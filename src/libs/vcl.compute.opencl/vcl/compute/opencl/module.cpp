@@ -33,7 +33,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	Core::owner_ptr<Module> Module::loadFromSource(Context* ctx, const int8_t* source, size_t size)
 	{
 		using namespace std;
@@ -103,4 +104,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 	{
 		return _module;
 	}
-}}}
+}

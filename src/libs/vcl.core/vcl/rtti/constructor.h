@@ -53,7 +53,8 @@
 	auto VCL_PP_JOIN(Object, _constructor_bases) = Vcl::Core::make_array_from_tuple<const Vcl::RTTI::ConstructorBase*>(VCL_PP_JOIN(Object, _constructors));
 #define VCL_RTTI_REGISTER_CTORS(Object) type->registerConstructors(VCL_PP_JOIN(Object, _constructor_bases));
 
-namespace Vcl::RTTI {
+namespace Vcl::RTTI
+{
 	template<typename T>
 	struct extract
 	{

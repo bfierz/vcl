@@ -39,7 +39,8 @@
 #include "problems.h"
 
 // Common functions
-namespace {
+namespace
+{
 	template<typename Scalar>
 	void checkSolution(
 		size_t nr_problems,

@@ -32,7 +32,8 @@
 #include <vcl/core/memory/allocator.h>
 #include <vcl/core/contract.h>
 
-namespace Vcl::Core {
+namespace Vcl::Core
+{
 	const int DynamicStride = -1;
 
 	/*!

@@ -46,7 +46,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/core/span.h>
 
-namespace Vcl::RTTI {
+namespace Vcl::RTTI
+{
 	template<typename T, typename... Ts>
 	auto& head(std::tuple<T, Ts...> t)
 	{

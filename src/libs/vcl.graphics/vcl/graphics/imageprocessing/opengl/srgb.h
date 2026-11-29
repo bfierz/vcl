@@ -32,7 +32,8 @@
 #include <vcl/graphics/imageprocessing/srgb.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl::Graphics::ImageProcessing::OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL
+{
 	class SRGB : public ImageProcessing::SRGB
 	{
 	public:

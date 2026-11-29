@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	Buffer::Buffer(Context* ctx, BufferAccess hostAccess, int size)
 	: Compute::Buffer(hostAccess, size)
 	, _ownerCtx(ctx)
@@ -62,4 +63,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 
 		allocate();
 	}
-}}}
+}

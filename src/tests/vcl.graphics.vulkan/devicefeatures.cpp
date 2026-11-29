@@ -33,7 +33,8 @@
 // Test
 #include "test.h"
 
-namespace {
+namespace
+{
 	using namespace Vcl::Graphics::Runtime;
 
 	//! Shader without backend, used to mark a stage as set

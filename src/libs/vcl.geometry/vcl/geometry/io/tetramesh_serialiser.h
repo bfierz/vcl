@@ -36,7 +36,8 @@
 #include <vcl/geometry/io/serialiser.h>
 #include <vcl/geometry/tetramesh.h>
 
-namespace Vcl::Geometry::IO {
+namespace Vcl::Geometry::IO
+{
 	class TetraMeshDeserialiser : public AbstractDeserialiser
 	{
 	public:

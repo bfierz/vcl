@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/geometry/meshoperations.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	TetraMesh::TetraMesh(const std::vector<IndexDescriptionTrait<TetraMesh>::Vertex>& vertices, const std::vector<std::array<IndexDescriptionTrait<TetraMesh>::IndexType, 4>>& volumes)
 	: _surfaceData("SurfaceGroup")
 	{

@@ -27,7 +27,8 @@
 // VCL libraries
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	Sampler::Sampler(const SamplerDescription& desc)
 	: Runtime::Sampler(desc)
 	{

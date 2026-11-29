@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/math/apd33_impl.h>
 
-namespace Vcl::Mathematics {
+namespace Vcl::Mathematics
+{
 	int AnalyticPolarDecomposition(const Eigen::Matrix<float, 3, 3>& A, Eigen::Quaternion<float>& q)
 	{
 		return Impl::AnalyticPolarDecomposition(A, q);

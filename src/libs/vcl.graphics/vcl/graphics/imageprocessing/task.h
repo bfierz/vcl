@@ -37,7 +37,8 @@
 #include <vcl/graphics/imageprocessing/link.h>
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl::Graphics::ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	class ImageProcessor;
 
 	enum class InputSlotType

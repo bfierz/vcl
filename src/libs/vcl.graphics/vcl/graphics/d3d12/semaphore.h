@@ -34,7 +34,8 @@
 // Windows Runtime Library
 #include <wrl/client.h>
 
-namespace Vcl { namespace Graphics { namespace D3D12 {
+namespace Vcl::Graphics::D3D12
+{
 	//! Fence with a host event to wait for it
 	class Semaphore
 	{
@@ -86,4 +87,4 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 #endif
 		uint64_t _value{ 0 };
 	};
-}}}
+}

@@ -52,7 +52,8 @@
 #	define glVertexArrayAttribFormatVCL(idx, loc, size, type, normalized, offset) glVertexAttribFormat(loc, size, type, normalized, offset)
 #endif
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	InputLayout::InputLayout(const Runtime::InputLayoutDescription& desc)
 	: _desc(desc)
 	{

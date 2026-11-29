@@ -30,7 +30,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
+namespace Vcl::Graphics::Runtime::D3D12
+{
 	D3D12_COMPARISON_FUNC toD3D12(ComparisonFunction op)
 	{
 		// clang-format off
@@ -94,4 +95,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 
 		return d3d12_desc;
 	}
-}}}}
+}

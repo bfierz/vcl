@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Geometry::IO {
+namespace Vcl::Geometry::IO
+{
 	struct AbstractDeserialiser
 	{
 		virtual ~AbstractDeserialiser() = default;

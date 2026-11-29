@@ -41,7 +41,8 @@
 #include <vcl/graphics/runtime/vulkan/resource/texture.h>
 #include <vcl/graphics/vulkan/context.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	class CommandBuffer;
 	class DescriptorHeap;
 

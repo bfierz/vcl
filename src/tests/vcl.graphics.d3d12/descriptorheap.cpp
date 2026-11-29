@@ -51,7 +51,8 @@
 
 extern std::unique_ptr<Vcl::Graphics::D3D12::Device> device;
 
-namespace {
+namespace
+{
 	Vcl::Graphics::Runtime::Texture2DDescription makeTexture2DDescription(Vcl::Graphics::SurfaceFormat format, Vcl::Flags<Vcl::Graphics::Runtime::TextureUsage> usage, uint32_t width, uint32_t height)
 	{
 		Vcl::Graphics::Runtime::Texture2DDescription desc;

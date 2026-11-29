@@ -34,7 +34,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/runtime/state/blendstate.h>
 
-namespace Vcl::Graphics::Runtime::Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 	VkPipelineColorBlendAttachmentState toVulkan(const RenderTargetBlendDescription& desc);
 
 	//! Convert the blend description

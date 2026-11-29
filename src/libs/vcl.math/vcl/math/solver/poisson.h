@@ -28,8 +28,10 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
-namespace Vcl::Mathematics::Solver {
-	namespace Detail {
+namespace Vcl::Mathematics::Solver
+{
+	namespace Detail
+	{
 		template<typename Real>
 		void updateStencil(unsigned int i, unsigned int dim, Real s, Real& c, Real& r, Real& l)
 		{

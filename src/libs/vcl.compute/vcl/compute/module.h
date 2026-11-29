@@ -36,7 +36,8 @@
 #include <vcl/compute/kernel.h>
 #include <vcl/core/memory/smart_ptr.h>
 
-namespace Vcl::Compute {
+namespace Vcl::Compute
+{
 	class Module
 	{
 	public:

@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	Texture3D::Texture3D(
 		const Texture3DDescription& desc,
 		const TextureResource* init_data)

@@ -38,7 +38,8 @@
 #include <vcl/compute/module.h>
 #include <vcl/core/memory/smart_ptr.h>
 
-namespace Vcl::Compute {
+namespace Vcl::Compute
+{
 	class Context
 	{
 	public:

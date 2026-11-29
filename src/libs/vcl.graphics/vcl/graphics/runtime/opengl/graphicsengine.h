@@ -45,7 +45,8 @@
 #include <vcl/graphics/runtime/state/pipelinestate.h>
 #include <vcl/graphics/runtime/state/sampler.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	class Frame;
 
 	class Fence final

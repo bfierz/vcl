@@ -31,7 +31,8 @@
 // VCL
 #include <vcl/graphics/runtime/opengl/resource/texture.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	class Texture3D final : public Texture
 	{
 	public:

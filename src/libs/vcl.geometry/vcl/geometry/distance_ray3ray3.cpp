@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/simd/memory.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Real>
 	Real distanceImpl(
 		const Ray<Real, 3>& ray_a,

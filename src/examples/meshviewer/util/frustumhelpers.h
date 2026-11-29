@@ -28,7 +28,8 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
-namespace Vcl { namespace Util {
+namespace Vcl::Util
+{
 	Eigen::Vector4f computeFrustumSize(const Eigen::Vector4f& frustum);
 
 	Eigen::Vector3f intersectRayPlane(const Eigen::Vector3f& p0, const Eigen::Vector3f& dir, const Eigen::Vector4f& plane);
@@ -36,4 +37,4 @@ namespace Vcl { namespace Util {
 	float computePlaneVertexDistance(const Eigen::Vector4f& eq, const Eigen::Vector3f& v);
 
 	void computePlaneFrustumIntersection(const Eigen::Vector4f& plane, const Eigen::Matrix4f& View, const Eigen::Vector4f& Frustum, std::vector<Eigen::Vector3f>& vertices);
-}}
+}

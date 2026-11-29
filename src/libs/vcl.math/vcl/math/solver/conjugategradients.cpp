@@ -27,7 +27,8 @@
 // C++ standard library
 #include <limits>
 
-namespace Vcl::Mathematics::Solver {
+namespace Vcl::Mathematics::Solver
+{
 	bool ConjugateGradients::solve(ConjugateGradientsContext* ctx, double* residual)
 	{
 		int dofs = ctx->size();

@@ -33,7 +33,8 @@
 #	define M_PI 3.1415926535897932384626433832795
 #endif
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	Camera::Camera(std::shared_ptr<MatrixFactory> factory)
 	: Camera({ 1, 1, 1 }, { 0, 0, 0 }, std::move(factory))
 	{

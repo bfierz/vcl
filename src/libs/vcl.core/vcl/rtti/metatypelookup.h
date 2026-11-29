@@ -33,7 +33,8 @@
 // VCL
 #include <vcl/rtti/metatype.h>
 
-namespace Vcl::RTTI {
+namespace Vcl::RTTI
+{
 	// Forward declaration
 	class Type;
 

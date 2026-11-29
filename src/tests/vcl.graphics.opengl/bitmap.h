@@ -35,7 +35,8 @@
 #include <string>
 #include <vector>
 
-namespace Vcl::IO {
+namespace Vcl::IO
+{
 	class Bitmap
 	{
 	public:

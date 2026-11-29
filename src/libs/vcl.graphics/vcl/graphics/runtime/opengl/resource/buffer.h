@@ -37,7 +37,8 @@
 #include <vcl/graphics/runtime/opengl/resource/resource.h>
 #include <vcl/graphics/runtime/resource/buffer.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 
 	// clang-format off
 	VCL_DECLARE_FLAGS(MapOptions,

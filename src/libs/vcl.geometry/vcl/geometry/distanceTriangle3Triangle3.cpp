@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/simd/memory.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 #define clamp(v, a, b) max((a), min((v), (b)))
 
 	template<typename T>

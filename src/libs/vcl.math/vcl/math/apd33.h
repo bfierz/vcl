@@ -31,7 +31,8 @@
 // VCL
 #include <vcl/core/simd/vectorscalar.h>
 
-namespace Vcl::Mathematics {
+namespace Vcl::Mathematics
+{
 	/**
 	 * Original implementation by:
 	 *  2018 - Kugelstadt, Koschier, Bender - Fast Corotated FEM using Operator Splitting

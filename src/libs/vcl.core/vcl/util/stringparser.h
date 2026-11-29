@@ -35,7 +35,8 @@
 
 // VCL
 
-namespace Vcl::Util {
+namespace Vcl::Util
+{
 	class StringParser
 	{
 	public:

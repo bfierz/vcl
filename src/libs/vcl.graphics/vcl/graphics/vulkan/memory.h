@@ -34,7 +34,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/vulkan/context.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	enum class MemoryHeapType
 	{
 		//! Inaccessible memory heap type

@@ -31,7 +31,8 @@
 // VCL library
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace D3D12 {
+namespace Vcl::Graphics::D3D12
+{
 	/*AnyRenderType D3D::toRenderType(SurfaceFormat fmt)
 	{
 		switch (fmt)
@@ -397,7 +398,8 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 		}
 	}
 
-	namespace {
+	namespace
+	{
 		struct TypelessFormat
 		{
 			DXGI_FORMAT Format;
@@ -483,4 +485,4 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 			return format;
 		}
 	}
-}}}
+}

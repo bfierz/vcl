@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	// Cell types
 	enum class CellType
 	{

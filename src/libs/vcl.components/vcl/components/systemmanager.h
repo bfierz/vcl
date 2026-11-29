@@ -35,7 +35,8 @@
 #include <vcl/components/entitymanager.h>
 #include <vcl/components/system.h>
 
-namespace Vcl::Components {
+namespace Vcl::Components
+{
 	/*!
 	 * \class SystemManager
 	 * \brief Base for all systems

@@ -31,8 +31,10 @@
 #include <vcl/core/contract.h>
 #include <vcl/core/enummap.h>
 
-namespace Vcl::Graphics::Runtime::Vulkan {
-	namespace {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
+	namespace
+	{
 		// clang-format off
 		constexpr EnumMapping<LogicOperation, VkLogicOp> LogicOpsTable[] = {
 			{ LogicOperation::Clear,        VK_LOGIC_OP_CLEAR },

@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Geometry::IO {
+namespace Vcl::Geometry::IO
+{
 	void TriMeshDeserialiser::begin()
 	{
 	}

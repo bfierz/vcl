@@ -30,7 +30,8 @@
 // C++ standard library
 #include <limits>
 
-namespace Vcl::Mathematics::Solver {
+namespace Vcl::Mathematics::Solver
+{
 	class JacobiContext
 	{
 	public:

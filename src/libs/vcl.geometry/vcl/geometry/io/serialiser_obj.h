@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/geometry/io/serialiser.h>
 
-namespace Vcl::Geometry::IO {
+namespace Vcl::Geometry::IO
+{
 	class ObjSerialiser : public Serialiser
 	{
 	public: // Read mesh file

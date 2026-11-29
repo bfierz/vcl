@@ -36,7 +36,8 @@
 #include <vcl/compute/module.h>
 #include <vcl/core/interleavedarray.h>
 
-namespace Vcl { namespace Mathematics { namespace Cuda {
+namespace Vcl::Mathematics::Cuda
+{
 	class JacobiSVD33
 	{
 	public:
@@ -70,4 +71,4 @@ namespace Vcl { namespace Mathematics { namespace Cuda {
 		//! Singular value buffer
 		Core::ref_ptr<Compute::Buffer> _S;
 	};
-}}}
+}

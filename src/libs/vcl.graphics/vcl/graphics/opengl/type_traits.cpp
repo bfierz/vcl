@@ -46,7 +46,8 @@
 	const GLint RenderTypeTrait<type>::Size = sizeof(type);                   \
 	const bool RenderTypeTrait<type>::IsIntegral = integral
 
-namespace Vcl::Graphics::OpenGL {
+namespace Vcl::Graphics::OpenGL
+{
 	GLenum AnyRenderType::internalFormat() const { return _gate().internalFormat(); }
 	GLenum AnyRenderType::format() const { return _gate().format(); }
 	GLenum AnyRenderType::componentType() const { return _gate().componentType(); }

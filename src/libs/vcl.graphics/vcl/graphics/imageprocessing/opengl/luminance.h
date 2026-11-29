@@ -32,7 +32,8 @@
 #include <vcl/graphics/imageprocessing/luminance.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl::Graphics::ImageProcessing::OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL
+{
 	class Luminance : public ImageProcessing::Luminance
 	{
 	public:

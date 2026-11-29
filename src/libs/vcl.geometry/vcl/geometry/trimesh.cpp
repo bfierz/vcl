@@ -24,7 +24,8 @@
  */
 #include <vcl/geometry/trimesh.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	TriMesh::TriMesh(const std::vector<IndexDescriptionTrait<TriMesh>::Vertex>& vertices, const std::vector<std::array<IndexDescriptionTrait<TriMesh>::IndexType, 3>>& faces)
 	{
 		faceProperties().resizeProperties(faces.size());

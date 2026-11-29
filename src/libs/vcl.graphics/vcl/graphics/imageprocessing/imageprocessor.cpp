@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	void ImageProcessor::execute(Task* filter)
 	{
 		std::stack<Task*, std::vector<Task*>> queue;

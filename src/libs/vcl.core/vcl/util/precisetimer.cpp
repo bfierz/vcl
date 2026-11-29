@@ -26,7 +26,8 @@
 
 #include <vcl/core/contract.h>
 
-namespace Vcl::Util {
+namespace Vcl::Util
+{
 
 	void PreciseTimer::start()
 	{

@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	Buffer::Buffer(size_t size, Flags<BufferUsage> usage)
 	: _sizeInBytes(size)
 	, _usage2(usage)

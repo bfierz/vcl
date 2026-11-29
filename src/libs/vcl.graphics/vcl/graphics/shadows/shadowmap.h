@@ -37,7 +37,8 @@
 #include <vcl/graphics/surfaceformat.h>
 
 // Declaration
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	enum class ShadowMapType
 	{
 		None,

@@ -31,7 +31,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	Device::Device(cl_device_id dev)
 	: _device(dev)
 	, _capMajor(0)
@@ -195,4 +196,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 		//VCL_CL_SAFE_CALL(clGetDeviceInfo(dev, CL_DEVICE_VERSION, 1024, buffer, 0));
 		//std::cout << "CL_DEVICE_VERSION: " << stoi(std::string(buffer)) << std::endl;
 	}
-}}}
+}

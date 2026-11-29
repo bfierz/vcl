@@ -31,7 +31,8 @@
 // VCL
 #include <vcl/graphics/runtime/graphicsengine.h>
 
-namespace Vcl { namespace Editor { namespace Util {
+namespace Vcl::Editor::Util
+{
 	enum class ManipulatorType
 	{
 		PositionManipulator,
@@ -102,4 +103,4 @@ namespace Vcl { namespace Editor { namespace Util {
 		//! Torus buffers
 		MeshBuffers _torus;
 	};
-}}}
+}

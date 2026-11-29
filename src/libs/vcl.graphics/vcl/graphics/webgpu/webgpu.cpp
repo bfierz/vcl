@@ -27,7 +27,8 @@
 // VCL library
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::WebGPU {
+namespace Vcl::Graphics::WebGPU
+{
 	/*AnyRenderType D3D::toRenderType(SurfaceFormat fmt)
 	{
 		switch (fmt)

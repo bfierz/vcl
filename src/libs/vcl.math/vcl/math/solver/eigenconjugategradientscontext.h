@@ -33,7 +33,8 @@
 #include <vcl/math/solver/conjugategradients.h>
 #include <vcl/math/math.h>
 
-namespace Vcl::Mathematics::Solver {
+namespace Vcl::Mathematics::Solver
+{
 	template<typename Real, int ProblemSize = Eigen::Dynamic>
 	class EigenCgBaseContext : public ConjugateGradientsContext
 	{

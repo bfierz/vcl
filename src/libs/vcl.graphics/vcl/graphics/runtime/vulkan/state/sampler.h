@@ -33,7 +33,8 @@
 // VCL
 #include <vcl/graphics/runtime/state/sampler.h>
 
-namespace Vcl::Graphics::Runtime::Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 	//! Translate a sampler description
 	//! \param desc Sampler description
 	//! \param anisotropy_supported Whether the 'samplerAnisotropy' feature is enabled.

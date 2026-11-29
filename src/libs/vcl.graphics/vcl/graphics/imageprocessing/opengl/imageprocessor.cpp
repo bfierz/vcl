@@ -31,7 +31,8 @@
 #include <vcl/graphics/runtime/opengl/resource/texture2d.h>
 #include <vcl/util/hashedstring.h>
 
-namespace Vcl::Graphics::ImageProcessing::OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL
+{
 	ImageProcessor::ImageProcessor()
 	{
 		Runtime::SamplerDescription desc;

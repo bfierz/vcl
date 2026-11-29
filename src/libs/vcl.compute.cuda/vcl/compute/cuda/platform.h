@@ -36,7 +36,8 @@
 // VCL
 #include <vcl/compute/cuda/device.h>
 
-namespace Vcl { namespace Compute { namespace Cuda {
+namespace Vcl::Compute::Cuda
+{
 	class Platform
 	{
 	public:
@@ -61,4 +62,4 @@ namespace Vcl { namespace Compute { namespace Cuda {
 	private:
 		static Platform* _implementation;
 	};
-}}}
+}

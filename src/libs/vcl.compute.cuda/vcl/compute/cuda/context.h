@@ -34,7 +34,8 @@
 
 #include <vcl/compute/cuda/device.h>
 
-namespace Vcl { namespace Compute { namespace Cuda {
+namespace Vcl::Compute::Cuda
+{
 	enum class ApiBinding
 	{
 		None,
@@ -81,4 +82,4 @@ namespace Vcl { namespace Compute { namespace Cuda {
 		//! Device belonging to this context
 		const Device& _dev;
 	};
-}}}
+}

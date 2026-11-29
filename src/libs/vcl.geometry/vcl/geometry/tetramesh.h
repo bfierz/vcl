@@ -42,7 +42,8 @@
 #include <vcl/geometry/propertygroup.h>
 #include <vcl/geometry/simplex.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	class TetraMesh;
 
 	template<>

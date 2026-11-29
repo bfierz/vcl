@@ -37,7 +37,8 @@
 #include <vcl/rtti/constructorbase.h>
 #include <vcl/util/hashedstring.h>
 
-namespace Vcl::RTTI {
+namespace Vcl::RTTI
+{
 	// Forward declaration
 	class AttributeBase;
 	class Serializer;

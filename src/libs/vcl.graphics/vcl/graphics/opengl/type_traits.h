@@ -33,7 +33,8 @@
 #include <vcl/graphics/surfaceformat.h>
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::OpenGL {
+namespace Vcl::Graphics::OpenGL
+{
 	template<typename T>
 	struct RenderTypeTrait
 	{

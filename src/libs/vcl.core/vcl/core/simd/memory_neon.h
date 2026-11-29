@@ -32,7 +32,8 @@
 #include <vcl/core/simd/intrinsics_neon.h>
 
 #if defined VCL_VECTORIZE_NEON
-namespace Vcl {
+namespace Vcl
+{
 	VCL_STRONG_INLINE float32x4_t gather(float const* base, int32x4_t vindex)
 	{
 		int idx[4];

@@ -32,7 +32,8 @@
 #include <vcl/graphics/imageprocessing/conversion.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl::Graphics::ImageProcessing::OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL
+{
 	class IntegerConversion : public ImageProcessing::IntegerConversion
 	{
 	public:

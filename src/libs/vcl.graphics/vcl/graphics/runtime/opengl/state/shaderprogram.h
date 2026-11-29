@@ -42,7 +42,8 @@
 #include <vcl/graphics/runtime/state/inputlayout.h>
 #include <vcl/graphics/runtime/state/sampler.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	struct ShaderProgramDescription
 	{
 		//! Input layout

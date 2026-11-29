@@ -31,7 +31,8 @@
 // VCL
 #include <vcl/core/simd/vectorscalar.h>
 
-namespace Vcl::Mathematics {
+namespace Vcl::Mathematics
+{
 	int QRJacobiSVD(Eigen::Matrix<float, 3, 3>& A, Eigen::Matrix<float, 3, 3>& U, Eigen::Matrix<float, 3, 3>& V);
 	int QRJacobiSVD(Eigen::Matrix<float4, 3, 3>& A, Eigen::Matrix<float4, 3, 3>& U, Eigen::Matrix<float4, 3, 3>& V);
 	int QRJacobiSVD(Eigen::Matrix<float8, 3, 3>& A, Eigen::Matrix<float8, 3, 3>& U, Eigen::Matrix<float8, 3, 3>& V);

@@ -30,7 +30,8 @@
 // C++ standard library
 #include <string>
 
-namespace Vcl::Compute {
+namespace Vcl::Compute
+{
 	class Kernel
 	{
 	public:

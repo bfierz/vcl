@@ -30,7 +30,8 @@
 // C++ standard library
 #include <chrono>
 
-namespace Vcl::Util {
+namespace Vcl::Util
+{
 	class PreciseTimer
 	{
 	public:

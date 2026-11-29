@@ -37,7 +37,8 @@
 #include <vcl/compute/cuda/kernel.h>
 #include <vcl/compute/module.h>
 
-namespace Vcl { namespace Compute { namespace Cuda {
+namespace Vcl::Compute::Cuda
+{
 	class Module : public Compute::Module
 	{
 	public:
@@ -70,4 +71,4 @@ namespace Vcl { namespace Compute { namespace Cuda {
 		//! Kernels belonging to this module
 		std::unordered_map<std::string, owner_ptr<Kernel>> _kernels;
 	};
-}}}
+}

@@ -32,7 +32,8 @@
 #include <stdexcept>
 #include <utility>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	/// Generic VCL OpenGL error
 	class gl_error : public std::runtime_error
 	{

@@ -33,7 +33,8 @@
 // VCL configuration
 #include <vcl/graphics/camera.h>
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	enum class CameraMode
 	{
 		Object,

@@ -30,7 +30,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	MemoryHeap::MemoryHeap(const Device* dev, size_t size, int heap_index, int type_index, MemoryHeapType type, VkMemoryPropertyFlags flags)
 	: _device(dev)
 	, _type(type)

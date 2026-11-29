@@ -32,7 +32,8 @@
 #include <vcl/rtti/serializer.h>
 #include <vcl/util/hashedstring.h>
 
-namespace Vcl::RTTI {
+namespace Vcl::RTTI
+{
 	Type::Type(std::string_view name, size_t hash, size_t size, size_t alignment)
 	: _name(name)
 	, _hash(hash)

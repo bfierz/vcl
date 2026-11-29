@@ -37,7 +37,8 @@ VCL_BEGIN_EXTERNAL_HEADERS
 #	include <fmt/printf.h>
 VCL_END_EXTERNAL_HEADERS
 
-namespace Vcl::Assert {
+namespace Vcl::Assert
+{
 	enum class QueryAnswer
 	{
 		IgnoreOnce = 1,

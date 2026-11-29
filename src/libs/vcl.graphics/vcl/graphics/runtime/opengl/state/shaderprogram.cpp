@@ -48,7 +48,8 @@ VCL_END_EXTERNAL_HEADERS
 #define VCL_ENUM_TO_NAME(type, val, name) \
 	case val: return name;
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	ProgramAttributes::ProgramAttributes(GLuint program)
 	{
 		VclRequire(program > 0 && glIsProgram(program), "Shader program is defined.");

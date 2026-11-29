@@ -44,7 +44,8 @@ VCL_END_EXTERNAL_HEADERS
 VCL_ERROR("No compatible process API found.")
 #endif
 
-namespace Vcl { namespace Tools { namespace Cuc {
+namespace Vcl::Tools::Cuc
+{
 	void displayError(LPCTSTR errorDesc, DWORD errorCode)
 	{
 		TCHAR errorMessage[1024] = TEXT("");
@@ -288,7 +289,7 @@ namespace Vcl { namespace Tools { namespace Cuc {
 		// Invoke the binary file translator
 		exec("bin2c", bin2c_cmdbuilder.str().c_str());
 	}
-}}}
+}
 
 int main(int argc, char* argv[])
 {

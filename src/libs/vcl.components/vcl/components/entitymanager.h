@@ -37,7 +37,8 @@
 #include <vcl/components/componentstore.h>
 #include <vcl/components/entity.h>
 
-namespace Vcl::Components {
+namespace Vcl::Components
+{
 	/*!
 	 *	\class EntityManager
 	 *	\brief Create and manage the live time of all entities

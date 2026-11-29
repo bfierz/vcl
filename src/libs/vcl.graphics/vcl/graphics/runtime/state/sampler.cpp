@@ -27,7 +27,8 @@
 // C++ Standard Library
 #include <limits>
 
-namespace Vcl::Graphics::Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	SamplerDescription::SamplerDescription()
 	{
 		Filter = FilterType::MinMagMipLinear;

@@ -35,7 +35,8 @@
 #include <vcl/geometry/tetramesh.h>
 #include <vcl/geometry/trimesh.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Mesh>
 	class MeshFactory
 	{

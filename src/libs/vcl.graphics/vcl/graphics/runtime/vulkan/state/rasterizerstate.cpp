@@ -28,9 +28,11 @@
 #include <vcl/core/contract.h>
 #include <vcl/core/enummap.h>
 
-namespace Vcl::Graphics::Runtime::Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 
-	namespace {
+	namespace
+	{
 		// clang-format off
 		constexpr EnumMapping<FillModeMethod, VkPolygonMode> PolygonModesTable[] = {
 			{ FillModeMethod::Solid,     VK_POLYGON_MODE_FILL },

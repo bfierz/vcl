@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::OpenGL {
+namespace Vcl::Graphics::OpenGL
+{
 	const char* GL::getProfileInfo()
 	{
 		GLint profile;

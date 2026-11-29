@@ -37,7 +37,8 @@
 #include <vcl/graphics/runtime/d3d12/state/inputlayout.h>
 #include <vcl/graphics/runtime/d3d12/state/rasterizerstate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
+namespace Vcl::Graphics::Runtime::D3D12
+{
 	D3D12_PRIMITIVE_TOPOLOGY_TYPE convert(PrimitiveType type)
 	{
 		switch (type)
@@ -133,4 +134,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 
 		_pipeline = device->createComputePipelineState(compute_pipeline_desc);
 	}
-}}}}
+}

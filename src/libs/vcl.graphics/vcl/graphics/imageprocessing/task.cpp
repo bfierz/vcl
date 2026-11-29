@@ -29,7 +29,8 @@
 #include <vcl/graphics/imageprocessing/imageprocessor.h>
 #include <vcl/graphics/imageprocessing/link.h>
 
-namespace Vcl::Graphics::ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	void Task::initialize(const TaskDescription& desc)
 	{
 		// Store the description

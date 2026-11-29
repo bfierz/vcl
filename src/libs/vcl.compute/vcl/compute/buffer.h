@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/memory/smart_ptr.h>
 
-namespace Vcl::Compute {
+namespace Vcl::Compute
+{
 	class Buffer;
 
 	enum class BufferAccess

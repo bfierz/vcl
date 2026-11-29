@@ -31,7 +31,8 @@
 #include "scan.glslinc"
 #include "radixsort.comp"
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	RadixSort::RadixSort(unsigned int maxElements)
 	: _scan(maxElements * 16 / 2 / LocalSize)
 	{

@@ -32,7 +32,8 @@
 #include <vcl/graphics/opengl/type_traits.h>
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl::Graphics::OpenGL {
+namespace Vcl::Graphics::OpenGL
+{
 	class GL
 	{
 	public: // Context info

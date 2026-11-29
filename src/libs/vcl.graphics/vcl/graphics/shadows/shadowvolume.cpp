@@ -33,7 +33,8 @@ VCL_END_EXTERNAL_HEADERS
 #include <vcl/graphics/shadows/shadowmap.h>
 #include <vcl/math/math.h>
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	ShadowMapVolume::~ShadowMapVolume() = default;
 
 	ShadowMapAlgorithm ShadowMapVolume::shadowMapAlgorithm() const

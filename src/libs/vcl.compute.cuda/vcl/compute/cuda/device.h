@@ -31,7 +31,8 @@
 // C++ standard library
 #include <string>
 
-namespace Vcl { namespace Compute { namespace Cuda {
+namespace Vcl::Compute::Cuda
+{
 	enum class DeviceCapability
 	{
 		Sm10,
@@ -89,4 +90,4 @@ namespace Vcl { namespace Compute { namespace Cuda {
 		//! Number of asynchronous engines
 		uint32_t _nrAsyncEngines{ 0 };
 	};
-}}}
+}

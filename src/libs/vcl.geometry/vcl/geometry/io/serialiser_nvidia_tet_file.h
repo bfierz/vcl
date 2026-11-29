@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/geometry/io/serialiser.h>
 
-namespace Vcl::Geometry::IO {
+namespace Vcl::Geometry::IO
+{
 	class NvidiaTetSerialiser : public Serialiser
 	{
 	public: // Read mesh file

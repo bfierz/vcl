@@ -41,7 +41,8 @@
 #include <vcl/graphics/runtime/resource/texture.h>
 #include <vcl/graphics/runtime/state/resourcetable.h>
 
-namespace Vcl { namespace Graphics { namespace D3D12 {
+namespace Vcl::Graphics::D3D12
+{
 	class DescriptorHeap;
 
 	using ResourceView = Runtime::BindlessView<DescriptorHeap, Runtime::ResourceIndex>;
@@ -186,4 +187,4 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 		//! View type of each resource slot
 		std::vector<Runtime::ResourceViewType> _viewTypes;
 	};
-}}}
+}

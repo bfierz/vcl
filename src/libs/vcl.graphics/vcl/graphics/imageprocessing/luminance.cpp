@@ -24,7 +24,8 @@
  */
 #include <vcl/graphics/imageprocessing/luminance.h>
 
-namespace Vcl::Graphics::ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	Luminance::Luminance()
 	{
 		TaskDescription desc;

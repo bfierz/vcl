@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	void TrackballCameraController::reset()
 	{
 		if (!camera())

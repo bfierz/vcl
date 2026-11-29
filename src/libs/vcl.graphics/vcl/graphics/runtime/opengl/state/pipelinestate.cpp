@@ -24,7 +24,8 @@
  */
 #include <vcl/graphics/runtime/opengl/state/pipelinestate.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	PipelineState::PipelineState(const PipelineStateDescription& desc)
 	: _inputLayout(desc.InputLayout)
 	, _inputAssembly(desc.InputAssembly)

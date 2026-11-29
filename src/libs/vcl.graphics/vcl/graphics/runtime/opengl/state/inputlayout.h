@@ -37,7 +37,8 @@
 #include <vcl/graphics/runtime/resource/buffer.h>
 #include <vcl/graphics/runtime/state/inputlayout.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	struct VertexLayoutElement
 	{
 		GLint NrComponents;

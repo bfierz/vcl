@@ -24,7 +24,8 @@
  */
 #include <vcl/graphics/imageprocessing/tonemap.h>
 
-namespace Vcl::Graphics::ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	Tonemap::Tonemap()
 	{
 		TaskDescription desc;

@@ -36,8 +36,10 @@
 #	define VCL_M128I_SIGNBIT _mm_set1_epi32(int(0x80000000))
 #	define VCL_M128I_ALLBITS _mm_set1_epi32(int(0xffffffff))
 
-namespace Vcl {
-	namespace Core::Simd::SSE {
+namespace Vcl
+{
+	namespace Core::Simd::SSE
+	{
 		/// Per element absolut value
 		VCL_STRONG_INLINE __m128 abs_f32(__m128 a) noexcept
 		{

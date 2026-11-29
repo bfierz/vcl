@@ -40,7 +40,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/vulkan/device.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	struct PlatformDesc
 	{
 		const char* ApplicationName;

@@ -24,8 +24,10 @@
  */
 #include <vcl/graphics/runtime/state/devicefeatures.h>
 
-namespace Vcl::Graphics::Runtime {
-	namespace {
+namespace Vcl::Graphics::Runtime
+{
+	namespace
+	{
 		bool isDualSourceFactor(Blend factor)
 		{
 			return factor == Blend::Src1Colour || factor == Blend::InvSrc1Colour || factor == Blend::Src1Alpha || factor == Blend::InvSrc1Alpha;

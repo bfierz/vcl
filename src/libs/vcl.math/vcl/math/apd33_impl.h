@@ -33,7 +33,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/math/math.h>
 
-namespace Vcl::Mathematics::Impl {
+namespace Vcl::Mathematics::Impl
+{
 #ifdef VCL_COMPILER_MSVC
 #	pragma strict_gs_check(push, off)
 #endif // VCL_COMPILER_MSVC

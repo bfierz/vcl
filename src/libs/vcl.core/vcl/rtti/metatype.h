@@ -32,7 +32,8 @@
 #include <vcl/core/preprocessor.h>
 #include <vcl/rtti/metatypeconstructor.h>
 
-namespace Vcl::RTTI {
+namespace Vcl::RTTI
+{
 	// Based on the article series:
 	// http://seanmiddleditch.com/journal/2012/01/c-metadata-part-i-singletons-and-lookup/
 	template<typename MetaType>
@@ -105,7 +106,8 @@ public:                                   \
 public:                              \
 	const Vcl::RTTI::Type* metaType() const override;
 #define VCL_DEFINE_METAOBJECT(name)                                                                                                     \
-	namespace Vcl::RTTI {                                                                                                               \
+	namespace Vcl::RTTI                                                                                                                 \
+	{                                                                                                                                   \
 		template<>                                                                                                                      \
 		class MetaTypeSingleton<name>                                                                                                   \
 		{                                                                                                                               \

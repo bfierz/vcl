@@ -34,7 +34,8 @@
 
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	nonstd::expected<Shader, std::string> makeShader(ShaderType type, int tag, const char* source, std::initializer_list<const char*> headers)
 	{
 		Shader shader{ type, tag, source, headers };

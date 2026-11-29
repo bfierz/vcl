@@ -33,7 +33,8 @@
 // VCL
 #include <vcl/core/flags.h>
 
-namespace Vcl::Graphics::Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	VCL_DECLARE_FLAGS(ColourWriteEnable, Red, Green, Blue, Alpha)
 
 	enum class Blend

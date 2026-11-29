@@ -41,7 +41,8 @@
 #include <vcl/graphics/runtime/opengl/graphicsengine.h>
 
 // Application
-namespace {
+namespace
+{
 #include "shaders/3DSceneBindings.h"
 #include "shaders/MarchingCubes.h"
 }
@@ -50,7 +51,8 @@ namespace {
 #include "util/shaderutils.h"
 #include "scene.h"
 
-namespace {
+namespace
+{
 	QString resolveShaderFile(QString full_path)
 	{
 		QRegularExpression dir_regex{ R"((.+/)(.+))" };
@@ -648,7 +650,8 @@ QPoint MeshView::selectObject(int x, int y)
 	return { -1, -1 };
 }
 
-namespace {
+namespace
+{
 	Eigen::Vector3f computePointForTranslationManipulation(
 		const Vcl::Graphics::Camera& camera,
 		const Eigen::Matrix4f& transform,

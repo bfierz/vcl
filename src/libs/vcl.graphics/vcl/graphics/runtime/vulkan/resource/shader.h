@@ -39,7 +39,8 @@
 #	include <vcl/core/span.h>
 #	include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl::Graphics::Runtime::Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 	class Shader : public Runtime::Shader
 	{
 	public:

@@ -36,7 +36,8 @@
 // VCL
 #include <vcl/compute/opencl/device.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	struct PlatformDesc
 	{
 		cl_platform_id Id;
@@ -72,4 +73,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 	private:
 		static Platform* _implementation;
 	};
-}}}
+}

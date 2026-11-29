@@ -26,7 +26,8 @@
 
 // VCL
 
-namespace Vcl::Graphics::Runtime::WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	WGPUVertexFormat toWebGPU(SurfaceFormat format)
 	{
 		// clang-format off

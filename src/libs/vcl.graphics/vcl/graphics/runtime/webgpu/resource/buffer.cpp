@@ -30,7 +30,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::Runtime::WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	WGPUBufferUsage toWGPU(Flags<BufferUsage> flags)
 	{
 		WGPUBufferUsage wgpu_flags = 0;

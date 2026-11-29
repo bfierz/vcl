@@ -30,7 +30,8 @@
 // C++ standard library
 #include <string_view>
 
-namespace Vcl::RTTI {
+namespace Vcl::RTTI
+{
 	class Serializer
 	{
 	public:

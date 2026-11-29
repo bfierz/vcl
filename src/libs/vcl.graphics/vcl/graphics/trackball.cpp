@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/math/math.h>
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	void Trackball::reset(const Eigen::Vector3f& up)
 	{
 		_rotate = false;

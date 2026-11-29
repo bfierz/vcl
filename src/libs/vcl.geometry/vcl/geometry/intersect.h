@@ -38,7 +38,8 @@
 #include <vcl/geometry/tetrahedron.h>
 #include <vcl/math/math.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 
 	enum class RayBoxIntersectionAlgorithm
 	{

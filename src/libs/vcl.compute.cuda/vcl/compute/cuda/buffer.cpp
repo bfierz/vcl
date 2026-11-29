@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute { namespace Cuda {
+namespace Vcl::Compute::Cuda
+{
 	Buffer::Buffer(Context* ctx, BufferAccess hostAccess, size_t size)
 	: Compute::Buffer(hostAccess, size)
 	, _ownerCtx(ctx)
@@ -67,4 +68,4 @@ namespace Vcl { namespace Compute { namespace Cuda {
 
 		allocate();
 	}
-}}}
+}

@@ -38,7 +38,8 @@
 // VCL
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl::Graphics::WebGPU {
+namespace Vcl::Graphics::WebGPU
+{
 	enum class PresentMode
 	{
 		Immediate = 0x00000000,

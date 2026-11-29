@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/components/entitymanager.h>
 
-namespace Vcl::Components {
+namespace Vcl::Components
+{
 	/*!
 	 * \class System
 	 * \brief Base for all systems

@@ -45,7 +45,8 @@
 #	pragma clang diagnostic ignored "-Wsign-conversion"
 #endif
 
-namespace {
+namespace
+{
 	constexpr std::array<int, 27> xIndices = { -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1, -1, 0, 1 };
 	constexpr std::array<int, 27> yIndices = { -1, -1, -1, 0, 0, 0, 1, 1, 1, -1, -1, -1, 0, 0, 0, 1, 1, 1, -1, -1, -1, 0, 0, 0, 1, 1, 1 };
 	constexpr std::array<int, 27> zIndices = { -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
@@ -136,7 +137,8 @@ namespace {
 #undef ADD_WEIGHTED
 }
 
-namespace Vcl::Util {
+namespace Vcl::Util
+{
 	using namespace Details;
 
 	template<int N>

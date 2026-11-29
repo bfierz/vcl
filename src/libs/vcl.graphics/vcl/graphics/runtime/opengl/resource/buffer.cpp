@@ -67,7 +67,8 @@
 #endif
 // clang-format on
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	void flushBufferRange(Runtime::Buffer& buffer, size_t offset, size_t size)
 	{
 		static_cast<Buffer*>(&buffer)->flushRange(offset, size);

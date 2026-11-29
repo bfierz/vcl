@@ -78,7 +78,8 @@
 		return (Vcl::Flags<name>(lhs) | rhs);                                   \
 	}
 
-namespace Vcl {
+namespace Vcl
+{
 	template<class T>
 	class Flags
 	{

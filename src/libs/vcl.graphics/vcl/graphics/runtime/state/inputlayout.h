@@ -36,7 +36,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl::Graphics::Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	template<typename VertexDataType>
 	struct InputLayoutTypeTrait
 	{

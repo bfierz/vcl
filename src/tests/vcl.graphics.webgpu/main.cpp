@@ -45,7 +45,8 @@
 WGPUDevice device;
 
 #ifndef VCL_ARCH_WEBASM
-namespace {
+namespace
+{
 	WGPUInstance instance;
 
 	template<typename Result>

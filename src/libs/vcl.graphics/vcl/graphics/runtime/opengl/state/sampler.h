@@ -32,7 +32,8 @@
 #include <vcl/graphics/runtime/opengl/resource/resource.h>
 #include <vcl/graphics/runtime/state/sampler.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	class Sampler : public Runtime::Sampler, public Resource
 	{
 	public:

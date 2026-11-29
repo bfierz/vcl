@@ -29,7 +29,8 @@
 #include <stdexcept>
 #include <sstream>
 
-namespace Vcl::Util {
+namespace Vcl::Util
+{
 	StringParser::StringParser()
 	: _streamBuffer(BufferSize)
 	, _currentBuffer(_streamBuffer.data())

@@ -33,7 +33,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace {
+namespace
+{
 	inline std::tuple<int, int> computeNumberRequiredImages(int requested_size)
 	{
 
@@ -49,7 +50,8 @@ namespace {
 	}
 }
 
-namespace Vcl::Graphics::ImageProcessing::OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL
+{
 	Luminance::Luminance(ImageProcessor* processor)
 	{
 		// Kernel sources

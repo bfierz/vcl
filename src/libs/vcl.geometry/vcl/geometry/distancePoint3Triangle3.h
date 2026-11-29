@@ -32,7 +32,8 @@
 #include <vcl/core/simd/vectorscalar.h>
 #include <vcl/geometry/triangle.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	/*!
 	 *	Point - Triangle distance computation refactored from Eberly's Geometric tools
 	 *	to support SIMD execution

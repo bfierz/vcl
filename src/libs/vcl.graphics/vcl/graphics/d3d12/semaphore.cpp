@@ -41,8 +41,10 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/d3d12/d3d.h>
 
-namespace Vcl { namespace Graphics { namespace D3D12 {
-	namespace {
+namespace Vcl::Graphics::D3D12
+{
+	namespace
+	{
 		constexpr auto Infinite = std::chrono::milliseconds::max();
 
 #ifdef _WIN32
@@ -184,4 +186,4 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 		return eventfd_read(_eventFd, &count) == 0 ? WaitResult::Signaled : WaitResult::Failed;
 #endif
 	}
-}}}
+}

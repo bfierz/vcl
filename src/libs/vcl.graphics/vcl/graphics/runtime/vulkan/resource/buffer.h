@@ -40,7 +40,8 @@
 
 #ifdef VCL_VULKAN_SUPPORT
 
-namespace Vcl::Graphics::Runtime::Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 	class Buffer final : public Runtime::Buffer
 	{
 	public:

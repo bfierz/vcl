@@ -32,7 +32,8 @@
 #include <vcl/graphics/opengl/commandstream.h>
 #include <vcl/graphics/runtime/state/rasterizerstate.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	/*!
 	 *	\brief OpenGL abstraction of the rasterization related pipeline states
 	 */

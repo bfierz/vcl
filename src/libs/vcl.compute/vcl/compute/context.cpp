@@ -29,7 +29,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Compute {
+namespace Vcl::Compute
+{
 	Context::ref_ptr<CommandQueue> Context::defaultQueue() const
 	{
 		VclRequire(_queues.size() > 0, "At least one command queue exists.");

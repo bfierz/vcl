@@ -30,7 +30,8 @@
 // VCL
 #include <vcl/graphics/runtime/state/common.h>
 
-namespace Vcl::Graphics::Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	enum class DepthWriteMethod
 	{
 		Zero = 0,

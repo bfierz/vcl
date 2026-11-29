@@ -34,7 +34,8 @@
 #include <vcl/compute/buffer.h>
 #include <vcl/compute/module.h>
 
-namespace Vcl { namespace Core { namespace OpenCL {
+namespace Vcl::Core::OpenCL
+{
 	/*!
 	 * Note: This implementation is base on NVIDIAs OpenCL radix sort sample
 	 */
@@ -96,4 +97,4 @@ namespace Vcl { namespace Core { namespace OpenCL {
 		//! Memory objects for original keys and work space
 		ref_ptr<Compute::Buffer> _workSpace;
 	};
-}}}
+}

@@ -44,7 +44,8 @@
 #include <vcl/graphics/runtime/resource/texture.h>
 #include <vcl/graphics/runtime/state/pipelinestate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
+namespace Vcl::Graphics::Runtime::D3D12
+{
 	struct Frame
 	{
 	public:
@@ -240,4 +241,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 		//! Current offset into the linear memory buffer
 		size_t _linearBufferOffset{ 0 };
 	};
-}}}}
+}

@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/span.h>
 
-namespace Vcl::Graphics::OpenGL {
+namespace Vcl::Graphics::OpenGL
+{
 	enum class CommandType
 	{
 		None,

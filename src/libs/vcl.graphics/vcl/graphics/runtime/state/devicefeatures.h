@@ -35,7 +35,8 @@
 #include <vcl/graphics/runtime/state/pipelinestate.h>
 #include <vcl/graphics/runtime/state/resourcetable.h>
 
-namespace Vcl::Graphics::Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	//! Optional capabilities of a device.
 	//! Each backend reports what the shared descriptions may use.
 	struct DeviceFeatures

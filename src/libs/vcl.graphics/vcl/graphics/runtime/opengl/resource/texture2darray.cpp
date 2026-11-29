@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	Texture2DArray::Texture2DArray(
 		const Texture2DDescription& desc,
 		const TextureResource* init_data)

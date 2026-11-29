@@ -35,7 +35,8 @@
 #include <vcl/graphics/cameracontroller.h>
 #include <vcl/graphics/trackball.h>
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	class TrackballCameraController : public CameraController
 	{
 	public:

@@ -52,7 +52,8 @@
 #endif
 // clang-format on
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	class FbBindPoint
 	{
 	public:

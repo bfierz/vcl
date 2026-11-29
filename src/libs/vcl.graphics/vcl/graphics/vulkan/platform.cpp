@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	void initializeVulkan(std::vector<VkLayerProperties>& layers, std::vector<VkExtensionProperties>& availableExtensions, std::multimap<std::string, std::string>& extensionsPerLayer)
 	{
 		VkResult res;

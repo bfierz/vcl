@@ -45,7 +45,8 @@
 
 extern std::unique_ptr<Vcl::Graphics::D3D12::Device> device;
 
-namespace {
+namespace
+{
 	using Microsoft::WRL::ComPtr;
 
 	const char* toString(D3D_SHADER_MODEL model)

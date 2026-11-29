@@ -32,7 +32,8 @@
 // Project specific
 #include "shaderutils.h"
 
-namespace Vcl { namespace Editor { namespace Util {
+namespace Vcl::Editor::Util
+{
 	RendertargetDebugger::RendertargetDebugger()
 	{
 		//using namespace Vcl::Geometry;
@@ -90,4 +91,4 @@ namespace Vcl { namespace Editor { namespace Util {
 		// Render the mesh
 		glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 	}
-}}}
+}

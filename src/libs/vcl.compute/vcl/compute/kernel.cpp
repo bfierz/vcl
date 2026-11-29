@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Compute {
+namespace Vcl::Compute
+{
 	Kernel::Kernel(const std::string& name)
 	: _name(name)
 	{

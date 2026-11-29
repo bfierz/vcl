@@ -48,7 +48,8 @@ tNvCliCompileProgram nvCompileProgram;
 tNvCliCompileLogFree nvCompileLogFree;
 tNvCliCompiledProgramFree nvCompiledProgramFree;
 
-namespace Vcl { namespace Tools { namespace Clc { namespace Nvidia {
+namespace Vcl::Tools::Clc::Nvidia
+{
 #ifdef VCL_ABI_WINAPI
 
 	void print_error()
@@ -143,4 +144,4 @@ namespace Vcl { namespace Tools { namespace Clc { namespace Nvidia {
 	{
 		nvCompiledProgramFree(compiledProgram);
 	}
-}}}}
+}

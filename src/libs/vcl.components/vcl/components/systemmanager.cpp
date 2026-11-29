@@ -24,7 +24,8 @@
  */
 #include <vcl/components/systemmanager.h>
 
-namespace Vcl::Components {
+namespace Vcl::Components
+{
 	SystemManager::SystemManager(Core::ref_ptr<EntityManager> em)
 	: _entities(em)
 	{

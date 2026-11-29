@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	TextureBindPoint::TextureBindPoint(GLenum target, GLuint id)
 	: _target(target)
 	, _id(id)

@@ -33,7 +33,8 @@
 // VCL
 #include <vcl/core/simd/vectorscalar.h>
 
-namespace Vcl::Util {
+namespace Vcl::Util
+{
 	template<int N>
 	struct FastMath
 	{

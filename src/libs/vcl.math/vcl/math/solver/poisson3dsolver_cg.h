@@ -36,7 +36,8 @@
 #include <vcl/math/solver/eigenconjugategradientscontext.h>
 #include <vcl/math/solver/poisson.h>
 
-namespace Vcl::Mathematics::Solver {
+namespace Vcl::Mathematics::Solver
+{
 	template<typename Real>
 	class Poisson3DCgCtx : public EigenCgBaseContext<Real, Eigen::Dynamic>
 	{

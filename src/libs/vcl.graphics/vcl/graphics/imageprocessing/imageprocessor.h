@@ -38,7 +38,8 @@
 #include <vcl/graphics/imageprocessing/task.h>
 #include <vcl/graphics/runtime/resource/texture.h>
 
-namespace Vcl::Graphics::ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	class ImageProcessor
 	{
 	public:

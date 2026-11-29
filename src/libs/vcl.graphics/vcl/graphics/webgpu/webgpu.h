@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl::Graphics::WebGPU {
+namespace Vcl::Graphics::WebGPU
+{
 	WGPUTextureFormat toWebGPUEnum(SurfaceFormat type);
 	//static D3D11_RTV_DIMENSION toD3Denum(RenderTargetViewDimension::RenderTargetViewDimension dim);
 	//static D3D11_DSV_DIMENSION toD3Denum(DepthStencilViewDimension::DepthStencilViewDimension dim);

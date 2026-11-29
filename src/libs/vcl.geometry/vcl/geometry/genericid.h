@@ -27,7 +27,8 @@
 // VCL configuration
 #include <vcl/config/global.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Derived, typename T = unsigned int>
 	class GenericId
 	{

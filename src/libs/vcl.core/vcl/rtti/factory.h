@@ -34,7 +34,8 @@
 #include <vcl/rtti/metatype.h>
 #include <vcl/rtti/metatyperegistry.h>
 
-namespace Vcl::RTTI {
+namespace Vcl::RTTI
+{
 	class Factory
 	{
 	public:

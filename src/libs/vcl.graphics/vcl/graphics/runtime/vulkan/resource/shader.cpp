@@ -36,8 +36,10 @@
 #	include <vcl/core/contract.h>
 #	include <vcl/core/enummap.h>
 
-namespace Vcl::Graphics::Runtime::Vulkan {
-	namespace {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
+	namespace
+	{
 		// clang-format off
 		constexpr EnumMapping<ShaderType, VkShaderStageFlagBits> StageBitsTable[] = {
 			{ ShaderType::VertexShader,     VK_SHADER_STAGE_VERTEX_BIT },

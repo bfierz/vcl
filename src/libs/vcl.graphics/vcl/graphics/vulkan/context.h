@@ -39,7 +39,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/runtime/state/devicefeatures.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	class Device;
 
 	struct ContextQueueInfo

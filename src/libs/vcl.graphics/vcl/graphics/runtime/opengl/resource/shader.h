@@ -38,7 +38,8 @@
 #include <vcl/graphics/runtime/resource/shader.h>
 #include <vcl/graphics/opengl/gl.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	class Shader : public Runtime::Shader, public Resource
 	{
 	public:

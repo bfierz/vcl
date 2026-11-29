@@ -34,15 +34,18 @@
 #include <vcl/graphics/matrixfactory.h>
 
 // Forward declaration
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	class ShadowMap;
 }
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	class Camera;
 }
 
 // Declaration
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	class ShadowMapVolume
 	{
 	protected:

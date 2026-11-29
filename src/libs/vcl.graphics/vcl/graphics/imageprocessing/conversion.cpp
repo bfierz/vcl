@@ -24,7 +24,8 @@
  */
 #include <vcl/graphics/imageprocessing/conversion.h>
 
-namespace Vcl::Graphics::ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	IntegerConversion::IntegerConversion()
 	{
 		TaskDescription desc;

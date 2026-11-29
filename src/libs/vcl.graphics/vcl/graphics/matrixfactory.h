@@ -28,7 +28,8 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	enum class Handedness
 	{
 		LeftHanded = 0,
@@ -85,7 +86,8 @@ namespace Vcl::Graphics {
 			Handedness handedness = Handedness::RightHanded) const = 0;
 	};
 
-	namespace OpenGL {
+	namespace OpenGL
+	{
 		class MatrixFactory : public Vcl::Graphics::MatrixFactory
 		{
 		public:
@@ -130,7 +132,8 @@ namespace Vcl::Graphics {
 		};
 	}
 
-	namespace Direct3D {
+	namespace Direct3D
+	{
 		class MatrixFactory : public Vcl::Graphics::MatrixFactory
 		{
 		public:

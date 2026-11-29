@@ -24,7 +24,8 @@
  */
 #include <vcl/geometry/intersect.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Scalar>
 	struct HalfSpaceCoordinates
 	{

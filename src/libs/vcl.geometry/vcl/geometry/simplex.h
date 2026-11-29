@@ -33,7 +33,8 @@
 #include <vcl/geometry/propertygroup.h>
 #include <vcl/geometry/property.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	template<typename MeshIndex>
 	struct IndexDescriptionTrait;
 

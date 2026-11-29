@@ -40,7 +40,8 @@
 #	define typename_msvc typename
 #endif
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	template<typename IndexT>
 	class PropertyGroup
 	{

@@ -36,7 +36,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/vulkan/device.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 
 	CommandPool::CommandPool(VkDevice device, uint32_t queue_index)
 	: _device(device)
@@ -99,7 +100,8 @@ namespace Vcl::Graphics::Vulkan {
 		VclCheck(res == VK_SUCCESS, "Command pool was reset.");
 	}
 
-	namespace {
+	namespace
+	{
 		//! Feature the context can't work without
 		template<typename Features>
 		struct RequiredFeature

@@ -28,7 +28,8 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	class Trackball
 	{
 	public:

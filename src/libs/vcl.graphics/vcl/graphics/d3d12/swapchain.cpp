@@ -30,10 +30,12 @@
 #include <vcl/graphics/d3d12/d3d.h>
 #include <vcl/graphics/d3d12/device.h>
 
-namespace Vcl { namespace Graphics { namespace D3D12 {
+namespace Vcl::Graphics::D3D12
+{
 	using namespace Microsoft::WRL;
 
-	namespace {
+	namespace
+	{
 		ComPtr<IDXGIFactory4> queryDXGIFactory()
 		{
 			ComPtr<IDXGIFactory4> factory;
@@ -230,4 +232,4 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 		_d3d12DescriptorHeap.Reset();
 		_backBuffers.clear();
 	}
-}}}
+}

@@ -32,7 +32,8 @@
 #include <vcl/core/simd/vectorscalar.h>
 #include <vcl/geometry/ray.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Real>
 	struct Result
 	{

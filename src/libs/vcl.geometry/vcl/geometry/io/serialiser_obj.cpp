@@ -32,7 +32,8 @@
 // VCL library
 #include <vcl/util/stringparser.h>
 
-namespace Vcl::Geometry::IO {
+namespace Vcl::Geometry::IO
+{
 	static int convertToIndex(const std::string& str, int latest_idx)
 	{
 		int idx = atoi(str.c_str());

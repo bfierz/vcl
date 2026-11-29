@@ -32,8 +32,10 @@
 #include "scan.glslinc"
 #include "scan.comp"
 
-namespace Vcl::Graphics {
-	namespace {
+namespace Vcl::Graphics
+{
+	namespace
+	{
 		unsigned int factorRadix2(unsigned int& log2L, unsigned int L)
 		{
 			if (!L)

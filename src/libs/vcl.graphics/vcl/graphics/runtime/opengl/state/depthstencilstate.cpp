@@ -31,7 +31,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/opengl/gl.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	using namespace Vcl::Graphics::OpenGL;
 
 	DepthStencilState::DepthStencilState(const DepthStencilDescription& desc)

@@ -35,7 +35,8 @@
 #include <vcl/graphics/runtime/vulkan/resource/texture.h>
 #include <vcl/graphics/vulkan/context.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	Semaphore::Semaphore() = default;
 
 	Semaphore::Semaphore(Context* context)
@@ -231,7 +232,8 @@ namespace Vcl::Graphics::Vulkan {
 		vkCmdEndRenderPass(_cmdBuffer);
 	}
 
-	namespace {
+	namespace
+	{
 		// clang-format off
 		constexpr EnumMapping<Runtime::AttachmentLoadOp, VkAttachmentLoadOp> LoadOpsTable[] = {
 			{ Runtime::AttachmentLoadOp::DontCare, VK_ATTACHMENT_LOAD_OP_DONT_CARE },

@@ -28,5 +28,6 @@
 
 // VCL
 
-namespace Vcl::Compute {
+namespace Vcl::Compute
+{
 }

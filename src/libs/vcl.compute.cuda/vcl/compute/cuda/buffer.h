@@ -35,7 +35,8 @@
 #include <vcl/compute/cuda/context.h>
 #include <vcl/compute/buffer.h>
 
-namespace Vcl { namespace Compute { namespace Cuda {
+namespace Vcl::Compute::Cuda
+{
 	class Buffer : public Compute::Buffer
 	{
 	public:
@@ -65,4 +66,4 @@ namespace Vcl { namespace Compute { namespace Cuda {
 		//! Cuda memory object
 		CUdeviceptr _devicePtr{ 0 };
 	};
-}}}
+}

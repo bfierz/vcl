@@ -31,6 +31,7 @@
 // VCL
 #include <vcl/graphics/runtime/state/depthstencilstate.h>
 
-namespace Vcl::Graphics::Runtime::WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	WGPUDepthStencilState toWebGPU(const DepthStencilDescription& desc);
 }

@@ -33,7 +33,8 @@
 // VCL
 #include <vcl/util/stringparser.h>
 
-namespace Vcl::Geometry::IO {
+namespace Vcl::Geometry::IO
+{
 	void NvidiaTetSerialiser::load(AbstractDeserialiser* deserialiser, const std::string& path) const
 	{
 		using namespace std;

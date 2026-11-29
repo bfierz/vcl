@@ -27,7 +27,8 @@
 // VCL configuration
 #include <vcl/config/global.h>
 
-namespace Vcl::Util {
+namespace Vcl::Util
+{
 	// Original Source: https://randomascii.wordpress.com/2012/02/14/64-bit-made-easy/
 	void ReserveBottomMemory();
 }

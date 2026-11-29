@@ -36,7 +36,8 @@
 #include <vcl/core/flags.h>
 #include <vcl/util/hashedstring.h>
 
-namespace Vcl::RTTI {
+namespace Vcl::RTTI
+{
 	// Forward declaration
 	class Serializer;
 	class Deserializer;

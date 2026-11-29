@@ -35,7 +35,8 @@
 #include <type_traits>
 #include <utility>
 
-namespace Vcl::Core {
+namespace Vcl::Core
+{
 	//! Implements a container enumerator yielding item and index
 	//! The original idea can be found here: https://blog.therocode.net/2018/10/for-each-with-index
 	template<typename container_type>

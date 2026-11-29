@@ -37,7 +37,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/graphics/runtime/state/sampler.h>
 
-namespace Vcl::Graphics::Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	//! Sampler baked into the bindless layout.
 	//! HLSL: register(s<Register>, space1); Vulkan: set 1, binding <Register>
 	struct StaticSampler

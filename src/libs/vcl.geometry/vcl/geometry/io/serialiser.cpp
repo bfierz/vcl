@@ -4,5 +4,6 @@
 #include <fstream>
 #include <sstream>
 
-namespace Vcl::Geometry::IO {
+namespace Vcl::Geometry::IO
+{
 }

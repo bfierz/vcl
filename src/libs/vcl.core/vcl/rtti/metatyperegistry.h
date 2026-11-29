@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/rtti/metatype.h>
 
-namespace Vcl::RTTI {
+namespace Vcl::RTTI
+{
 	class TypeRegistry
 	{
 	public:

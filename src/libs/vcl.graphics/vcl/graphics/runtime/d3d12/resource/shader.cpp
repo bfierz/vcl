@@ -35,7 +35,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
+namespace Vcl::Graphics::Runtime::D3D12
+{
 	Shader::Shader(ShaderType type, int tag, const char* source, std::initializer_list<const char*> headers)
 	: Runtime::Shader(type, tag)
 	{
@@ -52,4 +53,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 		_compiled_shader.assign(binary_data.begin(), binary_data.end());
 		VclEnsure(!_compiled_shader.empty(), "Shader is created");
 	}
-}}}}
+}

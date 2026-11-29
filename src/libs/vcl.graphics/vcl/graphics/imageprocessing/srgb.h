@@ -30,7 +30,8 @@
 // VCL
 #include <vcl/graphics/imageprocessing/task.h>
 
-namespace Vcl::Graphics::ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	class SRGB : public Task
 	{
 	public:

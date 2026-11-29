@@ -27,7 +27,8 @@
 // VCL configuration
 #include <vcl/config/global.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	extern int32_t caseToNumPolys[256];
 
 	extern int32_t edgeVertexList[256 * 5 * 4];

@@ -24,7 +24,8 @@
  */
 #include <vcl/components/entitymanager.h>
 
-namespace Vcl::Components {
+namespace Vcl::Components
+{
 	Entity EntityManager::create()
 	{
 		uint32_t index, generation;

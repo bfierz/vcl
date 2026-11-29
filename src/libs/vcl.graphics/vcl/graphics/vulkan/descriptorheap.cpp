@@ -31,12 +31,14 @@
 #include <vcl/graphics/vulkan/device.h>
 #include <vcl/graphics/vulkan/tools.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	using Runtime::ResourceIndex;
 	using Runtime::ResourceViewType;
 	using Runtime::SamplerIndex;
 
-	namespace {
+	namespace
+	{
 		//! Descriptor types a slot of the resource heap can hold
 		const VkDescriptorType ResourceHeapTypes[] = {
 			VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,

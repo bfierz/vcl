@@ -28,7 +28,8 @@
 #include <vcl/config/global.h>
 #include <vcl/config/opengl.h>
 
-namespace Vcl::Graphics::OpenGL {
+namespace Vcl::Graphics::OpenGL
+{
 	struct DrawCommand
 	{
 		DrawCommand(int count, int inst_count, int first, int base_inst)

@@ -41,7 +41,8 @@
 #include <vcl/graphics/vulkan/context.h>
 #include <vcl/graphics/vulkan/memory.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	class Device final
 	{
 	public:

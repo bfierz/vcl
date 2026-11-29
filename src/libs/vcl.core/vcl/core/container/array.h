@@ -32,8 +32,10 @@
 #include <tuple>
 #include <utility>
 
-namespace Vcl::Core {
-	namespace detail {
+namespace Vcl::Core
+{
+	namespace detail
+	{
 		template<typename T, typename... Args, size_t... Is>
 		VCL_STRONG_INLINE constexpr auto make_array_from_tuple_helper(const std::tuple<Args...>& attributes, std::index_sequence<Is...>)
 		{

@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Core {
+namespace Vcl::Core
+{
 	/*!
 	 *	\note The heap order is ignored until the maximum size is reached
 	 */

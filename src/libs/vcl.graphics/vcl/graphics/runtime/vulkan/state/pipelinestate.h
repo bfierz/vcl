@@ -37,7 +37,8 @@
 #include <vcl/graphics/vulkan/context.h>
 #include <vcl/graphics/vulkan/descriptorheap.h>
 
-namespace Vcl::Graphics::Runtime::Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 	class GraphicsPipelineState : public Runtime::PipelineState
 	{
 	public:

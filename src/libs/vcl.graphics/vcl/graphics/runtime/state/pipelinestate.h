@@ -40,7 +40,8 @@
 #include <vcl/graphics/runtime/state/inputlayout.h>
 #include <vcl/graphics/runtime/state/rasterizerstate.h>
 
-namespace Vcl::Graphics::Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	enum class PrimitiveType
 	{
 		Undefined = 0,

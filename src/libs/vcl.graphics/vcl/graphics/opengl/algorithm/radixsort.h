@@ -33,7 +33,8 @@
 #include <vcl/graphics/runtime/opengl/state/shaderprogram.h>
 #include <vcl/graphics/opengl/algorithm/scan.h>
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	/*!
 	 * Note: This implementation is base on NVIDIAs OpenCL radix sort sample
 	 */

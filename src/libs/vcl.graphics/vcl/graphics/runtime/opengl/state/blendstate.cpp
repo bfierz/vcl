@@ -32,7 +32,8 @@
 #include <vcl/graphics/opengl/gl.h>
 #include <vcl/util/hashedstring.h>
 
-namespace Vcl::Graphics::Runtime::OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	using namespace Vcl::Graphics::OpenGL;
 
 	BlendState::BlendState(const BlendDescription& desc)

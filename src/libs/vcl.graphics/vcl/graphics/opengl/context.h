@@ -34,7 +34,8 @@
 #	undef Success
 #endif
 
-namespace Vcl::Graphics::OpenGL {
+namespace Vcl::Graphics::OpenGL
+{
 	enum class ContextType
 	{
 		Core,

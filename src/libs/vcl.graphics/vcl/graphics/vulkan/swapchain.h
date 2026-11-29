@@ -42,7 +42,8 @@
 #include <vcl/graphics/vulkan/device.h>
 #include <vcl/graphics/vulkan/platform.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	struct SwapChainDescription
 	{
 		//! Handle to the surface used

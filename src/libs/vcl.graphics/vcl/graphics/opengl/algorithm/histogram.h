@@ -32,7 +32,8 @@
 #include <vcl/graphics/runtime/opengl/resource/buffer.h>
 #include <vcl/graphics/runtime/opengl/state/shaderprogram.h>
 
-namespace Vcl::Graphics {
+namespace Vcl::Graphics
+{
 	class Histogram
 	{
 	public:

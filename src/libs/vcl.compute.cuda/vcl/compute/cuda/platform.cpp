@@ -31,7 +31,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute { namespace Cuda {
+namespace Vcl::Compute::Cuda
+{
 	Platform* Platform::_implementation = nullptr;
 
 	void Platform::initialise()
@@ -93,4 +94,4 @@ namespace Vcl { namespace Compute { namespace Cuda {
 		VCL_CU_SAFE_CALL(cuDriverGetVersion(&version));
 		return version;
 	}
-}}}
+}

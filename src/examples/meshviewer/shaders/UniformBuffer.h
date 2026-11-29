@@ -28,7 +28,8 @@
 #ifdef __cplusplus
 #	define UNIFORM_BUFFER(loc) struct
 
-namespace std140 {
+namespace std140
+{
 	struct vec3
 	{
 		float x, y, z;

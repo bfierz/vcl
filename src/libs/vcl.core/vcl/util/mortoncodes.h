@@ -30,7 +30,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Util {
+namespace Vcl::Util
+{
 	/*!
 	 * Original implementation can be found at: http://www.forceflow.be/2013/10/07/morton-encodingdecoding-through-bit-interleaving-implementations/
 	 */

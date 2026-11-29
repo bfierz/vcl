@@ -24,7 +24,8 @@
  */
 #include <vcl/graphics/vulkan/tools.h>
 
-namespace Vcl::Graphics::Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	RenderPass createBasicRenderPass(
 		VkDevice device,
 		stdext::span<const AttachmentDescription> attachments)

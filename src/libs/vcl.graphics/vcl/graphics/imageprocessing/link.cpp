@@ -30,7 +30,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl::Graphics::ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	Slot::Slot(const std::string& id, Task* task)
 	: _identifier(id)
 	, _owner(task)

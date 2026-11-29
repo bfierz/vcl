@@ -32,7 +32,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/math/math.h>
 
-namespace Vcl::Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Scalar, int Dim>
 	class Tetrahedron
 	{

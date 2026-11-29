@@ -24,5 +24,6 @@
  */
 #include <vcl/components/componentstore.h>
 
-namespace Vcl::Components {
+namespace Vcl::Components
+{
 }

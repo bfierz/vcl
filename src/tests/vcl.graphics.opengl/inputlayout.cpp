@@ -35,7 +35,8 @@
 // Google test
 #include <gtest/gtest.h>
 
-namespace {
+namespace
+{
 #if defined(VCL_GL_ARB_direct_state_access)
 	GLint vertexAttribiv(GLuint vao, GLuint i, GLenum param)
 	{
