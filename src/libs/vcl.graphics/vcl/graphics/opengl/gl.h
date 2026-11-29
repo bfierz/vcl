@@ -52,5 +52,9 @@ namespace Vcl::Graphics::OpenGL
 	public: // Error checking
 		static bool checkGLError();
 		static bool checkGLFramebufferStatus(GLuint fbo);
+
+		//! Report an incomplete framebuffer status as returned by glCheckFramebufferStatus
+		//! \returns true if 'status' is GL_FRAMEBUFFER_COMPLETE
+		static bool isFramebufferComplete(GLenum status);
 	};
 }

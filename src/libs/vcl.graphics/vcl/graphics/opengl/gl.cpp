@@ -177,8 +177,11 @@ namespace Vcl::Graphics::OpenGL
 
 	bool GL::checkGLFramebufferStatus(GLuint fbo)
 	{
-		// check FBO status
-		GLenum status = glCheckNamedFramebufferStatus(fbo, GL_FRAMEBUFFER);
+		return isFramebufferComplete(glCheckNamedFramebufferStatus(fbo, GL_FRAMEBUFFER));
+	}
+
+	bool GL::isFramebufferComplete(GLenum status)
+	{
 		switch (status)
 		{
 		case GL_FRAMEBUFFER_COMPLETE:
