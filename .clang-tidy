@@ -62,4 +62,7 @@ HeaderFilterRegex: '/src/(benchmarks|examples|libs|tests|tools)/(([^/3dmr][^/]*|
 CheckOptions:
   - key:               modernize-use-nullptr.NullMacros
     value:             'NULL'
+  # Check the includes of header files too, not only those of the main file.
+  - key:               modernize-deprecated-headers.CheckHeaderFile
+    value:             true
 ...
