@@ -93,7 +93,7 @@ namespace Vcl
 
 			template<
 				typename U,
-				class = typename std::enable_if<std::is_convertible<U*, T*>::value, void>::type>
+				class = std::enable_if_t<std::is_convertible_v<U*, T*>>>
 			owner_ptr(U* ptr)
 			: _ptr(ptr)
 			{
@@ -104,7 +104,7 @@ namespace Vcl
 			}
 			template<
 				typename U,
-				class = typename std::enable_if<std::is_convertible<U*, T*>::value, void>::type>
+				class = std::enable_if_t<std::is_convertible_v<U*, T*>>>
 			owner_ptr(std::unique_ptr<U> ptr)
 			: _ptr(ptr.release())
 			{
@@ -117,7 +117,7 @@ namespace Vcl
 
 			template<
 				typename U,
-				class = typename std::enable_if<std::is_convertible<U*, T*>::value, void>::type>
+				class = std::enable_if_t<std::is_convertible_v<U*, T*>>>
 			owner_ptr(owner_ptr<U>&& rhs)
 			{
 				_ptr = rhs._ptr;
@@ -191,7 +191,7 @@ namespace Vcl
 
 			template<
 				typename U,
-				class = typename std::enable_if<std::is_convertible<U*, T*>::value, void>::type>
+				class = std::enable_if_t<std::is_convertible_v<U*, T*>>>
 			ref_ptr(const owner_ptr<U>& ptr)
 			: _ptr(ptr.get())
 #ifdef VCL_USE_CONTRACTS
@@ -203,7 +203,7 @@ namespace Vcl
 			//! Constructor overload supporting std::unique_ptr
 			template<
 				typename U,
-				class = typename std::enable_if<std::is_convertible<U*, T*>::value, void>::type>
+				class = std::enable_if_t<std::is_convertible_v<U*, T*>>>
 			ref_ptr(const std::unique_ptr<U>& ptr)
 			: _ptr(ptr.get())
 			{
@@ -215,7 +215,7 @@ namespace Vcl
 
 			template<
 				typename U,
-				class = typename std::enable_if<std::is_convertible<U*, T*>::value, void>::type>
+				class = std::enable_if_t<std::is_convertible_v<U*, T*>>>
 			ref_ptr(const ref_ptr<U>& ptr)
 			: _ptr(ptr.get())
 #ifdef VCL_USE_CONTRACTS

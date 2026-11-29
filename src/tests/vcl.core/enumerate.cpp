@@ -73,7 +73,7 @@ TEST(EnumerateTest, ConstEnumerateItems)
 	size_t count = 0;
 	for (const auto& e : const_enumerate(vec))
 	{
-		static_assert(std::is_same<decltype(e.second), const std::string&>::value, "Items must be const");
+		static_assert(std::is_same_v<decltype(e.second), const std::string&>, "Items must be const");
 		EXPECT_EQ(count, e.first);
 		EXPECT_EQ(vec[count], e.second);
 		count++;

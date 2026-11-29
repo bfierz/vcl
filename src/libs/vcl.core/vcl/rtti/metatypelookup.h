@@ -53,20 +53,20 @@ namespace Vcl::RTTI
 		static no_return check(...);
 
 	public:
-		static const bool value = !std::is_same<no_return, decltype(check<MetaType>(nullptr))>::value;
+		static const bool value = !std::is_same_v<no_return, decltype(check<MetaType>(nullptr))>;
 	};
 
 	template<typename MetaType>
 	struct MetaLookup
 	{
 		template<typename U>
-		static typename std::enable_if<MetaIsDynamic<U>::value, const Type*>::type resolve(const U& obj)
+		static std::enable_if_t<MetaIsDynamic<U>::value, const Type*> resolve(const U& obj)
 		{
 			return obj.metaType();
 		}
 
 		template<typename U>
-		static typename std::enable_if<!MetaIsDynamic<U>::value, const Type*>::type resolve(const U&)
+		static std::enable_if_t<!MetaIsDynamic<U>::value, const Type*> resolve(const U&)
 		{
 			return MetaTypeSingleton<U>::get();
 		}

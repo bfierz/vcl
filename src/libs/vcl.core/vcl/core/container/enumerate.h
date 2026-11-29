@@ -42,8 +42,8 @@ namespace Vcl::Core
 	template<typename container_type>
 	struct enumerate_wrapper
 	{
-		using iterator_type = typename std::conditional<std::is_const<container_type>::value, typename container_type::const_iterator, typename container_type::iterator>::type;
-		using reference_type = typename std::conditional<std::is_const<container_type>::value, typename container_type::const_reference, typename container_type::reference>::type;
+		using iterator_type = std::conditional_t<std::is_const_v<container_type>, typename container_type::const_iterator, typename container_type::iterator>;
+		using reference_type = std::conditional_t<std::is_const_v<container_type>, typename container_type::const_reference, typename container_type::reference>;
 
 		constexpr enumerate_wrapper(container_type& c)
 		: container(c)

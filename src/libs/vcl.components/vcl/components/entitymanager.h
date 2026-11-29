@@ -89,7 +89,7 @@ namespace Vcl::Components
 		}
 
 		template<typename C, typename... Args>
-		typename std::enable_if<ComponentTraits<C>::IsUnique, C*>::type
+		std::enable_if_t<ComponentTraits<C>::IsUnique, C*>
 		create(Entity e, Args&&... args)
 		{
 			VclRequire(_components.find(typeid(C).hash_code()) != _components.end(), "Component type registered.");
@@ -102,7 +102,7 @@ namespace Vcl::Components
 		}
 
 		template<typename C, typename... Args>
-		typename std::enable_if<!ComponentTraits<C>::IsUnique, C*>::type
+		std::enable_if_t<!ComponentTraits<C>::IsUnique, C*>
 		create(Entity e, Args&&... args)
 		{
 			VclRequire(_multiComponents.find(typeid(C).hash_code()) != _multiComponents.end(), "Component type registered.");
@@ -115,7 +115,7 @@ namespace Vcl::Components
 		}
 
 		template<typename C>
-		typename std::enable_if<ComponentTraits<C>::IsUnique, ComponentStore<C>>::type*
+		std::enable_if_t<ComponentTraits<C>::IsUnique, ComponentStore<C>>*
 		get() const
 		{
 			VclRequire(_components.find(typeid(C).hash_code()) != _components.end(), "Component type registered.");
@@ -127,7 +127,7 @@ namespace Vcl::Components
 		}
 
 		template<typename C>
-		typename std::enable_if<!ComponentTraits<C>::IsUnique, MultiComponentStoreBase<C>>::type*
+		std::enable_if_t<!ComponentTraits<C>::IsUnique, MultiComponentStoreBase<C>>*
 		get() const
 		{
 			VclRequire(_multiComponents.find(typeid(C).hash_code()) != _multiComponents.end(), "Component type registered.");

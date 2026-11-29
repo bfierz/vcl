@@ -31,8 +31,8 @@
 #if (defined(VCL_ARCH_X86) || defined(VCL_ARCH_X64)) && !defined(VCL_ABI_WINAPI)
 #	include <mm_malloc.h> // Required for _mm_malloc
 #endif
-#include <stddef.h>  // Required for size_t and ptrdiff_t and NULL
-#include <stdlib.h>  // Required for aligned_alloc
+#include <cstddef>   // Required for std::size_t and std::ptrdiff_t
+#include <cstdlib>   // Required for std::aligned_alloc and std::free
 #include <limits>    // Required for numeric_limits
 #include <memory>    // Required for std::allocator
 #include <new>       // Required for placement new and std::bad_alloc
@@ -234,7 +234,7 @@ namespace Vcl::Core
 #if defined(VCL_ARCH_X86) || defined(VCL_ARCH_X64)
 			return reinterpret_cast<pointer>(_mm_malloc(cnt * sizeof(T), Alignment));
 #else
-			return reinterpret_cast<pointer>(aligned_alloc(Alignment, cnt * sizeof(T)));
+			return reinterpret_cast<pointer>(std::aligned_alloc(Alignment, cnt * sizeof(T)));
 #endif
 		}
 		void deallocate(pointer p, size_type)
@@ -242,7 +242,7 @@ namespace Vcl::Core
 #if defined(VCL_ARCH_X86) || defined(VCL_ARCH_X64)
 			_mm_free(p);
 #else
-			free(p);
+			std::free(p);
 #endif
 		}
 

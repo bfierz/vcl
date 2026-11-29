@@ -81,9 +81,9 @@ namespace Vcl::RTTI
 	};
 
 	template<typename MetaType, typename T>
-	class Attribute : public std::conditional<std::is_enum<T>::value, EnumAttribute<T>, AttributeBase>::type
+	class Attribute : public std::conditional_t<std::is_enum_v<T>, EnumAttribute<T>, AttributeBase>
 	{
-		using Base = typename std::conditional<std::is_enum<T>::value, EnumAttribute<T>, AttributeBase>::type;
+		using Base = std::conditional_t<std::is_enum_v<T>, EnumAttribute<T>, AttributeBase>;
 
 	public:
 		using Getter = T (MetaType::*)() const;
@@ -167,9 +167,9 @@ namespace Vcl::RTTI
 	};
 
 	template<typename MetaType, typename T>
-	class Attribute<MetaType, const T&> : public std::conditional<std::is_enum<T>::value, EnumAttribute<T>, AttributeBase>::type
+	class Attribute<MetaType, const T&> : public std::conditional_t<std::is_enum_v<T>, EnumAttribute<T>, AttributeBase>
 	{
-		using Base = typename std::conditional<std::is_enum<T>::value, EnumAttribute<T>, AttributeBase>::type;
+		using Base = std::conditional_t<std::is_enum_v<T>, EnumAttribute<T>, AttributeBase>;
 
 	public:
 		using AttrT = const T&;
