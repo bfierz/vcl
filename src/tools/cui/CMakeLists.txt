@@ -48,7 +48,6 @@ find_package_handle_standard_args(LIBCLANG
 
 # Source code
 set(CUI_SRC
-	3rdparty/mustache.hpp
 	main.cpp
 	kernelwrapper.cpp
 	kernelwrapper.h
@@ -62,5 +61,7 @@ target_include_directories(cui PRIVATE ${LIBCLANG_INCLUDE_DIR})
 
 target_link_libraries(cui
 	vcl_core
+	cxxopts::cxxopts
+	kainjow_mustache::kainjow_mustache
 	${LIBCLANG_LIBRARY}
 )

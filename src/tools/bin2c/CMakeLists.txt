@@ -22,4 +22,5 @@ SET_TARGET_PROPERTIES(bin2c PROPERTIES FOLDER tools)
 
 TARGET_LINK_LIBRARIES(bin2c
 	vcl_core
+	cxxopts::cxxopts
 )

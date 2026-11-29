@@ -128,6 +128,9 @@ VCL depends on a number of external libraries. Most are resolved by Conan throug
 | Abseil Common Libraries (C++) | Apache-2.0 | 20250814.2     | https://abseil.io                            | `absl::Span`, `absl::InlinedVector`      |
 | Eigen 3                       | MPL2       | 3.4.1          | https://eigen.tuxfamily.org                  |                                          |
 | {fmt}                         | MIT        | 11.2.0         | https://github.com/fmtlib/fmt                |                                          |
+| expected-lite                 | BSL-1.0    | 0.9.0          | https://github.com/martinmoene/expected-lite | `nonstd::expected`                       |
+| cxxopts                       | MIT        | 3.3.1          | https://github.com/jarro2783/cxxopts         | `build_tools`                            |
+| Mustache                      | BSL-1.0    | 4.1            | https://github.com/kainjow/Mustache          | `build_tools`, cui                       |
 | GLEW                          | BSD/MIT    | 2.2.0          | https://github.com/nigels-com/glew           | `with_opengl`                            |
 | EGL                           |            | system / mcnopper-egl | | `with_egl`: `egl/system` on Linux, `mcnopper-egl` (conan-index) on Windows |
 | Vulkan Headers and Loader     | Apache-2.0 | 1.4.350.0      | https://github.com/KhronosGroup/Vulkan-Headers | `with_vulkan`                          |
@@ -147,8 +150,6 @@ VCL depends on a number of external libraries. Most are resolved by Conan throug
 | ImPlot                        | MIT        | 1.1            | https://github.com/epezent/implot            | `build_examples`, OpenGL                 |
 | ImFileDialog                  | MIT        | cci.20240916   | https://github.com/dfranx/ImFileDialog       | `build_examples`, OpenGL (conan-index)   |
 | ImGuizmo                      | MIT        | cci.20261010   | https://github.com/CedricGuillemet/ImGuizmo  | `build_examples`, D3D12 (conan-index)    |
-| C++ commandline parsing       | MIT        | 3.0.0          | https://github.com/jarro2783/cxxopts         | In source tree                           |
-| Expected lite                 | BSL-1.0    | 0.6.2          | https://github.com/martinmoene/expected-lite | In source tree                           |
 | Tet-tet intersection          | Custom     |                | https://github.com/erich666/jgt-code/blob/master/Volume_07/Number_2/Ganovelli2002/tet_a_tet.h | Refactored implementation. The license is included [here](./doc/license_ganovelli_tet_a_tet.md) |
 
 The SIMD module uses support library to provide trigonometry, logarithm and power functions. The SSE and NEON implementations are taken directly from [Julien Pommier's homepage](http://gruntthepeon.free.fr/ssemath/). The AVX version is thanks to Giovanni Garberoglio and the AVX512 to [JishinMaster](https://github.com/JishinMaster/simd_utils).

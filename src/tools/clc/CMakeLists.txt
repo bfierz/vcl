@@ -24,4 +24,5 @@ SET_TARGET_PROPERTIES(clc PROPERTIES FOLDER tools)
 
 TARGET_LINK_LIBRARIES(clc
 	vcl_core
+	cxxopts::cxxopts
 )

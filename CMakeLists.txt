@@ -58,6 +58,7 @@ endif()
 find_package(Eigen3 CONFIG REQUIRED)
 find_package(absl CONFIG REQUIRED)
 find_package(fmt CONFIG REQUIRED)
+find_package(expected-lite CONFIG REQUIRED)
 
 if(${CMAKE_VERSION} VERSION_GREATER_EQUAL "3.11.0") 
 	cmake_policy(SET CMP0072 NEW)
@@ -109,6 +110,8 @@ endif()
 
 # Tools
 if(VCL_BUILD_TOOLS)
+	find_package(cxxopts CONFIG REQUIRED)
+	find_package(kainjow_mustache CONFIG REQUIRED)
 	add_subdirectory(src/tools)
 endif()
 

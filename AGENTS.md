@@ -12,7 +12,7 @@ clang-format -i -style=file <files>
   `clang-format Check` CI workflow (`.github/workflows/clang-format-check.yml`) enforces. Other
   major versions format some constructs differently and will fail CI.
 - The style comes from `.clang-format` at the repository root; do not pass inline style options.
-- Do not format third-party code. CI skips paths matching `3rdparty/` (the in-tree cxxopts, expected-lite and similar),
+- Do not format third-party code. CI skips paths matching `3rdparty/` (the in-tree GaussianBlur shader header),
   `simd/detail/`, `math/mcadams/` and `tests/vcl.geometry/ref/`. Dependencies come from Conan, so no
   third-party tree lives outside those.
 - `SortIncludes` is disabled, so include order is preserved as written.

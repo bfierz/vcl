@@ -39,5 +39,6 @@ set_target_properties(cuc PROPERTIES FOLDER tools)
 
 target_link_libraries(cuc
 	vcl_core
+	cxxopts::cxxopts
 )
 add_dependencies(cuc bin2c)

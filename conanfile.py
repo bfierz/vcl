@@ -36,12 +36,18 @@ class VclConan(ConanFile):
     options = {name: [True, False] for name in VCL_OPTIONS}
     default_options = {name: default for name, (default, _) in VCL_OPTIONS.items()}
 
-    # Resolved from ConanCenter; all three are usable with C++17. Versions are tracked here and
-    # in conan.lock.
+    # Resolved from ConanCenter; all are usable with C++17. Versions are tracked here and in
+    # conan.lock. expected-lite backs nonstd::expected in the public shader headers of
+    # vcl.graphics; cxxopts parses the command lines of the tools, and cui renders its
+    # wrappers with kainjow-mustache.
     def requirements(self):
         self.requires("eigen/3.4.1")
         self.requires("abseil/20250814.2")
         self.requires("fmt/11.2.0")
+        self.requires("expected-lite/0.9.0")
+        if self.options.build_tools:
+            self.requires("cxxopts/3.3.1")
+            self.requires("kainjow-mustache/4.1")
         self._require_graphics()
         if self.options.build_examples:
             self._require_examples()

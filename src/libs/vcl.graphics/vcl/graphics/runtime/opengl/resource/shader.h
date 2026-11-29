@@ -32,7 +32,7 @@
 #include <initializer_list>
 
 // VCL
-#include <vcl/core/3rdparty/expected.hpp>
+#include <nonstd/expected.hpp>
 #include <vcl/core/span.h>
 #include <vcl/graphics/runtime/opengl/resource/resource.h>
 #include <vcl/graphics/runtime/resource/shader.h>

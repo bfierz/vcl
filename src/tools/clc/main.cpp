@@ -35,7 +35,7 @@
 
 VCL_BEGIN_EXTERNAL_HEADERS
 // CxxOpts
-#include <vcl/core/3rdparty/cxxopts.hpp>
+#include <cxxopts.hpp>
 
 // Windows API
 #ifdef VCL_ABI_WINAPI
@@ -376,7 +376,7 @@ int main(int argc, char* argv[])
 
 		// Load the intermediate file and generate the binary file
 		embedFile(preprocess_file, parsed_options);
-	} catch (const cxxopts::OptionException& e)
+	} catch (const cxxopts::exceptions::exception& e)
 	{
 		std::cout << "Error parsing options: " << e.what() << std::endl;
 		return 1;

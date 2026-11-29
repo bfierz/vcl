@@ -37,7 +37,7 @@
 #include <clang-c/Index.h>
 
 // Templating library
-#include "3rdparty/mustache.hpp"
+#include <kainjow/mustache.hpp>
 
 enum class CudaFunctionType
 {
