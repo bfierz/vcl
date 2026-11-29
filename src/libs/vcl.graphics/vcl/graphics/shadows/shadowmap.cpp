@@ -24,7 +24,8 @@
  */
 #include <vcl/graphics/shadows/shadowmap.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics
+{
 	ShadowMap::ShadowMap(ShadowMapType type, unsigned int width, unsigned int height, unsigned int count)
 	: _type(type)
 	, _width(width)
@@ -47,4 +48,4 @@ namespace Vcl { namespace Graphics {
 	{
 		return _height;
 	}
-}}
+}

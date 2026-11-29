@@ -28,9 +28,11 @@
 #include <vcl/core/contract.h>
 #include <vcl/core/enummap.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 
-	namespace {
+	namespace
+	{
 		// clang-format off
 		constexpr EnumMapping<ComparisonFunction, VkCompareOp> CompareOpsTable[] = {
 			{ ComparisonFunction::Never,        VK_COMPARE_OP_NEVER },
@@ -102,4 +104,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 
 		return vk_desc;
 	}
-}}}}
+}

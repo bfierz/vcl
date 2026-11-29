@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics
+{
 	int sizeInBytes(SurfaceFormat fmt)
 	{
 		switch (fmt)
@@ -105,4 +106,4 @@ namespace Vcl { namespace Graphics {
 		}
 		return false;
 	}
-}}
+}

@@ -65,7 +65,8 @@ VCL_BEGIN_EXTERNAL_HEADERS
 VCL_END_EXTERNAL_HEADERS
 
 // Cwise ops
-namespace Eigen {
+namespace Eigen
+{
 	template<typename Scalar>
 	struct CwiseClampOp
 	{
@@ -128,7 +129,8 @@ namespace Eigen {
 }
 
 // Some additional Eigen typedefs
-namespace Eigen {
+namespace Eigen
+{
 	using AlignedBox3f = Eigen::AlignedBox<float, 3>;
 	using ParametrizedLine3f = Eigen::ParametrizedLine<float, 3>;
 	using Hyperplane3f = Eigen::Hyperplane<float, 3>;
@@ -145,7 +147,8 @@ namespace Eigen {
 }
 
 // Typedefs for VCL
-namespace Vcl {
+namespace Vcl
+{
 	using AlignedBox3f = Eigen::AlignedBox<float, 3>;
 
 	using Vector2f = Eigen::Matrix<float, 2, 1>;

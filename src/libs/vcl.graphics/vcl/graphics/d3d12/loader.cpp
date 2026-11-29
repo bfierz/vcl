@@ -34,7 +34,8 @@
 // C runtime
 #include <dlfcn.h>
 
-namespace {
+namespace
+{
 	//! HRESULT_FROM_WIN32(ERROR_MOD_NOT_FOUND)
 	constexpr HRESULT ModuleNotFound = static_cast<HRESULT>(0x8007007EL);
 
@@ -64,12 +65,13 @@ namespace {
 	}
 }
 
-namespace Vcl { namespace Graphics { namespace D3D12 {
+namespace Vcl::Graphics::D3D12
+{
 	bool isRuntimeAvailable()
 	{
 		return d3d12Library() && dxcoreLibrary();
 	}
-}}}
+}
 
 extern "C"
 {

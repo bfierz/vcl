@@ -35,7 +35,8 @@
 #include <vcl/compute/module.h>
 #include <vcl/core/opencl/scan.h>
 
-namespace Vcl { namespace Core { namespace OpenCL {
+namespace Vcl::Core::OpenCL
+{
 	/*!
 	 * Note: This implementation is base on NVIDIAs OpenCL radix sort sample
 	 */
@@ -117,4 +118,4 @@ namespace Vcl { namespace Core { namespace OpenCL {
 		//! Global offsets of each radix in each block
 		ref_ptr<Compute::Buffer> _blockOffsets;
 	};
-}}}
+}

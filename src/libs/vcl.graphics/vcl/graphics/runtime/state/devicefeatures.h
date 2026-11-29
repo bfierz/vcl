@@ -35,7 +35,8 @@
 #include <vcl/graphics/runtime/state/pipelinestate.h>
 #include <vcl/graphics/runtime/state/resourcetable.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	//! Optional capabilities of a device.
 	//! Each backend reports what the shared descriptions may use.
 	struct DeviceFeatures
@@ -80,4 +81,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 	std::string validate(const PipelineStateDescription& desc, const DeviceFeatures& features);
 	std::string validate(const MeshPipelineStateDescription& desc, const DeviceFeatures& features);
 	std::string validate(const BindlessLayoutDescription& desc, const DeviceFeatures& features);
-}}}
+}

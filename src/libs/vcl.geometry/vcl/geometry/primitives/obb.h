@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/span.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	//! Fitting of bounding box based on PhD thesis of Stefan Gottschalk
 	//! http://gamma.cs.unc.edu/users/gottschalk/main.pdf
 	//! Summarized by James Gregson
@@ -130,4 +131,4 @@ namespace Vcl { namespace Geometry {
 		//! Orientation of the box, each column defines one axis
 		matrix_t _orientation;
 	};
-}}
+}

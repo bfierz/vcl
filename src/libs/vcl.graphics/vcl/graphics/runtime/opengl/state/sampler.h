@@ -32,16 +32,17 @@
 #include <vcl/graphics/runtime/opengl/resource/resource.h>
 #include <vcl/graphics/runtime/state/sampler.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	class Sampler : public Runtime::Sampler, public Resource
 	{
 	public:
 		Sampler(const SamplerDescription& desc);
-		virtual ~Sampler();
+		~Sampler() override;
 
 	private:
 		void convert(FilterType filter, bool enable_mipmap, GLenum& min, GLenum& mag, GLenum& compare_mode) const;
 		GLenum convert(TextureAddressMode mode) const;
 		GLenum convert(ComparisonFunction func) const;
 	};
-}}}}
+}

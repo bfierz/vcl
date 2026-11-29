@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	TextureCube::TextureCube(
 		const TextureCubeDescription& desc,
 		const TextureResource* init_data)
@@ -86,4 +87,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		}
 #endif
 	}
-}}}}
+}

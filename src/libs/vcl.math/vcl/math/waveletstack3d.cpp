@@ -27,7 +27,8 @@
 // C++ standard library
 #include <cstring>
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics
+{
 	////////////////////////////////////////////////////////////////////////
 	// basic up / downsampling
 	////////////////////////////////////////////////////////////////////////
@@ -327,4 +328,4 @@ namespace Vcl { namespace Mathematics {
 		// Save downsampled image to the stack
 		memcpy(mStack[0], mBufferHighFreq, elem_cnt * sizeof(float));
 	}
-}}
+}

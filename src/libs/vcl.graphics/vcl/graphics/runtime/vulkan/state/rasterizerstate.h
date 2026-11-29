@@ -33,6 +33,7 @@
 // VCL
 #include <vcl/graphics/runtime/state/rasterizerstate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 	VkPipelineRasterizationStateCreateInfo toVulkan(const RasterizerDescription& desc);
-}}}}
+}

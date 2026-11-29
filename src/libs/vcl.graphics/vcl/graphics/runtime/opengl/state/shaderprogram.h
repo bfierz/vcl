@@ -42,7 +42,8 @@
 #include <vcl/graphics/runtime/state/inputlayout.h>
 #include <vcl/graphics/runtime/state/sampler.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	struct ShaderProgramDescription
 	{
 		//! Input layout
@@ -471,4 +472,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 			return std::move(program).value();
 		return {};
 	}
-}}}}
+}

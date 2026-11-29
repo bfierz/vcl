@@ -28,7 +28,8 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics
+{
 	enum class Handedness
 	{
 		LeftHanded = 0,
@@ -85,25 +86,26 @@ namespace Vcl { namespace Graphics {
 			Handedness handedness = Handedness::RightHanded) const = 0;
 	};
 
-	namespace OpenGL {
+	namespace OpenGL
+	{
 		class MatrixFactory : public Vcl::Graphics::MatrixFactory
 		{
 		public:
-			virtual Eigen::Matrix4f createPerspective(
+			Eigen::Matrix4f createPerspective(
 				float width,
 				float height,
 				float near_plane,
 				float far_plane,
 				Handedness handedness = Handedness::RightHanded) const override;
 
-			virtual Eigen::Matrix4f createPerspectiveFov(
+			Eigen::Matrix4f createPerspectiveFov(
 				float near_plane,
 				float far_plane,
 				float aspect_ratio,
 				float fov_vertical,
 				Handedness handedness = Handedness::RightHanded) const override;
 
-			virtual Eigen::Matrix4f createPerspectiveOffCenter(
+			Eigen::Matrix4f createPerspectiveOffCenter(
 				float left,
 				float right,
 				float bottom,
@@ -112,14 +114,14 @@ namespace Vcl { namespace Graphics {
 				float far_plane,
 				Handedness handedness = Handedness::RightHanded) const override;
 
-			virtual Eigen::Matrix4f createOrtho(
+			Eigen::Matrix4f createOrtho(
 				float width,
 				float height,
 				float near_plane,
 				float far_plane,
 				Handedness handedness = Handedness::RightHanded) const override;
 
-			virtual Eigen::Matrix4f createOrthoOffCenter(
+			Eigen::Matrix4f createOrthoOffCenter(
 				float left,
 				float right,
 				float bottom,
@@ -130,25 +132,26 @@ namespace Vcl { namespace Graphics {
 		};
 	}
 
-	namespace Direct3D {
+	namespace Direct3D
+	{
 		class MatrixFactory : public Vcl::Graphics::MatrixFactory
 		{
 		public:
-			virtual Eigen::Matrix4f createPerspective(
+			Eigen::Matrix4f createPerspective(
 				float width,
 				float height,
 				float near_plane,
 				float far_plane,
 				Handedness handedness = Handedness::RightHanded) const override;
 
-			virtual Eigen::Matrix4f createPerspectiveFov(
+			Eigen::Matrix4f createPerspectiveFov(
 				float near_plane,
 				float far_plane,
 				float aspect_ratio,
 				float fov_vertical,
 				Handedness handedness = Handedness::RightHanded) const override;
 
-			virtual Eigen::Matrix4f createPerspectiveOffCenter(
+			Eigen::Matrix4f createPerspectiveOffCenter(
 				float left,
 				float right,
 				float bottom,
@@ -157,14 +160,14 @@ namespace Vcl { namespace Graphics {
 				float far_plane,
 				Handedness handedness = Handedness::RightHanded) const override;
 
-			virtual Eigen::Matrix4f createOrtho(
+			Eigen::Matrix4f createOrtho(
 				float width,
 				float height,
 				float near_plane,
 				float far_plane,
 				Handedness handedness = Handedness::RightHanded) const override;
 
-			virtual Eigen::Matrix4f createOrthoOffCenter(
+			Eigen::Matrix4f createOrthoOffCenter(
 				float left,
 				float right,
 				float bottom,
@@ -174,4 +177,4 @@ namespace Vcl { namespace Graphics {
 				Handedness handedness = Handedness::RightHanded) const override;
 		};
 	}
-}}
+}

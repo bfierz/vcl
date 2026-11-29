@@ -44,7 +44,8 @@ VCL_DEFINE_METAOBJECT(System::Components::Transform)
 }
 // clang-format on
 
-namespace System { namespace Components {
+namespace System::Components
+{
 	Transform::Transform(const Eigen::Matrix4f& initial)
 	: _transform(initial)
 	{
@@ -69,4 +70,4 @@ namespace System { namespace Components {
 	{
 		_transform.block<3, 1>(0, 3) = position;
 	}
-}}
+}

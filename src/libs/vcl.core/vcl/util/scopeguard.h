@@ -38,8 +38,10 @@
 // https://github.com/panaseleus/stack_unwinding/blob/master/standalone/stack_unwinding.hpp
 
 #if defined(VCL_COMPILER_MSVC) && (_MSC_VER <= 1800)
-namespace std {
-	namespace details {
+namespace std
+{
+	namespace details
+	{
 		extern "C" char* _getptd();
 	}
 	inline int uncaught_exceptions()
@@ -50,8 +52,10 @@ namespace std {
 }
 #elif defined(__APPLE__)
 #	include <cxxabi.h>
-namespace std {
-	namespace details {
+namespace std
+{
+	namespace details
+	{
 		extern "C" char* __cxa_get_globals();
 	}
 	inline int uncaught_exceptions() noexcept
@@ -61,7 +65,8 @@ namespace std {
 }
 #elif defined(__GLIBCXX__) || (defined(_LIBCPP_VERSION) && !defined(__EMSCRIPTEN__))
 #	include <cxxabi.h>
-namespace std {
+namespace std
+{
 	inline int uncaught_exceptions() noexcept
 	{
 		return *(static_cast<unsigned*>(static_cast<void*>(reinterpret_cast<char*>(__cxxabiv1::__cxa_get_globals()) + (sizeof(void*) == 8 ? 0x8 : 0x4)))); // x32 offset - 0x4 , x64 - 0x8
@@ -72,15 +77,15 @@ namespace std {
 // Scope guard presentation:
 // https://github.com/CppCon/CppCon2015/blob/master/Presentations/Declarative%20Control%20Flow/Declarative%20Control%20Flow%20-%20Andrei%20Alexandrescu%20-%20CppCon%202015.pdf
 
-namespace Vcl { namespace Util { namespace Detail {
+namespace Vcl::Util::Detail
+{
 	class UncaughtExceptionCounter
 	{
 	public:
 		UncaughtExceptionCounter()
 		: _exceptionCount(std::uncaught_exceptions()) {}
 
-		UncaughtExceptionCounter(const UncaughtExceptionCounter& other)
-		: _exceptionCount(other._exceptionCount) {}
+		UncaughtExceptionCounter(const UncaughtExceptionCounter& other) = default;
 
 		bool isNewUncaughtException() noexcept
 		{
@@ -115,10 +120,10 @@ namespace Vcl { namespace Util { namespace Detail {
 			_function();
 		}
 
-	private:
 		ScopeGuard(const ScopeGuard& other) = delete;
 		void* operator new(size_t) = delete;
 
+	private:
 		FunctionType _function;
 	};
 
@@ -150,10 +155,10 @@ namespace Vcl { namespace Util { namespace Detail {
 			}
 		}
 
-	private:
 		ScopeGuardForNewException(const ScopeGuardForNewException& other) = delete;
 		void* operator new(size_t) = delete;
 
+	private:
 		FunctionType _function;
 		UncaughtExceptionCounter _exceptionCounter;
 	};
@@ -193,7 +198,7 @@ namespace Vcl { namespace Util { namespace Detail {
 		return ScopeGuard<typename std::decay<FunctionType>::type>(
 			std::forward<FunctionType>(fn));
 	}
-}}}
+}
 
 #define VCL_SCOPE_EXIT \
 	auto VCL_ANONYMOUS_VARIABLE(VCL_SCOPE_EXIT_STATE) = ::Vcl::Util::Detail::ScopeGuardOnExit() + [&]() noexcept

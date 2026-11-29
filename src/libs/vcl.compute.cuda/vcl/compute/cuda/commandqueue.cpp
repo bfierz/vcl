@@ -28,7 +28,8 @@
 #include <vcl/compute/cuda/buffer.h>
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute { namespace Cuda {
+namespace Vcl::Compute::Cuda
+{
 	CommandQueue::CommandQueue(Context* owner)
 	: Compute::CommandQueue()
 	, _ownerCtx(owner)
@@ -104,4 +105,4 @@ namespace Vcl { namespace Compute { namespace Cuda {
 			VCL_CU_SAFE_CALL(cuMemsetD32Async((CUdeviceptr)cuBuffer + dst.offset(), *(const uint32_t*)pattern, dst.size() / sizeof(uint32_t), _queue));
 		}
 	}
-}}}
+}

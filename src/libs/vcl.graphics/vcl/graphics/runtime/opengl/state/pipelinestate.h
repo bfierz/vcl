@@ -38,7 +38,8 @@
 #include <vcl/graphics/runtime/opengl/state/shaderprogram.h>
 #include <vcl/graphics/runtime/state/pipelinestate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	class PipelineState : public Runtime::PipelineState
 	{
 	public:
@@ -63,4 +64,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		DepthStencilState _depthStencilState;
 		RasterizerState _rasterizerState;
 	};
-}}}}
+}

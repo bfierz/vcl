@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Geometry { namespace IO {
+namespace Vcl::Geometry::IO
+{
 	struct AbstractDeserialiser
 	{
 		virtual ~AbstractDeserialiser() = default;
@@ -96,4 +97,4 @@ namespace Vcl { namespace Geometry { namespace IO {
 	public: // Write mesh file
 		virtual void store(AbstractSerialiser* /*serialiser*/, const std::string& /*path*/) const { VclDebugError("Not implemented."); }
 	};
-}}}
+}

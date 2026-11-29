@@ -31,7 +31,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	Platform* Platform::_implementation = nullptr;
 
 	void Platform::initialise()
@@ -160,4 +161,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 
 		return _devices[idx];
 	}
-}}}
+}

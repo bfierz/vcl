@@ -24,7 +24,8 @@
  */
 #include <vcl/components/entitymanager.h>
 
-namespace Vcl { namespace Components {
+namespace Vcl::Components
+{
 	Entity EntityManager::create()
 	{
 		uint32_t index, generation;
@@ -56,4 +57,4 @@ namespace Vcl { namespace Components {
 		_generations[index]++;
 		_freeIndices.push_back(index);
 	}
-}}
+}

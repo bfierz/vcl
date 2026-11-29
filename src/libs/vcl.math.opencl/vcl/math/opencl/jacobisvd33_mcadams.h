@@ -36,45 +36,52 @@
 #include <vcl/compute/module.h>
 #include <vcl/core/interleavedarray.h>
 
-namespace Vcl { namespace Mathematics { namespace OpenCL {
-	class JacobiSVD33
+namespace Vcl
+{
+	namespace Mathematics
 	{
-	public:
-		JacobiSVD33(Core::ref_ptr<Compute::Context> ctx);
+		namespace OpenCL
+		{
+			class JacobiSVD33
+			{
+			public:
+				JacobiSVD33(Core::ref_ptr<Compute::Context> ctx);
 
-	public:
-		void operator()(
-			Vcl::Compute::CommandQueue& queue,
-			const Vcl::Core::InterleavedArray<float, 3, 3, -1>& A,
-			Vcl::Core::InterleavedArray<float, 3, 3, -1>& U,
-			Vcl::Core::InterleavedArray<float, 3, 3, -1>& V,
-			Vcl::Core::InterleavedArray<float, 3, 1, -1>& S);
+			public:
+				void operator()(
+					Vcl::Compute::CommandQueue& queue,
+					const Vcl::Core::InterleavedArray<float, 3, 3, -1>& A,
+					Vcl::Core::InterleavedArray<float, 3, 3, -1>& U,
+					Vcl::Core::InterleavedArray<float, 3, 3, -1>& V,
+					Vcl::Core::InterleavedArray<float, 3, 1, -1>& S);
 
-	private:
-		// Device context
-		Core::ref_ptr<Compute::Context> _ownerCtx;
+			private:
+				// Device context
+				Core::ref_ptr<Compute::Context> _ownerCtx;
 
-	private:
-		// Module
-		Core::ref_ptr<Compute::Module> _svdModule;
+			private:
+				// Module
+				Core::ref_ptr<Compute::Module> _svdModule;
 
-		// Kernel performing the SVD computation
-		Core::ref_ptr<Compute::Kernel> _svdKernel;
+				// Kernel performing the SVD computation
+				Core::ref_ptr<Compute::Kernel> _svdKernel;
 
-	private: // Buffers
-		//! Number of allocated entries
-		size_t _capacity = 0;
+			private: // Buffers
+				//! Number of allocated entries
+				size_t _capacity = 0;
 
-		//! Input buffer
-		Core::ref_ptr<Compute::Buffer> _A;
+				//! Input buffer
+				Core::ref_ptr<Compute::Buffer> _A;
 
-		//! Output buffer
-		Core::ref_ptr<Compute::Buffer> _U;
+				//! Output buffer
+				Core::ref_ptr<Compute::Buffer> _U;
 
-		//! Output buffer
-		Core::ref_ptr<Compute::Buffer> _V;
+				//! Output buffer
+				Core::ref_ptr<Compute::Buffer> _V;
 
-		//! Singular value buffer
-		Core::ref_ptr<Compute::Buffer> _S;
-	};
-}}}
+				//! Singular value buffer
+				Core::ref_ptr<Compute::Buffer> _S;
+			};
+		}
+	}
+}

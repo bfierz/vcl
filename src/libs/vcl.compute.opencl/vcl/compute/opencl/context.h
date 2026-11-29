@@ -34,7 +34,8 @@
 
 #include <vcl/compute/opencl/device.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	class Context : public Compute::Context
 	{
 	public:
@@ -65,4 +66,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 		//! Device belonging to this context
 		const Device& _dev;
 	};
-}}}
+}

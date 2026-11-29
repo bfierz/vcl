@@ -32,17 +32,18 @@
 #include <vcl/graphics/imageprocessing/srgb.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL
+{
 	class SRGB : public ImageProcessing::SRGB
 	{
 	public:
 		SRGB(ImageProcessor* processor);
-		virtual ~SRGB() = default;
+		~SRGB() override = default;
 
 	public:
-		virtual void process(ImageProcessing::ImageProcessor* processor) override;
+		void process(ImageProcessing::ImageProcessor* processor) override;
 
 	private:
 		size_t _kernelId;
 	};
-}}}}
+}

@@ -37,7 +37,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
+namespace Vcl::Graphics::Runtime::D3D12
+{
 	class Shader : public Runtime::Shader
 	{
 	public:
@@ -49,4 +50,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 	private:
 		std::vector<uint8_t> _compiled_shader;
 	};
-}}}}
+}

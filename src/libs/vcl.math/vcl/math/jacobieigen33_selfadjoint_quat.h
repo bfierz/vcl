@@ -31,11 +31,12 @@
 // VCL
 #include <vcl/core/simd/vectorscalar.h>
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics
+{
 	int SelfAdjointJacobiEigenQuat(Eigen::Matrix<float, 3, 3>& A, Eigen::Matrix<float, 3, 3>& U);
 	int SelfAdjointJacobiEigenQuat(Eigen::Matrix<float4, 3, 3>& A, Eigen::Matrix<float4, 3, 3>& U);
 	int SelfAdjointJacobiEigenQuat(Eigen::Matrix<float8, 3, 3>& A, Eigen::Matrix<float8, 3, 3>& U);
 	int SelfAdjointJacobiEigenQuat(Eigen::Matrix<float16, 3, 3>& A, Eigen::Matrix<float16, 3, 3>& U);
 
 	int SelfAdjointJacobiEigenQuat(Eigen::Matrix3d& A, Eigen::Matrix3d& U);
-}}
+}

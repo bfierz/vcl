@@ -50,12 +50,12 @@ using json = nlohmann::json;
 class Serializer : public Vcl::RTTI::Serializer
 {
 public:
-	virtual void beginType(const std::string_view name, int version) override
+	void beginType(const std::string_view name, int version) override
 	{
 		_objects.emplace_back(_attrib, json{ { "Type", name.data() }, { "Version", version } });
 	}
 
-	virtual void endType() override
+	void endType() override
 	{
 		auto attrib_obj = std::move(_objects.back());
 		_objects.pop_back();
@@ -69,7 +69,7 @@ public:
 		}
 	}
 
-	virtual void writeAttribute(const std::string_view name, const std::string_view value) override
+	void writeAttribute(const std::string_view name, const std::string_view value) override
 	{
 		_attrib = name.data();
 		if (!_objects.empty())
@@ -121,7 +121,7 @@ public:
 	}
 
 public:
-	virtual void beginType(const std::string_view name) override
+	void beginType(const std::string_view name) override
 	{
 		if (name.empty())
 			_object_stack.emplace_back(&_storage);
@@ -129,23 +129,23 @@ public:
 			_object_stack.emplace_back(&(*_object_stack.back())["Attributes"][name.data()]);
 	}
 
-	virtual void endType() override
+	void endType() override
 	{
 		_object_stack.pop_back();
 	}
 
-	virtual std::string readType() override
+	std::string readType() override
 	{
 		return (*_object_stack.back())["Type"];
 	}
 
-	virtual bool hasAttribute(const std::string_view name) override
+	bool hasAttribute(const std::string_view name) override
 	{
 		auto& attribs = (*_object_stack.back())["Attributes"];
 		return attribs.find(name.data()) != attribs.cend();
 	}
 
-	virtual std::string readAttribute(const std::string_view name) override
+	std::string readAttribute(const std::string_view name) override
 	{
 		return (*_object_stack.back())["Attributes"][name.data()];
 	}

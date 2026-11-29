@@ -39,7 +39,8 @@
 #include <vcl/math/solver/jacobi.h>
 #include <vcl/math/solver/poisson.h>
 
-namespace Vcl { namespace Mathematics { namespace Solver { namespace Cuda {
+namespace Vcl::Mathematics::Solver::Cuda
+{
 	class Poisson3DJacobiCtx : public JacobiContext
 	{
 		using vector_t = Eigen::Matrix<float, Eigen::Dynamic, 1>;
@@ -106,4 +107,4 @@ namespace Vcl { namespace Mathematics { namespace Solver { namespace Cuda {
 		//! Buffer to accumulate the solver error
 		ref_ptr<Compute::Cuda::Buffer> _dev_error;
 	};
-}}}}
+}

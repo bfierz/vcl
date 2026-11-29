@@ -33,14 +33,16 @@
 #include <vcl/graphics/d3d12/d3d.h>
 #include <vcl/graphics/runtime/d3d12/state/sampler.h>
 
-namespace Vcl { namespace Graphics { namespace D3D12 {
+namespace Vcl::Graphics::D3D12
+{
 	using Runtime::ResourceIndex;
 	using Runtime::ResourceViewType;
 	using Runtime::SamplerIndex;
 	using Runtime::TextureType;
 	using Runtime::TextureViewDescription;
 
-	namespace {
+	namespace
+	{
 		bool isBufferView(ResourceViewType type)
 		{
 			return type == ResourceViewType::ConstantBuffer || type == ResourceViewType::Buffer || type == ResourceViewType::RWBuffer;
@@ -379,4 +381,4 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 			cmd_list->SetGraphicsRootSignature(_rootSignature.Get());
 		cmd_list->SetComputeRootSignature(_rootSignature.Get());
 	}
-}}}
+}

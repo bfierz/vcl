@@ -34,7 +34,8 @@
 
 #ifdef VCL_VULKAN_SUPPORT
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 	VkBufferUsageFlags convert(Flags<BufferUsage> usage)
 	{
 		VkBufferUsageFlags flags = 0;
@@ -155,5 +156,5 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 		VclEnsure(!_memoryOwner, "Memory is cleaned up.");
 		VclEnsure(!_buffer, "Buffer is cleaned up.");
 	}
-}}}}
+}
 #endif // VCL_VULKAN_SUPPORT

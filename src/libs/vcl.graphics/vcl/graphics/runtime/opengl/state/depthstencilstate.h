@@ -32,7 +32,8 @@
 #include <vcl/graphics/opengl/commandstream.h>
 #include <vcl/graphics/runtime/state/depthstencilstate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	class DepthStencilState
 	{
 	public:
@@ -60,4 +61,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		//! Description of the depth state
 		DepthStencilDescription _desc;
 	};
-}}}}
+}

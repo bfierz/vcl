@@ -37,7 +37,8 @@
 #include <vcl/core/memory/smart_ptr.h>
 #include <vcl/graphics/runtime/resource/texture.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	enum class ComparisonFunction
 	{
 		Never = 1,
@@ -99,4 +100,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 		absl::InlinedVector<RenderTargetAttachmentDescription, 8> RenderTargetAttachments;
 		DepthStencilAttachmentTargetDescription DepthStencilTargetAttachment;
 	};
-}}}
+}

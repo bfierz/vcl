@@ -59,7 +59,8 @@
 #	define VCL_MATH_SELFADJOINTJACOBI_QUAT_STORAGE VCL_MATH_SELFADJOINTJACOBI_QUAT_STORAGE_PACKED
 #endif
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics
+{
 	template<typename Real>
 	VCL_STRONG_INLINE Eigen::Matrix<Real, 2, 1> ApproxJacobiRotationQuaternion(const Real& a11, const Real& a12, const Real& a22)
 	{
@@ -522,4 +523,4 @@ namespace Vcl { namespace Mathematics {
 
 		return iter;
 	}
-}}
+}

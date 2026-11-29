@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/util/waveletnoise.h>
 
-namespace Vcl { namespace Util {
+namespace Vcl::Util
+{
 	/*!
 	 *	Vector noise based on the SIGGRAPH 2007 paper by Bridson
 	 */
@@ -60,12 +61,13 @@ namespace Vcl { namespace Util {
 	private: // Member fields
 		std::unique_ptr<WaveletNoise<N>> _noise1, _noise2, _noise3;
 	};
-}}
+}
 
-namespace Vcl { namespace Util {
+namespace Vcl::Util
+{
 #ifndef VCL_UTIL_VECTORNOISE_INST
 	extern template class VectorNoise<32>;
 	extern template class VectorNoise<64>;
 	extern template class VectorNoise<128>;
 #endif // VCL_UTIL_VECTORNOISE_INST
-}}
+}

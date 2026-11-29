@@ -28,7 +28,8 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Scalar, int Dim>
 	class Sphere
 	{
@@ -58,4 +59,4 @@ namespace Vcl { namespace Geometry {
 		vector_t _center;
 		real_t _radius;
 	};
-}}
+}

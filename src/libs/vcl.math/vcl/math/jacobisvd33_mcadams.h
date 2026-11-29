@@ -31,7 +31,8 @@
 // VCL
 #include <vcl/core/simd/vectorscalar.h>
 
-namespace Vcl { namespace Mathematics {
+namespace Vcl::Mathematics
+{
 	/**
 	 *	Original implementation by:
 	 *		2011 - McAdams, Selle, Tamstorf, Teran, Sifakis - Computing the Singular Value Decomposition of 3 x 3 matrices with minimal branching and elementary floating point operations
@@ -73,4 +74,4 @@ namespace Vcl { namespace Mathematics {
 	int McAdamsJacobiSVD(Eigen::Matrix<float16, 3, 3>& A, Eigen::Quaternion<float16>& U, Eigen::Quaternion<float16>& V, unsigned int sweeps);
 	inline int McAdamsJacobiSVD(Eigen::Matrix<float16, 3, 3>& A, Eigen::Quaternion<float16>& U, Eigen::Quaternion<float16>& V) { return McAdamsJacobiSVD(A, U, V, 4); }
 #endif // defined(VCL_VECTORIZE_AVX512)
-}}
+}

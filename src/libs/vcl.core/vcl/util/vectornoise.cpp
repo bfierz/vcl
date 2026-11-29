@@ -25,7 +25,8 @@
 #define VCL_UTIL_VECTORNOISE_INST
 #include <vcl/util/vectornoise.h>
 
-namespace Vcl { namespace Util {
+namespace Vcl::Util
+{
 	template<int N>
 	VectorNoise<N>::VectorNoise()
 	{
@@ -60,4 +61,4 @@ namespace Vcl { namespace Util {
 	template class VectorNoise<32>;
 	template class VectorNoise<64>;
 	template class VectorNoise<128>;
-}}
+}

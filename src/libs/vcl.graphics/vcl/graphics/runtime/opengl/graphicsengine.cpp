@@ -35,7 +35,8 @@
 #include <vcl/graphics/runtime/opengl/state/sampler.h>
 #include <vcl/math/ceil.h>
 
-namespace {
+namespace
+{
 	GLenum toGLenum(Vcl::Graphics::Runtime::PrimitiveType topology)
 	{
 		using Vcl::Graphics::Runtime::PrimitiveType;
@@ -74,7 +75,8 @@ namespace {
 
 }
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	Fence::Fence(GLsync sync)
 	: _sync(sync)
 	{
@@ -618,4 +620,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		glDrawElementsInstancedBaseInstance(mode, count, GL_UNSIGNED_INT, nullptr, instance_count, base_instance);
 	}
 
-}}}}
+}

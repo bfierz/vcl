@@ -32,7 +32,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/runtime/state/pipelinestate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	class GraphicsPipelineState : public Runtime::PipelineState
 	{
 	public:
@@ -64,4 +65,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
 	private:
 		WGPUComputePipeline _pipeline;
 	};
-}}}}
+}

@@ -27,7 +27,8 @@
 // VCL libraries
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	Sampler::Sampler(const SamplerDescription& desc)
 	: Runtime::Sampler(desc)
 	{
@@ -168,4 +169,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 
 		return GL_NONE;
 	}
-}}}}
+}

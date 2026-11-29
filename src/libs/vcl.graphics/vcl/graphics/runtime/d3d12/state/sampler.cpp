@@ -30,8 +30,10 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
-	namespace {
+namespace Vcl::Graphics::Runtime::D3D12
+{
+	namespace
+	{
 		// 'FilterType', 'TextureAddressMode' and 'ComparisonFunction' use the D3D12 encoding
 		D3D12_FILTER toD3D12(FilterType filter) { return static_cast<D3D12_FILTER>(filter); }
 		D3D12_TEXTURE_ADDRESS_MODE toD3D12(TextureAddressMode mode) { return static_cast<D3D12_TEXTURE_ADDRESS_MODE>(mode); }
@@ -97,4 +99,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 
 		return d3d12_desc;
 	}
-}}}}
+}

@@ -87,7 +87,7 @@ Application::Application(const char* title)
 	glfwInit();
 
 	glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
-	_windowHandle = glfwCreateWindow(1280, 720, title, NULL, NULL);
+	_windowHandle = glfwCreateWindow(1280, 720, title, nullptr, nullptr);
 
 	if (!initWebGpu(_windowHandle))
 	{

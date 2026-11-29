@@ -32,7 +32,8 @@
 #include <vcl/graphics/runtime/state/resourcetable.h>
 #include <vcl/graphics/runtime/state/sampler.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
+namespace Vcl::Graphics::Runtime::D3D12
+{
 	//! Translate a sampler description for the sampler heap
 	D3D12_SAMPLER_DESC toD3D12(const SamplerDescription& desc);
 
@@ -40,4 +41,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 	//! Static samplers are visible to all stages as register(s<Register>, space1).
 	//! Their border colour is transparent black, opaque black or opaque white.
 	D3D12_STATIC_SAMPLER_DESC toD3D12(const StaticSampler& sampler);
-}}}}
+}

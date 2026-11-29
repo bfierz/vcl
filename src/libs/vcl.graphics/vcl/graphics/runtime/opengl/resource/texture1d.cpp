@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	Texture1D::Texture1D(
 		const Texture1DDescription& desc,
 		const TextureResource* init_data)
@@ -69,4 +70,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		glTexSubImage1D(GL_TEXTURE_1D, mip, 0, w, img_fmt.Format, img_fmt.Type, data.data());
 #endif
 	}
-}}}}
+}

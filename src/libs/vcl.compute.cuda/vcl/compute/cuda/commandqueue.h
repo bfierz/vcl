@@ -35,7 +35,8 @@
 #include <vcl/compute/cuda/context.h>
 #include <vcl/compute/commandqueue.h>
 
-namespace Vcl { namespace Compute { namespace Cuda {
+namespace Vcl::Compute::Cuda
+{
 	class CommandQueue : public Compute::CommandQueue
 	{
 	public:
@@ -67,4 +68,4 @@ namespace Vcl { namespace Compute { namespace Cuda {
 		//! Native command queue handle
 		CUstream _queue{ nullptr };
 	};
-}}}
+}

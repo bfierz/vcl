@@ -44,7 +44,8 @@
 #define VCL_MATH_CG_CUDA_BASIC 0
 
 #ifdef VCL_CUDA_SUPPORT
-namespace Vcl { namespace Mathematics { namespace Solver { namespace Cuda {
+namespace Vcl::Mathematics::Solver::Cuda
+{
 	class ConjugateGradientsContext : public Vcl::Mathematics::Solver::ConjugateGradientsContext
 	{
 	public:
@@ -126,5 +127,5 @@ namespace Vcl { namespace Mathematics { namespace Solver { namespace Cuda {
 		//! Update direction for the CG solver
 		//ref_ptr<Compute::Cuda::Buffer> _cgDirection;
 	};
-}}}}
+}
 #endif // VCL_CUDA_SUPPORT

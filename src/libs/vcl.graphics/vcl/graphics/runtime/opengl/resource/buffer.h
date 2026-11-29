@@ -37,7 +37,8 @@
 #include <vcl/graphics/runtime/opengl/resource/resource.h>
 #include <vcl/graphics/runtime/resource/buffer.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 
 	// clang-format off
 	VCL_DECLARE_FLAGS(MapOptions,
@@ -89,7 +90,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 	{
 	public:
 		Buffer(const BufferDescription& desc, const BufferInitData* init_data = nullptr);
-		virtual ~Buffer();
+		~Buffer() override;
 
 		//! Bind the buffer to the GL pipeline
 		BufferBindPoint bind(GLenum target);
@@ -150,4 +151,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 	};
 
 	void flushBufferRange(Runtime::Buffer&, size_t, size_t);
-}}}}
+}

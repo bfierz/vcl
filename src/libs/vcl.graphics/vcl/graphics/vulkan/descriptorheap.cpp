@@ -31,12 +31,14 @@
 #include <vcl/graphics/vulkan/device.h>
 #include <vcl/graphics/vulkan/tools.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	using Runtime::ResourceIndex;
 	using Runtime::ResourceViewType;
 	using Runtime::SamplerIndex;
 
-	namespace {
+	namespace
+	{
 		//! Descriptor types a slot of the resource heap can hold
 		const VkDescriptorType ResourceHeapTypes[] = {
 			VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER,
@@ -412,4 +414,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 		for (const auto bind_point : { VK_PIPELINE_BIND_POINT_GRAPHICS, VK_PIPELINE_BIND_POINT_COMPUTE })
 			vkCmdBindDescriptorSets(cmd_buffer, bind_point, _pipelineLayout, 0, _nrSets, _sets.data(), 0, nullptr);
 	}
-}}}
+}

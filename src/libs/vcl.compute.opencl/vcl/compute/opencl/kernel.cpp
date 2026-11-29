@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	Kernel::Kernel(const std::string& name, cl_kernel func)
 	: Compute::Kernel(name)
 	, _func(func)
@@ -47,4 +48,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 			localDim.data(),
 			0, nullptr, nullptr));
 	}
-}}}
+}

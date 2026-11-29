@@ -36,7 +36,8 @@
 #include <vcl/core/flags.h>
 #include <vcl/util/hashedstring.h>
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI
+{
 	// Forward declaration
 	class Serializer;
 	class Deserializer;
@@ -144,4 +145,4 @@ namespace Vcl { namespace RTTI {
 		virtual uint32_t enumValue(uint32_t i) const = 0;
 		virtual std::string enumName(uint32_t i) const = 0;
 	};
-}}
+}

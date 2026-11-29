@@ -30,7 +30,8 @@
 #include <vcl/graphics/d3d12/d3d.h>
 #include <vcl/math/ceil.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
+namespace Vcl::Graphics::Runtime::D3D12
+{
 	GenericTextureDescription::GenericTextureDescription(const GenericTextureDescription& desc, TextureType type)
 	: GenericTextureDescription(desc)
 	{
@@ -415,4 +416,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 	{
 		return std::make_unique<TextureCubeArray>(*this);
 	}
-}}}}
+}

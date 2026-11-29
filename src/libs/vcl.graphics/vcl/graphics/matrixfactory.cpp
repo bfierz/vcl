@@ -28,7 +28,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/math/math.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics
+{
 	Eigen::Matrix4f MatrixFactory::createLookAt(
 		const Eigen::Vector3f& position,
 		const Eigen::Vector3f& direction,
@@ -76,9 +77,10 @@ namespace Vcl { namespace Graphics {
 			return Eigen::Matrix4f::Zero();
 		}
 	}
-}}
+}
 
-namespace Vcl { namespace Graphics { namespace OpenGL {
+namespace Vcl::Graphics::OpenGL
+{
 	Eigen::Matrix4f MatrixFactory::createPerspective(
 		float width,
 		float height,
@@ -278,9 +280,10 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 		VclDebugError("Not implemented.");
 		return Eigen::Matrix4f::Identity();
 	}
-}}}
+}
 
-namespace Vcl { namespace Graphics { namespace Direct3D {
+namespace Vcl::Graphics::Direct3D
+{
 	Eigen::Matrix4f MatrixFactory::createPerspective(
 		float width,
 		float height,
@@ -479,4 +482,4 @@ namespace Vcl { namespace Graphics { namespace Direct3D {
 		VclDebugError("Not implemented.");
 		return Eigen::Matrix4f::Identity();
 	}
-}}}
+}

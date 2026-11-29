@@ -38,7 +38,8 @@
 #include <vcl/components/entity.h>
 #include <vcl/rtti/metatypelookup.h>
 
-namespace Vcl { namespace Components {
+namespace Vcl::Components
+{
 	template<typename T>
 	struct ComponentTraits
 	{
@@ -236,4 +237,4 @@ namespace Vcl { namespace Components {
 		//! Functor to identify a single component for an entity
 		Func _func;
 	};
-}}
+}

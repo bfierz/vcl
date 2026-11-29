@@ -32,7 +32,8 @@
 #include <array>
 #include <memory>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics
+{
 	// Forward declaration
 	class Camera;
 	class MatrixFactory;
@@ -201,4 +202,4 @@ namespace Vcl { namespace Graphics {
 	extern template class OrthographicViewFrustum<float>;
 	extern template class OrthographicViewFrustum<double>;
 #endif
-}}
+}

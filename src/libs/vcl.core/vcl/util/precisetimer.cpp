@@ -26,7 +26,8 @@
 
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Util {
+namespace Vcl::Util
+{
 
 	void PreciseTimer::start()
 	{
@@ -45,4 +46,4 @@ namespace Vcl { namespace Util {
 		auto diff = _stopTime - _startTime;
 		return std::chrono::duration<double, std::nano>(diff).count() / double(nr_iterations);
 	}
-}}
+}

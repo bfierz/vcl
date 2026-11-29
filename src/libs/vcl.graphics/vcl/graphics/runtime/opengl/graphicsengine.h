@@ -45,7 +45,8 @@
 #include <vcl/graphics/runtime/state/pipelinestate.h>
 #include <vcl/graphics/runtime/state/sampler.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	class Frame;
 
 	class Fence final
@@ -304,4 +305,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		//! Number of vertices, if a patch is to be drawn
 		int _currentNrPatchVertices;
 	};
-}}}}
+}

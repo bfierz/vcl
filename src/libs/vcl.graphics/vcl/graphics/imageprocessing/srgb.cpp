@@ -24,7 +24,8 @@
  */
 #include <vcl/graphics/imageprocessing/srgb.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	SRGB::SRGB()
 	{
 		TaskDescription desc;
@@ -37,4 +38,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 
 		initialize(desc);
 	}
-}}}
+}

@@ -36,8 +36,10 @@
 #include <vcl/graphics/runtime/vulkan/state/rasterizerstate.h>
 #include <vcl/graphics/vulkan/tools.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
-	namespace {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
+	namespace
+	{
 		//! Create a pipeline rasterizing primitives, which are generated either
 		//! from vertex input or by a mesh shader (without vertex input state)
 		VkPipeline createRasterPipeline(
@@ -232,4 +234,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 		if (_state)
 			vkDestroyPipeline(*_context, _state, nullptr);
 	}
-}}}}
+}

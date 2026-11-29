@@ -27,7 +27,8 @@
 // VCL configuration
 #include <vcl/config/global.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Derived, typename T = unsigned int>
 	class GenericId
 	{
@@ -84,7 +85,7 @@ namespace Vcl { namespace Geometry {
 	protected:
 		T _id{ InvalidId().id() };
 	};
-}}
+}
 
 // Instantiate a generic, typed ID
 #define VCL_CREATEID(type_name, idx_type_name)                                            \

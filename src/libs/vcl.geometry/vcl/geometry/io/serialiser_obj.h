@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/geometry/io/serialiser.h>
 
-namespace Vcl { namespace Geometry { namespace IO {
+namespace Vcl::Geometry::IO
+{
 	class ObjSerialiser : public Serialiser
 	{
 	public: // Read mesh file
@@ -43,4 +44,4 @@ namespace Vcl { namespace Geometry { namespace IO {
 	public: // Write mesh file
 		void store(AbstractSerialiser* serialiser, const std::string& path) const override;
 	};
-}}}
+}

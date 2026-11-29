@@ -22,7 +22,7 @@ BraceWrapping:
   AfterControlStatement: Always # Switch code style to 'Never'
   AfterEnum: 'true'
   AfterFunction: 'true'
-  AfterNamespace: 'false' # Must be 'false' in order that CompactNamespaces has an effect
+  AfterNamespace: 'true'
   AfterStruct: 'true'
   AfterUnion: 'true'
   AfterExternBlock: 'true'
@@ -34,7 +34,8 @@ BraceWrapping:
   SplitEmptyNamespace: 'false'
 
 # Namespaces
-CompactNamespaces: 'true'
+# Nested namespaces use the C++17 'namespace A::B' form (modernize-concat-nested-namespaces)
+CompactNamespaces: 'false'
 FixNamespaceComments: 'false'
 NamespaceIndentation: All
 

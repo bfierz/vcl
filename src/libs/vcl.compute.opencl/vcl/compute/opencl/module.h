@@ -37,7 +37,8 @@
 #include <vcl/compute/opencl/kernel.h>
 #include <vcl/compute/module.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	class Module : public Compute::Module
 	{
 	public:
@@ -70,4 +71,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 		//! Kernels belonging to this module
 		std::unordered_map<std::string, Core::owner_ptr<Kernel>> _kernels;
 	};
-}}}
+}

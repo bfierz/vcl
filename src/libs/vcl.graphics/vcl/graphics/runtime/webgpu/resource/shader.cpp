@@ -35,7 +35,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	Shader::Shader(
 		WGPUDevice device,
 		ShaderType type,
@@ -54,4 +55,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
 		_module = wgpuDeviceCreateShaderModule(device, &desc);
 		VclEnsure(_module, "Shader is created");
 	}
-}}}}
+}

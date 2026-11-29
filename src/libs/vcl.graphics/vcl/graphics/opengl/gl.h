@@ -32,7 +32,8 @@
 #include <vcl/graphics/opengl/type_traits.h>
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl { namespace Graphics { namespace OpenGL {
+namespace Vcl::Graphics::OpenGL
+{
 	class GL
 	{
 	public: // Context info
@@ -51,5 +52,9 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 	public: // Error checking
 		static bool checkGLError();
 		static bool checkGLFramebufferStatus(GLuint fbo);
+
+		//! Report an incomplete framebuffer status as returned by glCheckFramebufferStatus
+		//! \returns true if 'status' is GL_FRAMEBUFFER_COMPLETE
+		static bool isFramebufferComplete(GLenum status);
 	};
-}}}
+}

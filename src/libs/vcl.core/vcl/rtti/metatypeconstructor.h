@@ -38,7 +38,8 @@
 #define VCL_RTTI_BASES(Object, ...) auto VCL_PP_JOIN(Object, _parents) = vcl_meta_types<__VA_ARGS__>();
 #define VCL_RTTI_REGISTER_BASES(Object) type->registerBaseClasses(VCL_PP_JOIN(Object, _parents));
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI
+{
 	template<typename T>
 	class ConstructableType : public Type
 	{
@@ -74,7 +75,7 @@ namespace Vcl { namespace RTTI {
 			return this;
 		}
 
-		virtual void destruct(void* ptr) const override
+		void destruct(void* ptr) const override
 		{
 			VCL_UNREFERENCED_PARAMETER(ptr);
 			static_cast<T*>(ptr)->~T();
@@ -112,7 +113,7 @@ namespace Vcl { namespace RTTI {
 		template<size_t N, typename AttribT>
 		DynamicConstructableType<T>* addAttribute(const char (&name)[N], const AttribT& (MetaType::*getter)() const, void (MetaType::*setter)(const AttribT&));
 
-		virtual void destruct(void* ptr) const override
+		void destruct(void* ptr) const override
 		{
 			static_cast<T*>(ptr)->~T();
 		}
@@ -122,4 +123,4 @@ namespace Vcl { namespace RTTI {
 		std::vector<std::unique_ptr<ConstructorBase>> _concreteConstructors;
 		std::vector<std::unique_ptr<AttributeBase>> _concreteAttributes;
 	};
-}}
+}

@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/span.h>
 
-namespace Vcl { namespace Graphics { namespace OpenGL {
+namespace Vcl::Graphics::OpenGL
+{
 	enum class CommandType
 	{
 		None,
@@ -105,4 +106,4 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 		//! Sequence of stored commands
 		std::vector<uint32_t> _commands;
 	};
-}}}
+}

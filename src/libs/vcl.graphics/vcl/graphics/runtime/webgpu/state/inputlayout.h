@@ -34,6 +34,7 @@
 // VCL
 #include <vcl/graphics/runtime/state/inputlayout.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	std::pair<std::vector<WGPUVertexBufferLayout>, std::vector<WGPUVertexAttribute>> toWebGPU(const InputLayoutDescription& desc);
-}}}}
+}

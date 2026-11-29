@@ -31,7 +31,8 @@
 // Eigen
 #include <Eigen/Geometry>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Scalar, int Dim>
 	class Ray
 	{
@@ -75,4 +76,4 @@ namespace Vcl { namespace Geometry {
 		//! Signs
 		Eigen::Matrix<int_t, Dim, 1> _signs;
 	};
-}}
+}

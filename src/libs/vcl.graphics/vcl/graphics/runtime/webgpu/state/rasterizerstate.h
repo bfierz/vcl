@@ -31,7 +31,8 @@
 // VCL
 #include <vcl/graphics/runtime/state/rasterizerstate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	WGPUCullMode toWebGPU(CullModeMethod op);
 	void toWebGPU(const RasterizerDescription& desc, WGPUDepthStencilState* dss);
-}}}}
+}

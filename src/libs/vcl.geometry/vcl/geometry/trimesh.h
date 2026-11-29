@@ -42,7 +42,8 @@
 #include <vcl/geometry/propertygroup.h>
 #include <vcl/geometry/simplex.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	class TriMesh;
 
 	template<>
@@ -83,7 +84,7 @@ namespace Vcl { namespace Geometry {
 		TriMesh() = default;
 		TriMesh(const TriMesh& rhs) = default;
 		TriMesh(TriMesh&& rhs) = default;
-		virtual ~TriMesh() = default;
+		~TriMesh() override = default;
 
 	public:
 		TriMesh& operator=(const TriMesh& rhs) = default;
@@ -160,4 +161,4 @@ namespace Vcl { namespace Geometry {
 			return faceProperties().property<T>(name);
 		}
 	};
-}}
+}

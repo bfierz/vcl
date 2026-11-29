@@ -32,7 +32,8 @@
 #include <directx/d3dx12.h>
 #include <vcl/graphics/d3d12/d3d.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
+namespace Vcl::Graphics::Runtime::D3D12
+{
 	void Resource::transition(ID3D12GraphicsCommandList* cmd_list, D3D12_RESOURCE_STATES target_state)
 	{
 		if (_currentStates != target_state)
@@ -249,4 +250,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 		src_region.right = srcOffset + size;
 		ctx->CopySubresourceRegion(target.handle(), 0, dstOffset, 0, 0, _buffer, 0, &src_region);
 	}*/
-}}}}
+}

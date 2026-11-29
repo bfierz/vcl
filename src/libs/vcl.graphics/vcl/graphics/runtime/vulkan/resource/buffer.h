@@ -40,12 +40,13 @@
 
 #ifdef VCL_VULKAN_SUPPORT
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 	class Buffer final : public Runtime::Buffer
 	{
 	public:
 		Buffer(Vcl::Graphics::Vulkan::Context* context, const BufferDescription& desc, const BufferInitData* init_data = nullptr, Vcl::Graphics::Vulkan::Memory* memory = nullptr);
-		virtual ~Buffer();
+		~Buffer() override;
 
 		Vcl::Graphics::Vulkan::Memory* memory() const { return _memory; }
 
@@ -61,5 +62,5 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 		//! Delete memory when allocated within this object
 		std::unique_ptr<Vcl::Graphics::Vulkan::Memory> _memoryOwner;
 	};
-}}}}
+}
 #endif // VCL_VULKAN_SUPPORT

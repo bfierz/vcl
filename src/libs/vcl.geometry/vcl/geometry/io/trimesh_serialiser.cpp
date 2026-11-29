@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Geometry { namespace IO {
+namespace Vcl::Geometry::IO
+{
 	void TriMeshDeserialiser::begin()
 	{
 	}
@@ -81,4 +82,4 @@ namespace Vcl { namespace Geometry { namespace IO {
 	void TriMeshDeserialiser::addNormal(const Vector3f&)
 	{
 	}
-}}}
+}

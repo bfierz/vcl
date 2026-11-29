@@ -64,7 +64,8 @@ std::basic_string<Char, Traits, Allocator> read_stream_into_string(
 	return ss.str();
 }
 
-namespace Vcl { namespace Tools { namespace Clc {
+namespace Vcl::Tools::Clc
+{
 	enum class Compiler
 	{
 		Msvc,
@@ -317,7 +318,7 @@ namespace Vcl { namespace Tools { namespace Clc {
 		// Invoke the binary file translator
 		exec("bin2c", cmd.str().c_str());
 	}
-}}}
+}
 
 int main(int argc, char* argv[])
 {

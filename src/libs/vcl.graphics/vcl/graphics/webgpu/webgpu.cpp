@@ -27,7 +27,8 @@
 // VCL library
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace WebGPU {
+namespace Vcl::Graphics::WebGPU
+{
 	/*AnyRenderType D3D::toRenderType(SurfaceFormat fmt)
 	{
 		switch (fmt)
@@ -377,4 +378,4 @@ namespace Vcl { namespace Graphics { namespace WebGPU {
 		DebugError("Invalid enum");
 		return D3D11_STENCIL_OP_REPLACE;
 	}*/
-}}}
+}

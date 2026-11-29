@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/components/entitymanager.h>
 
-namespace Vcl { namespace Components {
+namespace Vcl::Components
+{
 	/*!
 	 * \class System
 	 * \brief Base for all systems
@@ -52,4 +53,4 @@ namespace Vcl { namespace Components {
 		//! Readable name of the system
 		std::string _name;
 	};
-}}
+}

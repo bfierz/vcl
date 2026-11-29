@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/rtti/metatype.h>
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI
+{
 	class TypeRegistry
 	{
 	public:
@@ -47,7 +48,7 @@ namespace Vcl { namespace RTTI {
 		/// Find an instance of a meta type object by name
 		static const Type* get(std::string_view name);
 	};
-}}
+}
 
 inline const Vcl::RTTI::Type* vcl_meta_type_by_name(const std::string_view name)
 {

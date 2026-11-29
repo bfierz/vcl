@@ -50,7 +50,7 @@ TEST(WebGPUBuffer, Create)
 	WebGPU::Buffer buf(device, desc);
 
 	// Verify the result
-	EXPECT_TRUE(buf.handle() != 0) << "Buffer not created.";
+	EXPECT_TRUE(buf.handle() != nullptr) << "Buffer not created.";
 }
 
 /*TEST(WebGPUBuffer, Clear)
@@ -196,14 +196,14 @@ TEST(WebGPUBuffer, ReadWrite)
 		BufferUsage::MapWrite | BufferUsage::CopySrc
 	};
 	WebGPU::Buffer buf0(device, desc0);
-	EXPECT_TRUE(buf0.handle() != 0) << "Buffer not created.";
+	EXPECT_TRUE(buf0.handle() != nullptr) << "Buffer not created.";
 
 	BufferDescription desc1 = {
 		1024,
 		BufferUsage::MapRead | BufferUsage::CopyDst
 	};
 	WebGPU::Buffer buf1(device, desc1);
-	EXPECT_TRUE(buf1.handle() != 0) << "Buffer not created.";
+	EXPECT_TRUE(buf1.handle() != nullptr) << "Buffer not created.";
 
 	auto writePtr = (float*)buf0.map();
 	for (int i = 0; i < 95; i++)

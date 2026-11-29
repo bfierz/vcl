@@ -36,7 +36,8 @@
 #include <vcl/core/simd/intrinsics_avx.h>
 #include <vcl/core/simd/intrinsics_avx512.h>
 
-namespace Vcl { namespace Core { namespace Simd {
+namespace Vcl::Core::Simd
+{
 	//! Type of vectorization extension
 	enum class SimdExt
 	{
@@ -698,7 +699,8 @@ namespace Vcl { namespace Core { namespace Simd {
 		}
 	};
 
-	namespace Details {
+	namespace Details
+	{
 		template<typename T>
 		VCL_STRONG_INLINE T nop(T a) noexcept
 		{
@@ -783,7 +785,7 @@ namespace Vcl { namespace Core { namespace Simd {
 			return a | b;
 		}
 	}
-}}}
+}
 
 #define VCL_SIMD_VECTORSCALAR_SETUP(SIMD_TYPE)                                                                                                 \
 	using Base = Core::Simd::VectorScalarBase<Scalar, NrValues, Core::Simd::SimdExt::SIMD_TYPE>;                                               \

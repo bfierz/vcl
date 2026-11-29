@@ -33,7 +33,8 @@
 // VCL
 #include <vcl/graphics/runtime/state/common.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	enum class FilterType
 	{
 		MinMagMipPoint = 0,
@@ -93,4 +94,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 	private: // Descriptor
 		SamplerDescription _desc;
 	};
-}}}
+}

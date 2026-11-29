@@ -38,7 +38,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/runtime/state/common.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	class Context;
 
 	class Semaphore
@@ -253,4 +254,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 		//! Queue family index
 		unsigned int _family_index;
 	};
-}}}
+}

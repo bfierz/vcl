@@ -34,7 +34,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/vulkan/context.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	enum class MemoryHeapType
 	{
 		//! Inaccessible memory heap type
@@ -140,4 +141,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 		//! Size of the memory region
 		size_t _sizeInBytes{ 0 };
 	};
-}}}
+}

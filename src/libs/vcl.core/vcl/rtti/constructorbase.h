@@ -46,7 +46,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/core/span.h>
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI
+{
 	template<typename T, typename... Ts>
 	auto& head(std::tuple<T, Ts...> t)
 	{
@@ -144,7 +145,7 @@ namespace Vcl { namespace RTTI {
 	public:
 		using ParameterBase::pack;
 
-		virtual std::any pack(const std::string& value) const override
+		std::any pack(const std::string& value) const override
 		{
 			return from_string<T>(value);
 		}
@@ -162,7 +163,7 @@ namespace Vcl { namespace RTTI {
 	public:
 		using ParameterBase::pack;
 
-		virtual std::any pack(void* link) const override
+		std::any pack(void* link) const override
 		{
 			return link;
 		}
@@ -180,7 +181,7 @@ namespace Vcl { namespace RTTI {
 	public:
 		using ParameterBase::pack;
 
-		virtual std::any pack(std::shared_ptr<void> link) const override
+		std::any pack(std::shared_ptr<void> link) const override
 		{
 			return link;
 		}
@@ -329,4 +330,4 @@ namespace Vcl { namespace RTTI {
 		//! Indicate whether a standard ctor is available
 		bool _hasStandardConstructor{ false };
 	};
-}}
+}

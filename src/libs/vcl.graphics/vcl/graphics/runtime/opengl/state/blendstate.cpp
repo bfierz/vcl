@@ -32,7 +32,8 @@
 #include <vcl/graphics/opengl/gl.h>
 #include <vcl/util/hashedstring.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	using namespace Vcl::Graphics::OpenGL;
 
 	BlendState::BlendState(const BlendDescription& desc)
@@ -462,4 +463,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 
 		return GL_INVALID_ENUM;
 	}
-}}}}
+}

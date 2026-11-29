@@ -53,7 +53,8 @@
 	auto VCL_PP_JOIN(Object, _constructor_bases) = Vcl::Core::make_array_from_tuple<const Vcl::RTTI::ConstructorBase*>(VCL_PP_JOIN(Object, _constructors));
 #define VCL_RTTI_REGISTER_CTORS(Object) type->registerConstructors(VCL_PP_JOIN(Object, _constructor_bases));
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI
+{
 	template<typename T>
 	struct extract
 	{
@@ -89,23 +90,23 @@ namespace Vcl { namespace RTTI {
 			return new (location) T(std::forward<Params>(params)...);
 		}
 
-		virtual bool hasParam(const std::string_view name) const override
+		bool hasParam(const std::string_view name) const override
 		{
 			return hasParamImpl(_parameters, name);
 		}
 
-		virtual const ParameterBase& param(int idx) const override
+		const ParameterBase& param(int idx) const override
 		{
 			return getParamImpl(_parameters, idx);
 		}
 
-		virtual const std::type_info* paramType(int idx) const override
+		const std::type_info* paramType(int idx) const override
 		{
 			return getParamImpl(_parameters, idx).type();
 		}
 
 	protected:
-		virtual void* callImpl(void* location, stdext::span<std::any> params) const override
+		void* callImpl(void* location, stdext::span<std::any> params) const override
 		{
 			return callImplSeq(location, params, std::make_index_sequence<sizeof...(Params)>());
 		}
@@ -178,26 +179,26 @@ namespace Vcl { namespace RTTI {
 			return new (location) T;
 		}
 
-		virtual bool hasParam(const std::string_view name) const override
+		bool hasParam(const std::string_view name) const override
 		{
 			VCL_UNREFERENCED_PARAMETER(name);
 			return false;
 		}
 
-		virtual const ParameterBase& param(int idx) const override
+		const ParameterBase& param(int idx) const override
 		{
 			VCL_UNREFERENCED_PARAMETER(idx);
 			return _default;
 		}
 
-		virtual const std::type_info* paramType(int idx) const override
+		const std::type_info* paramType(int idx) const override
 		{
 			VCL_UNREFERENCED_PARAMETER(idx);
 			return nullptr;
 		}
 
 	protected:
-		virtual void* callImpl(void* location, stdext::span<std::any> params) const override
+		void* callImpl(void* location, stdext::span<std::any> params) const override
 		{
 			VclRequire(params.size() == 0, "No parameters supplied.");
 
@@ -208,4 +209,4 @@ namespace Vcl { namespace RTTI {
 
 		ParameterBase _default{ { "Default" }, nullptr };
 	};
-}}
+}

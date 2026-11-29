@@ -35,7 +35,8 @@
 #include <vcl/compute/opencl/context.h>
 #include <vcl/compute/commandqueue.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	class CommandQueue : public Compute::CommandQueue
 	{
 	public:
@@ -70,4 +71,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 		//! Native command queue handle
 		cl_command_queue _queue{ nullptr };
 	};
-}}}
+}

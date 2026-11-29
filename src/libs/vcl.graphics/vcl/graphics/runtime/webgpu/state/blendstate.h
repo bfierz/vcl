@@ -35,7 +35,8 @@
 // VCL
 #include <vcl/graphics/runtime/state/blendstate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	//! Convert the blend description; render targets without blending have no blend state
 	std::array<std::optional<WGPUBlendState>, 8> toWebGPU(const BlendDescription& desc);
-}}}}
+}

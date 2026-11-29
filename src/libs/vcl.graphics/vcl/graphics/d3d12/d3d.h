@@ -71,7 +71,8 @@
 		}
 #endif
 
-namespace Vcl { namespace Graphics { namespace D3D12 {
+namespace Vcl::Graphics::D3D12
+{
 	class D3D
 	{
 	public:
@@ -150,4 +151,4 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 		return *resource->GetDesc(&desc);
 #endif
 	}
-}}}
+}

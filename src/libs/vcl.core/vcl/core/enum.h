@@ -55,7 +55,8 @@
 	{                                                                              \
 		VCL_PP_VA_EXPAND_ARGS(VCL_DECLARE_ENUMS, __VA_ARGS__)                      \
 	};                                                                             \
-	namespace Vcl {                                                                \
+	namespace Vcl                                                                  \
+	{                                                                              \
 		template<>                                                                 \
 		constexpr unsigned int enumCount<type_name>()                              \
 		{                                                                          \
@@ -101,7 +102,8 @@
 		}                                                                          \
 	}
 
-namespace Vcl {
+namespace Vcl
+{
 	template<typename T>
 	constexpr unsigned int enumCount()
 	{

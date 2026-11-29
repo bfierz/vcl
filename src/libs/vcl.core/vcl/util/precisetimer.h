@@ -30,7 +30,8 @@
 // C++ standard library
 #include <chrono>
 
-namespace Vcl { namespace Util {
+namespace Vcl::Util
+{
 	class PreciseTimer
 	{
 	public:
@@ -46,4 +47,4 @@ namespace Vcl { namespace Util {
 		//! Time clock was stopped
 		std::chrono::high_resolution_clock::time_point _stopTime;
 	};
-}}
+}

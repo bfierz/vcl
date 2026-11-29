@@ -36,7 +36,8 @@
 #include <vcl/math/solver/eigenconjugategradientscontext.h>
 #include <vcl/math/solver/poisson.h>
 
-namespace Vcl { namespace Mathematics { namespace Solver {
+namespace Vcl::Mathematics::Solver
+{
 	template<typename Real>
 	class Poisson1DCgCtx : public EigenCgBaseContext<Real, Eigen::Dynamic>
 	{
@@ -74,7 +75,7 @@ namespace Vcl { namespace Mathematics { namespace Solver {
 
 	public:
 		// d = r = b - A*x
-		virtual void computeInitialResidual() override
+		void computeInitialResidual() override
 		{
 			auto X = static_cast<const ptrdiff_t>(_dim);
 
@@ -105,7 +106,7 @@ namespace Vcl { namespace Mathematics { namespace Solver {
 		}
 
 		// q = A*d
-		virtual void computeQ() override
+		void computeQ() override
 		{
 			unsigned int X = _dim;
 
@@ -141,4 +142,4 @@ namespace Vcl { namespace Mathematics { namespace Solver {
 		//! Right-hand side
 		map_t _rhs;
 	};
-}}}
+}

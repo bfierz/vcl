@@ -42,7 +42,8 @@
 #include <vcl/graphics/vulkan/device.h>
 #include <vcl/graphics/vulkan/platform.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	struct SwapChainDescription
 	{
 		//! Handle to the surface used
@@ -255,4 +256,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 	};
 
 	std::unique_ptr<Surface> createBasicSurface(Platform& platform, Context& context, CommandQueue& queue, const BasicSurfaceDescription& desc);
-}}}
+}

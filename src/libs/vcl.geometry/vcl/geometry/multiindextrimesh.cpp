@@ -24,7 +24,8 @@
  */
 #include <vcl/geometry/multiindextrimesh.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	MultiIndexTriMesh::MultiIndexTriMesh(const std::vector<IndexDescriptionTrait<MultiIndexTriMesh>::Vertex>& vertices, const std::vector<IndexDescriptionTrait<MultiIndexTriMesh>::Face>& faces)
 	{
 		faceProperties().resizeProperties(faces.size());
@@ -46,4 +47,4 @@ namespace Vcl { namespace Geometry {
 		faceProperties().clear();
 		vertexProperties().clear();
 	}
-}}
+}

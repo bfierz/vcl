@@ -39,7 +39,8 @@
 #include <vcl/graphics/runtime/state/pipelinestate.h>
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	template<typename Func>
 	Func getInstanceProc(VkInstance inst, const char* name)
 	{
@@ -374,4 +375,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 
 		return topologies[type];
 	}
-}}}
+}

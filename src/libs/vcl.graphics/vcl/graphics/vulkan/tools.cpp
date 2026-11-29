@@ -24,7 +24,8 @@
  */
 #include <vcl/graphics/vulkan/tools.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	RenderPass createBasicRenderPass(
 		VkDevice device,
 		stdext::span<const AttachmentDescription> attachments)
@@ -108,4 +109,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 		VclEnsure(res == VK_SUCCESS, "Render-pass was created.");
 		return RenderPass{ device, pass };
 	}
-}}}
+}

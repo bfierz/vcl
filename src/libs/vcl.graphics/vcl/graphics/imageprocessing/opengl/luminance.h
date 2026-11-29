@@ -32,15 +32,16 @@
 #include <vcl/graphics/imageprocessing/luminance.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL
+{
 	class Luminance : public ImageProcessing::Luminance
 	{
 	public:
 		Luminance(ImageProcessor* processor);
-		virtual ~Luminance() = default;
+		~Luminance() override = default;
 
 	public:
-		virtual void process(ImageProcessing::ImageProcessor* processor) override;
+		void process(ImageProcessing::ImageProcessor* processor) override;
 
 	private:
 		//! Kernel computing the luminance of each fragment
@@ -49,4 +50,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 		//! Kernel used to down-scale the image
 		size_t _downscaleKernelId;
 	};
-}}}}
+}

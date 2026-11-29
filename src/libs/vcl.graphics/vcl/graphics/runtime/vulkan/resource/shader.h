@@ -39,13 +39,14 @@
 #	include <vcl/core/span.h>
 #	include <vcl/graphics/runtime/resource/shader.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 	class Shader : public Runtime::Shader
 	{
 	public:
 		Shader(VkDevice device, ShaderType type, int tag, stdext::span<const uint32_t> data);
 		Shader(Shader&& rhs);
-		virtual ~Shader();
+		~Shader() override;
 
 		//! Convert the shader type to the Vulkan stage flag
 		static VkShaderStageFlagBits convert(ShaderType type);
@@ -68,5 +69,5 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 		//! Size of the push-constants
 		uint32_t _pushConstantSize{ 0 };
 	};
-}}}}
+}
 #endif // VCL_VULKAN_SUPPORT

@@ -24,7 +24,8 @@
  */
 #include <vcl/geometry/intersect.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Scalar>
 	struct HalfSpaceCoordinates
 	{
@@ -243,4 +244,4 @@ namespace Vcl { namespace Geometry {
 	{
 		return tet_a_tet(t0, t1);
 	}
-}}
+}

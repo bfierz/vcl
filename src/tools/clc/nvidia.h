@@ -38,7 +38,8 @@ typedef int (*tNvCliCompileProgram)(
 typedef void (*tNvCliCompileLogFree)(const char* compileLog);
 typedef void (*tNvCliCompiledProgramFree)(const char* compiledProgram);
 
-namespace Vcl { namespace Tools { namespace Clc { namespace Nvidia {
+namespace Vcl::Tools::Clc::Nvidia
+{
 	bool loadCompiler();
 	void releaseCompiler();
 
@@ -52,4 +53,4 @@ namespace Vcl { namespace Tools { namespace Clc { namespace Nvidia {
 
 	void freeLog(const char* compileLog);
 	void freeProgramBinary(const char* compiledProgram);
-}}}}
+}

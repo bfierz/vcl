@@ -27,7 +27,8 @@
 // C++ standard library
 #include <limits>
 
-namespace Vcl { namespace Mathematics { namespace Solver {
+namespace Vcl::Mathematics::Solver
+{
 	bool ConjugateGradients::solve(ConjugateGradientsContext* ctx, double* residual)
 	{
 		int dofs = ctx->size();
@@ -94,4 +95,4 @@ namespace Vcl { namespace Mathematics { namespace Solver {
 
 		return true;
 	}
-}}}
+}

@@ -35,7 +35,8 @@
 #include <type_traits>
 #include <utility>
 
-namespace Vcl { namespace Core {
+namespace Vcl::Core
+{
 	//! Implements a container enumerator yielding item and index
 	//! The original idea can be found here: https://blog.therocode.net/2018/10/for-each-with-index
 	template<typename container_type>
@@ -98,4 +99,4 @@ namespace Vcl { namespace Core {
 	//! Enumerating a temporary would leave the wrapper with a dangling reference
 	template<typename container_type>
 	void const_enumerate(const container_type&& c) = delete;
-}}
+}

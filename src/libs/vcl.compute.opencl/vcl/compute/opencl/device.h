@@ -31,7 +31,8 @@
 // C++ standard library
 #include <string>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	class Device
 	{
 	public:
@@ -69,4 +70,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 		//! Number of compute units
 		uint32_t _nrComputeUnits;
 	};
-}}}
+}

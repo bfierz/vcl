@@ -38,7 +38,8 @@
 #include <vcl/compute/module.h>
 #include <vcl/core/memory/smart_ptr.h>
 
-namespace Vcl { namespace Compute {
+namespace Vcl::Compute
+{
 	class Context
 	{
 	public:
@@ -82,4 +83,4 @@ namespace Vcl { namespace Compute {
 		//! All allocated streams on this device
 		std::vector<owner_ptr<CommandQueue>> _queues;
 	};
-}}
+}

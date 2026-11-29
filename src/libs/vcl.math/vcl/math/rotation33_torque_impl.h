@@ -35,7 +35,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/math/math.h>
 
-namespace Vcl { namespace Mathematics { namespace Impl {
+namespace Vcl::Mathematics::Impl
+{
 	/*
 	 *	Method based on:
 	 *		2016 - Müller, Bender, Chentanez, Macklin - A Robust Method to Extract the Rotational Part of Deformations
@@ -79,4 +80,4 @@ namespace Vcl { namespace Mathematics { namespace Impl {
 		RR = q.matrix();
 		return i;
 	}
-}}}
+}

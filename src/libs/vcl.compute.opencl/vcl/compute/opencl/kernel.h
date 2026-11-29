@@ -36,7 +36,8 @@
 #include <vcl/compute/opencl/commandqueue.h>
 #include <vcl/compute/kernel.h>
 
-namespace Vcl { namespace Compute { namespace OpenCL {
+namespace Vcl::Compute::OpenCL
+{
 	struct LocalMemory
 	{
 		LocalMemory(size_t size)
@@ -99,4 +100,4 @@ namespace Vcl { namespace Compute { namespace OpenCL {
 	private:
 		cl_kernel _func;
 	};
-}}}
+}

@@ -46,7 +46,8 @@
 #	include <vcl/core/simd/memory_neon.h>
 #endif //VCL_VECTORIZE_NEON
 
-namespace Vcl {
+namespace Vcl
+{
 	template<typename T>
 	VCL_STRONG_INLINE void load(T& value, const T* base) noexcept
 	{

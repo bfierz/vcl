@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Core {
+namespace Vcl::Core
+{
 	/*!
 	 *	Picking up an idea formulated in:
 	 *	http://upcoder.com/9/fast-resettable-flag-vector/
@@ -51,9 +52,6 @@ namespace Vcl { namespace Core {
 		{
 			friend class BitVector;
 
-			reference() = delete;
-			reference(const reference&) = delete;
-
 			reference(uint16_t* ptr, const uint16_t* generation)
 			: _dataPtr(ptr)
 			, _generationPtr(generation)
@@ -63,6 +61,8 @@ namespace Vcl { namespace Core {
 			}
 
 		public:
+			reference() = delete;
+			reference(const reference&) = delete;
 			~reference() = default;
 
 			operator bool() const noexcept
@@ -201,4 +201,4 @@ namespace Vcl { namespace Core {
 		//! Bits. Each short represents a single bit.
 		container_t _bits;
 	};
-}}
+}

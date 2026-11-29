@@ -39,7 +39,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/runtime/state/devicefeatures.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	class Device;
 
 	struct ContextQueueInfo
@@ -147,4 +148,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 		//! Pre-allocated command pools
 		std::vector<CommandPool> _cmdPools;
 	};
-}}}
+}

@@ -24,7 +24,8 @@
  */
 #pragma once
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics
+{
 	enum class ShadowMapAlgorithm
 	{
 		None,
@@ -35,4 +36,4 @@ namespace Vcl { namespace Graphics {
 		ParallelSplit,
 		Cascaded
 	};
-}}
+}

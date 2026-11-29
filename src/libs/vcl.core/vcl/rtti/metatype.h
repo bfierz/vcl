@@ -32,7 +32,8 @@
 #include <vcl/core/preprocessor.h>
 #include <vcl/rtti/metatypeconstructor.h>
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI
+{
 	// Based on the article series:
 	// http://seanmiddleditch.com/journal/2012/01/c-metadata-part-i-singletons-and-lookup/
 	template<typename MetaType>
@@ -92,7 +93,7 @@ namespace Vcl { namespace RTTI {
 	template<typename MetaType>
 	class MetaTypeSingleton<const MetaType*> : public MetaTypeSingleton<MetaType>
 	{};
-}}
+}
 
 #define VCL_METAOBJECT(name) Vcl::RTTI::MetaTypeSingleton<name>::get()
 #define VCL_DECLARE_PLAIN_METAOBJECT \
@@ -105,28 +106,28 @@ public:                                   \
 public:                              \
 	const Vcl::RTTI::Type* metaType() const override;
 #define VCL_DEFINE_METAOBJECT(name)                                                                                                     \
-	namespace Vcl { namespace RTTI {                                                                                                    \
-			template<>                                                                                                                  \
-			class MetaTypeSingleton<name>                                                                                               \
+	namespace Vcl::RTTI                                                                                                                 \
+	{                                                                                                                                   \
+		template<>                                                                                                                      \
+		class MetaTypeSingleton<name>                                                                                                   \
+		{                                                                                                                               \
+		public:                                                                                                                         \
+			static const Type* get() { return &_metatype; }                                                                             \
+                                                                                                                                        \
+		private:                                                                                                                        \
+			template<int N>                                                                                                             \
+			static ConstructableType<name> init(const char (&str)[N])                                                                   \
 			{                                                                                                                           \
-			public:                                                                                                                     \
-				static const Type* get() { return &_metatype; }                                                                         \
+				ConstructableType<name> type{ str,                                                                                      \
+											  sizeof(name), std::alignment_of<name>::value };                                           \
+				construct(&type);                                                                                                       \
+				return type;                                                                                                            \
+			}                                                                                                                           \
+			static void construct(ConstructableType<name>* type);                                                                       \
                                                                                                                                         \
-			private:                                                                                                                    \
-				template<int N>                                                                                                         \
-				static ConstructableType<name> init(const char (&str)[N])                                                               \
-				{                                                                                                                       \
-					ConstructableType<name> type{ str,                                                                                  \
-												  sizeof(name), std::alignment_of<name>::value };                                       \
-					construct(&type);                                                                                                   \
-					return type;                                                                                                        \
-				}                                                                                                                       \
-				static void construct(ConstructableType<name>* type);                                                                   \
-                                                                                                                                        \
-			private:                                                                                                                    \
-				static ConstructableType<name> _metatype;                                                                               \
-			};                                                                                                                          \
-		}                                                                                                                               \
+		private:                                                                                                                        \
+			static ConstructableType<name> _metatype;                                                                                   \
+		};                                                                                                                              \
 	}                                                                                                                                   \
 	Vcl::RTTI::ConstructableType<name> Vcl::RTTI::MetaTypeSingleton<name>::_metatype = Vcl::RTTI::MetaTypeSingleton<name>::init(#name); \
 	const Vcl::RTTI::Type* name::metaType() const { return Vcl::RTTI::MetaTypeSingleton<name>::get(); }                                 \

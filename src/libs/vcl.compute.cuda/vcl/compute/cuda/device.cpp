@@ -31,7 +31,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Compute { namespace Cuda {
+namespace Vcl::Compute::Cuda
+{
 	Device::Device(CUdevice dev)
 	: _device(dev)
 	{
@@ -84,4 +85,4 @@ namespace Vcl { namespace Compute { namespace Cuda {
 
 		return false;
 	}
-}}}
+}

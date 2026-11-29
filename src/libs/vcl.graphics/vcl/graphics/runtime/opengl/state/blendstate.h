@@ -32,7 +32,8 @@
 #include <vcl/graphics/opengl/commandstream.h>
 #include <vcl/graphics/runtime/state/blendstate.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	/*!
 	 *	\brief OpenGL abstraction of the blending related pipeline states
 	 */
@@ -89,4 +90,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 		//! State commands
 		Graphics::OpenGL::CommandStream _cmds;
 	};
-}}}}
+}

@@ -33,7 +33,8 @@
 #include <vcl/graphics/runtime/state/sampler.h>
 #include <vcl/graphics/runtime/graphicsengine.h>
 
-namespace Vcl { namespace Editor { namespace Util {
+namespace Vcl::Editor::Util
+{
 	class RendertargetDebugger
 	{
 	public:
@@ -64,4 +65,4 @@ namespace Vcl { namespace Editor { namespace Util {
 		//! Sampler for displaying the render-target
 		std::unique_ptr<Vcl::Graphics::Runtime::Sampler> _rtSampler;
 	};
-}}}
+}

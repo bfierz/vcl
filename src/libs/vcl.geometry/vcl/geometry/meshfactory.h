@@ -35,7 +35,8 @@
 #include <vcl/geometry/tetramesh.h>
 #include <vcl/geometry/trimesh.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	template<typename Mesh>
 	class MeshFactory
 	{
@@ -63,4 +64,4 @@ namespace Vcl { namespace Geometry {
 			unsigned int nr_radial_segments,
 			unsigned int nr_sides);
 	};
-}}
+}

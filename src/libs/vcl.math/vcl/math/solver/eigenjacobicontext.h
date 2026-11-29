@@ -32,7 +32,8 @@
 #include <vcl/core/contract.h>
 #include <vcl/math/solver/jacobi.h>
 
-namespace Vcl { namespace Mathematics { namespace Solver {
+namespace Vcl::Mathematics::Solver
+{
 	template<typename MatrixT>
 	class EigenJacobiContext : public JacobiContext
 	{
@@ -122,4 +123,4 @@ namespace Vcl { namespace Mathematics { namespace Solver {
 		//! Temporary buffer for the updated solution
 		vector_t _next;
 	};
-}}}
+}

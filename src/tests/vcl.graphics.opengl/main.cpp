@@ -43,7 +43,8 @@ bool isLlvmPipe = false; // true, if environment variable GALLIUM_DRIVER=llvmpip
 bool isZink = false;     // true, if environment variable GALLIUM_DRIVER=zink is set (use software vulkan: LIBGL_ALWAYS_SOFTWARE=1)
 bool isD3D = false;      // true, if environment variable GALLIUM_DRIVER=d3d12 is set (use D3D12 WARP: LIBGL_ALWAYS_SOFTWARE=1)
 
-namespace {
+namespace
+{
 	//! Reported in place of the actual tests if no OpenGL context could be created
 	class ContextCreationFailed : public ::testing::Test
 	{

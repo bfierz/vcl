@@ -28,7 +28,8 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics
+{
 	class Trackball
 	{
 	public:
@@ -66,4 +67,4 @@ namespace Vcl { namespace Graphics {
 		//! Are we tracking the rotation
 		bool _rotate{ false };
 	};
-}}
+}

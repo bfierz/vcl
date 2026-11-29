@@ -57,6 +57,6 @@ TEST_F(VulkanShaderTest, BuildSimpleSpirvGraphicsShaderProgram)
 	Runtime::Vulkan::Shader vs(*_context, ShaderType::VertexShader, 0, QuadSpirvVS32);
 	Runtime::Vulkan::Shader fs(*_context, ShaderType::FragmentShader, 0, QuadSpirvFS32);
 
-	EXPECT_TRUE(vs.getCreateInfo().module != 0);
-	EXPECT_TRUE(fs.getCreateInfo().module != 0);
+	EXPECT_TRUE(vs.getCreateInfo().module != VK_NULL_HANDLE);
+	EXPECT_TRUE(fs.getCreateInfo().module != VK_NULL_HANDLE);
 }

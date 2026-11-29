@@ -33,7 +33,8 @@
 // VCL
 #include <vcl/rtti/metatype.h>
 
-namespace Vcl { namespace RTTI {
+namespace Vcl::RTTI
+{
 	// Forward declaration
 	class Type;
 
@@ -47,12 +48,12 @@ namespace Vcl { namespace RTTI {
 		struct no_return
 		{};
 		template<typename U>
-		static char check(decltype(static_cast<U*>(0)->metaType()));
+		static char check(decltype(static_cast<U*>(nullptr)->metaType()));
 		template<typename U>
 		static no_return check(...);
 
 	public:
-		static const bool value = !std::is_same<no_return, decltype(check<MetaType>(0))>::value;
+		static const bool value = !std::is_same<no_return, decltype(check<MetaType>(nullptr))>::value;
 	};
 
 	template<typename MetaType>
@@ -85,7 +86,7 @@ namespace Vcl { namespace RTTI {
 	template<typename MetaType>
 	struct MetaLookup<const MetaType*> : public MetaLookup<MetaType*>
 	{};
-}}
+}
 
 template<typename T>
 const Vcl::RTTI::Type* vcl_meta_type()

@@ -30,7 +30,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	WGPUBlendOperation toWebGPU(BlendOperation op)
 	{
 		// clang-format off
@@ -107,4 +108,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
 
 		return webgpu_desc;
 	}
-}}}}
+}

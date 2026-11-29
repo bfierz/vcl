@@ -33,12 +33,13 @@
 #include <vcl/core/flags.h>
 #include <vcl/graphics/runtime/resource/buffer.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
+namespace Vcl::Graphics::Runtime::WebGPU
+{
 	class Buffer : public Runtime::Buffer
 	{
 	public:
-		Buffer(WGPUDevice device, const BufferDescription& desc, const BufferInitData* init_data = nullptr, WGPUQueue queue_id = 0);
-		virtual ~Buffer();
+		Buffer(WGPUDevice device, const BufferDescription& desc, const BufferInitData* init_data = nullptr, WGPUQueue queue_id = nullptr);
+		~Buffer() override;
 
 		//! Resource handle
 		WGPUBuffer handle() const { return _resource; }
@@ -67,4 +68,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace WebGPU {
 		//!
 		WGPUBuffer _resource;
 	};
-}}}}
+}

@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl {
+namespace Vcl
+{
 	/*!
 	 * \brief One entry of a mapping table from an enumeration to another value
 	 */
@@ -45,7 +46,8 @@ namespace Vcl {
 		To Value;
 	};
 
-	namespace Detail {
+	namespace Detail
+	{
 		template<typename Enum>
 		constexpr size_t enumIndex(Enum e)
 		{

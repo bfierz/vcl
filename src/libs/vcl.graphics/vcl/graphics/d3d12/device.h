@@ -41,7 +41,8 @@
 #include <vcl/graphics/d3d12/commandqueue.h>
 #include <vcl/graphics/runtime/state/devicefeatures.h>
 
-namespace Vcl { namespace Graphics { namespace D3D12 {
+namespace Vcl::Graphics::D3D12
+{
 	enum class DeviceType
 	{
 		Hardware,
@@ -146,4 +147,4 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 		Runtime::DeviceFeatures _features;
 		//! \}
 	};
-}}}
+}

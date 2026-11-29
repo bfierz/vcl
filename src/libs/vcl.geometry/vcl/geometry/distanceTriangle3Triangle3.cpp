@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/simd/memory.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 #define clamp(v, a, b) max((a), min((v), (b)))
 
 	template<typename T>
@@ -445,4 +446,4 @@ namespace Vcl { namespace Geometry {
 	{
 		return distanceImpl<float, 16>(iTri1, iTri2, oTri1Point, oTri2Point);
 	}
-}}
+}

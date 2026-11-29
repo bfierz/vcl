@@ -30,7 +30,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	Slot::Slot(const std::string& id, Task* task)
 	: _identifier(id)
 	, _owner(task)
@@ -199,4 +200,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 	{
 		return _height;
 	}
-}}}
+}

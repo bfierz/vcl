@@ -35,7 +35,8 @@
 #include <string>
 #include <vector>
 
-namespace Vcl { namespace IO {
+namespace Vcl::IO
+{
 	class Bitmap
 	{
 	public:
@@ -111,4 +112,4 @@ namespace Vcl { namespace IO {
 			img.close();
 		}
 	};
-}}
+}

@@ -36,7 +36,8 @@
 #include <vcl/graphics/runtime/opengl/state/sampler.h>
 #include <vcl/graphics/runtime/opengl/state/shaderprogram.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenGL {
+namespace Vcl::Graphics::ImageProcessing::OpenGL
+{
 	class ImageProcessor : public ImageProcessing::ImageProcessor
 	{
 	public:
@@ -46,8 +47,8 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 		size_t buildKernel(const char* source);
 
 	public:
-		virtual ImagePtr requestImage(int w, int h, SurfaceFormat fmt) override;
-		virtual void enqueKernel(
+		ImagePtr requestImage(int w, int h, SurfaceFormat fmt) override;
+		void enqueKernel(
 			size_t kernel,
 			int w,
 			int h,
@@ -55,7 +56,7 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 			Eigen::Vector4i* outRanges,
 			size_t nr_outputs,
 			const Runtime::Texture** raw_inputs = nullptr,
-			Eigen::Vector4i* rawInRanges = 0,
+			Eigen::Vector4i* rawInRanges = nullptr,
 			size_t nr_raw_inputs = 0,
 			const Runtime::Texture** sampled_inputs = nullptr,
 			Eigen::Vector4i* sampledInRanges = nullptr,
@@ -71,4 +72,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing { namespace OpenG
 		//! Linear sampler to handle texture input
 		std::unique_ptr<Runtime::OpenGL::Sampler> _linearSampler;
 	};
-}}}}
+}

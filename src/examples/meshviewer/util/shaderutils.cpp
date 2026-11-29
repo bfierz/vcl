@@ -33,7 +33,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Editor { namespace Util {
+namespace Vcl::Editor::Util
+{
 	QString resolveShaderFile(QString full_path)
 	{
 		QRegularExpression dir_regex{ R"((.+/)(.+))" };
@@ -82,4 +83,4 @@ namespace Vcl { namespace Editor { namespace Util {
 
 		return { type, 0, data.toUtf8().data() };
 	}
-}}}
+}

@@ -34,7 +34,8 @@
 #include <vcl/graphics/d3d12/device.h>
 #include <vcl/graphics/runtime/resource/buffer.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
+namespace Vcl::Graphics::Runtime::D3D12
+{
 	class Resource
 	{
 	protected:
@@ -100,4 +101,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 		//!
 		ComPtr<ID3D12Resource> _uploadResource;
 	};
-}}}}
+}

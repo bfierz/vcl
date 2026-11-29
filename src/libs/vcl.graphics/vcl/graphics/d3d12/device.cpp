@@ -41,10 +41,12 @@
 #include <directx/d3dx12.h>
 #include <vcl/graphics/d3d12/d3d.h>
 
-namespace Vcl { namespace Graphics { namespace D3D12 {
+namespace Vcl::Graphics::D3D12
+{
 	using namespace Microsoft::WRL;
 
-	namespace {
+	namespace
+	{
 		constexpr D3D_FEATURE_LEVEL MinimumFeatureLevel = D3D_FEATURE_LEVEL_12_0;
 
 #ifdef VCL_DEBUG
@@ -468,4 +470,4 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 
 		return pso;
 	}
-}}}
+}

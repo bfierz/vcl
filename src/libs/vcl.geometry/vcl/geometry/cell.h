@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	// Cell types
 	enum class CellType
 	{
@@ -650,4 +651,4 @@ namespace Vcl { namespace Geometry {
 	const int CellTraits<HexahedralCell<IndexType>>::quadFaces[NumQuadFaces][4] = { { 0, 1, 5, 4 }, { 2, 3, 7, 6 }, { 1, 2, 6, 5 }, { 0, 4, 7, 3 }, { 0, 3, 2, 1 }, { 4, 5, 6, 7 } };
 	template<typename IndexType>
 	const int CellTraits<HexahedralCell<IndexType>>::triFaces[1][3] = { { -1, -1, -1 } };
-}}
+}

@@ -31,7 +31,8 @@
 // VCL
 #include <vcl/rtti/metatype.h>
 
-namespace System { namespace Components {
+namespace System::Components
+{
 	class Transform
 	{
 		VCL_DECLARE_PLAIN_METAOBJECT
@@ -51,4 +52,4 @@ namespace System { namespace Components {
 		//! Rotation and transformation
 		Eigen::Matrix4f _transform{ Eigen::Matrix4f::Identity() };
 	};
-}}
+}

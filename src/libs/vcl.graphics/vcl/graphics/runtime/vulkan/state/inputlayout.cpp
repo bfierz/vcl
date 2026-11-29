@@ -29,9 +29,11 @@
 #include <vcl/core/enummap.h>
 #include <vcl/graphics/vulkan/tools.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
 
-	namespace {
+	namespace
+	{
 		// clang-format off
 		constexpr EnumMapping<VertexDataClassification, VkVertexInputRate> InputRatesTable[] = {
 			{ VertexDataClassification::VertexDataPerObject,   VK_VERTEX_INPUT_RATE_VERTEX },
@@ -84,4 +86,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 
 		return vi;
 	}
-}}}}
+}

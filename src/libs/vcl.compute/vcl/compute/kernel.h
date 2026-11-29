@@ -30,7 +30,8 @@
 // C++ standard library
 #include <string>
 
-namespace Vcl { namespace Compute {
+namespace Vcl::Compute
+{
 	class Kernel
 	{
 	public:
@@ -40,4 +41,4 @@ namespace Vcl { namespace Compute {
 	private:
 		std::string _name;
 	};
-}}
+}

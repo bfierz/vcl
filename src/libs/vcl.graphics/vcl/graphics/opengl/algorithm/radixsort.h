@@ -33,7 +33,8 @@
 #include <vcl/graphics/runtime/opengl/state/shaderprogram.h>
 #include <vcl/graphics/opengl/algorithm/scan.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics
+{
 	/*!
 	 * Note: This implementation is base on NVIDIAs OpenCL radix sort sample
 	 */
@@ -104,4 +105,4 @@ namespace Vcl { namespace Graphics {
 		//! Global offsets of each radix in each block
 		owner_ptr<Runtime::OpenGL::Buffer> _blockOffsets;
 	};
-}}
+}

@@ -36,29 +36,30 @@
 #include <vcl/geometry/io/serialiser.h>
 #include <vcl/geometry/trimesh.h>
 
-namespace Vcl { namespace Geometry { namespace IO {
+namespace Vcl::Geometry::IO
+{
 	class TriMeshDeserialiser : public AbstractDeserialiser
 	{
 	public:
 		std::unique_ptr<TriMesh> fetch() { return std::move(_mesh); }
 
 	public:
-		virtual void begin();
-		virtual void end();
+		void begin() override;
+		void end() override;
 
 	public:
-		virtual void sizeHintNodes(unsigned int hint);
-		virtual void sizeHintEdges(unsigned int hint);
-		virtual void sizeHintFaces(unsigned int hint);
-		virtual void sizeHintVolumes(unsigned int hint);
+		void sizeHintNodes(unsigned int hint) override;
+		void sizeHintEdges(unsigned int hint) override;
+		void sizeHintFaces(unsigned int hint) override;
+		void sizeHintVolumes(unsigned int hint) override;
 
 	public:
-		virtual void addNode(const std::vector<float>& coordinates);
-		virtual void addEdge(const std::vector<unsigned int>& indices);
-		virtual void addFace(const std::vector<unsigned int>& indices);
-		virtual void addVolume(const std::vector<unsigned int>& indices);
+		void addNode(const std::vector<float>& coordinates) override;
+		void addEdge(const std::vector<unsigned int>& indices) override;
+		void addFace(const std::vector<unsigned int>& indices) override;
+		void addVolume(const std::vector<unsigned int>& indices) override;
 
-		virtual void addNormal(const Vector3f& normal);
+		void addNormal(const Vector3f& normal) override;
 
 	private:
 		//! Generated mesh
@@ -67,4 +68,4 @@ namespace Vcl { namespace Geometry { namespace IO {
 		std::vector<Eigen::Vector3f> _positions;
 		std::vector<std::array<unsigned int, 3>> _faces;
 	};
-}}}
+}

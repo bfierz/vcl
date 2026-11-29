@@ -36,8 +36,10 @@
 #	include <vcl/core/contract.h>
 #	include <vcl/core/enummap.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
-	namespace {
+namespace Vcl::Graphics::Runtime::Vulkan
+{
+	namespace
+	{
 		// clang-format off
 		constexpr EnumMapping<ShaderType, VkShaderStageFlagBits> StageBitsTable[] = {
 			{ ShaderType::VertexShader,     VK_SHADER_STAGE_VERTEX_BIT },
@@ -115,5 +117,5 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace Vulkan {
 			_pushConstantSize = static_cast<uint32_t>(spir_mod.get_declared_struct_size(type));
 		}
 	}
-}}}}
+}
 #endif // VCL_VULKAN_SUPPORT

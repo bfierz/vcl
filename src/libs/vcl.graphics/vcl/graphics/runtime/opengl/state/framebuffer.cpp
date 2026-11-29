@@ -26,6 +26,7 @@
 
 // VCL
 #include <vcl/core/contract.h>
+#include <vcl/graphics/opengl/gl.h>
 #include <vcl/graphics/runtime/opengl/resource/texture2d.h>
 #include <vcl/graphics/runtime/opengl/resource/texture2darray.h>
 #include <vcl/graphics/runtime/opengl/resource/texture3d.h>
@@ -52,7 +53,8 @@
 #endif
 // clang-format on
 
-namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
+namespace Vcl::Graphics::Runtime::OpenGL
+{
 	class FbBindPoint
 	{
 	public:
@@ -243,46 +245,7 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 
 	bool Framebuffer::checkGLFramebufferStatus(GLuint fbo)
 	{
-		// check FBO status
-		GLenum status = glCheckNamedFramebufferStatusVCL(fbo, GL_FRAMEBUFFER);
-		switch (status)
-		{
-		case GL_FRAMEBUFFER_COMPLETE:
-			return true;
-
-		case GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT:
-			VclDebugError("[ERROR] Framebuffer incomplete: Attachment is NOT complete.");
-			return false;
-
-		case GL_FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT:
-			VclDebugError("[ERROR] Framebuffer incomplete: No image is attached to FBO.");
-			return false;
-
-		case GL_FRAMEBUFFER_INCOMPLETE_DRAW_BUFFER:
-			VclDebugError("[ERROR] Framebuffer incomplete: Draw buffer.");
-			return false;
-
-		case GL_FRAMEBUFFER_INCOMPLETE_READ_BUFFER:
-			VclDebugError("[ERROR] Framebuffer incomplete: Read buffer.");
-			return false;
-
-		case GL_FRAMEBUFFER_UNSUPPORTED:
-			VclDebugError("[ERROR] Unsupported by FBO implementation.");
-			return false;
-
-		case GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE:
-			VclDebugError("[ERROR] Framebuffer incomplete: Multisample.");
-			return false;
-
-		case GL_FRAMEBUFFER_INCOMPLETE_LAYER_TARGETS:
-			VclDebugError("[ERROR] Framebuffer incomplete: Layer target is NOT complete.");
-			return false;
-
-		case GL_FRAMEBUFFER_UNDEFINED:
-		default:
-			VclDebugError("[ERROR] Unknow error.");
-			return false;
-		}
+		return Vcl::Graphics::OpenGL::GL::isFramebufferComplete(glCheckNamedFramebufferStatusVCL(fbo, GL_FRAMEBUFFER));
 	}
 
 	GLenum Framebuffer::toDepthStencilAttachment(SurfaceFormat fmt)
@@ -303,4 +266,4 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace OpenGL {
 			VCL_NO_SWITCH_DEFAULT;
 		}
 	}
-}}}}
+}

@@ -33,7 +33,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	Device::Device(VkPhysicalDevice dev)
 	: _device(dev)
 	{
@@ -219,4 +220,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 			}
 		}
 	}
-}}}
+}

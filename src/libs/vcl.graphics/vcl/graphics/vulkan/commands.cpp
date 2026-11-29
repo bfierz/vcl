@@ -35,7 +35,8 @@
 #include <vcl/graphics/runtime/vulkan/resource/texture.h>
 #include <vcl/graphics/vulkan/context.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	Semaphore::Semaphore() = default;
 
 	Semaphore::Semaphore(Context* context)
@@ -231,7 +232,8 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 		vkCmdEndRenderPass(_cmdBuffer);
 	}
 
-	namespace {
+	namespace
+	{
 		// clang-format off
 		constexpr EnumMapping<Runtime::AttachmentLoadOp, VkAttachmentLoadOp> LoadOpsTable[] = {
 			{ Runtime::AttachmentLoadOp::DontCare, VK_ATTACHMENT_LOAD_OP_DONT_CARE },
@@ -450,9 +452,7 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 	{
 	}
 
-	CommandQueue::~CommandQueue()
-	{
-	}
+	CommandQueue::~CommandQueue() = default;
 
 	void CommandQueue::submit(
 		stdext::span<VkCommandBuffer> buffers,
@@ -500,4 +500,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 		VkResult res = vkQueueWaitIdle(_queue);
 		VclCheck(res == VK_SUCCESS, "Command buffer recording began.");
 	}
-}}}
+}

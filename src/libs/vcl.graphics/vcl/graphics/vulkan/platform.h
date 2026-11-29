@@ -40,7 +40,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/vulkan/device.h>
 
-namespace Vcl { namespace Graphics { namespace Vulkan {
+namespace Vcl::Graphics::Vulkan
+{
 	struct PlatformDesc
 	{
 		const char* ApplicationName;
@@ -96,4 +97,4 @@ namespace Vcl { namespace Graphics { namespace Vulkan {
 		//! Extensions for each layer
 		std::multimap<std::string, std::string> _extensionsPerLayer;
 	};
-}}}
+}

@@ -33,7 +33,8 @@
 #include <vcl/geometry/segment.h>
 #include <vcl/geometry/triangle.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	/*!
 	 *	Triangle - Triangle distance function from: http://jcgt.org/published/0003/04/05/
 	 */
@@ -75,4 +76,4 @@ namespace Vcl { namespace Geometry {
 		const Triangle<float16, 3>& iTri2,
 		Eigen::Matrix<float16, 3, 1>& oTri1Point,
 		Eigen::Matrix<float16, 3, 1>& oTri2Point);
-}}
+}

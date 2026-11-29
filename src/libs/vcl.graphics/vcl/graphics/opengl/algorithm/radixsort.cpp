@@ -31,7 +31,8 @@
 #include "scan.glslinc"
 #include "radixsort.comp"
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics
+{
 	RadixSort::RadixSort(unsigned int maxElements)
 	: _scan(maxElements * 16 / 2 / LocalSize)
 	{
@@ -163,4 +164,4 @@ namespace Vcl { namespace Graphics {
 		// Insert buffer write barrier
 		glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT);
 	}
-}}
+}

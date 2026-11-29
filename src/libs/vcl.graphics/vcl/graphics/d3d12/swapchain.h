@@ -43,7 +43,8 @@
 #include <vcl/graphics/d3d12/device.h>
 #include <vcl/graphics/d3d12/semaphore.h>
 
-namespace Vcl { namespace Graphics { namespace D3D12 {
+namespace Vcl::Graphics::D3D12
+{
 	struct SwapChainDescription
 	{
 		//! Handle to the surface used
@@ -127,4 +128,4 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 		//! Descriptor heap for render target views
 		ComPtr<ID3D12DescriptorHeap> _d3d12DescriptorHeap;
 	};
-}}}
+}

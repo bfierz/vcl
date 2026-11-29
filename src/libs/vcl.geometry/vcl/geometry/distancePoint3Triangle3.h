@@ -32,7 +32,8 @@
 #include <vcl/core/simd/vectorscalar.h>
 #include <vcl/geometry/triangle.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	/*!
 	 *	Point - Triangle distance computation refactored from Eberly's Geometric tools
 	 *	to support SIMD execution
@@ -42,4 +43,4 @@ namespace Vcl { namespace Geometry {
 	float4 distance(const Triangle<float4, 3>& tri, const Eigen::Matrix<float4, 3, 1>& p, std::array<float4, 3>* barycentric = nullptr, int* r = nullptr);
 	float8 distance(const Triangle<float8, 3>& tri, const Eigen::Matrix<float8, 3, 1>& p, std::array<float8, 3>* barycentric = nullptr, int* r = nullptr);
 	float16 distance(const Triangle<float16, 3>& tri, const Eigen::Matrix<float16, 3, 1>& p, std::array<float16, 3>* barycentric = nullptr, int* r = nullptr);
-}}
+}

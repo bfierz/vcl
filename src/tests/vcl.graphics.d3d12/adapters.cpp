@@ -33,7 +33,8 @@ using Vcl::Graphics::D3D12::AdapterInfo;
 using Vcl::Graphics::D3D12::DeviceType;
 using Vcl::Graphics::D3D12::selectAdapter;
 
-namespace {
+namespace
+{
 	const AdapterInfo SmallGpu{ "Small GPU", true, 2ull << 30 };
 	const AdapterInfo LargeGpu{ "Large GPU", true, 8ull << 30 };
 	const AdapterInfo Software{ "Software", false, 0 };

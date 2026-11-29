@@ -43,7 +43,8 @@ VCL_BEGIN_EXTERNAL_HEADERS
 VCL_END_EXTERNAL_HEADERS
 
 // Common functions
-namespace {
+namespace
+{
 	template<typename Scalar>
 	void createProblems(
 		size_t nr_problems,

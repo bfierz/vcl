@@ -38,7 +38,8 @@
 // VCL
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl { namespace Graphics { namespace WebGPU {
+namespace Vcl::Graphics::WebGPU
+{
 	enum class PresentMode
 	{
 		Immediate = 0x00000000,
@@ -118,4 +119,4 @@ namespace Vcl { namespace Graphics { namespace WebGPU {
 		//! View of the image acquired for the current frame
 		WGPUTextureView _backBufferView{};
 	};
-}}}
+}

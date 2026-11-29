@@ -28,7 +28,6 @@
 #include <stdexcept>
 
 // Qt
-#include <QtCore/QRegularExpression>
 #include <QtQuick/QQuickWindow>
 
 // VCL
@@ -41,7 +40,8 @@
 #include <vcl/graphics/runtime/opengl/graphicsengine.h>
 
 // Application
-namespace {
+namespace
+{
 #include "shaders/3DSceneBindings.h"
 #include "shaders/MarchingCubes.h"
 }
@@ -49,57 +49,6 @@ namespace {
 #include "util/frustumhelpers.h"
 #include "util/shaderutils.h"
 #include "scene.h"
-
-namespace {
-	QString resolveShaderFile(QString full_path)
-	{
-		QRegularExpression dir_regex{ R"((.+/)(.+))" };
-		QRegularExpressionMatch match;
-		full_path.indexOf(dir_regex, 0, &match);
-		VclCheck(match.hasMatch(), "Split is successfull.");
-
-		QString dir = match.captured(1);
-		QString path = match.captured(2);
-
-		QFile shader_file{ dir + path };
-		shader_file.open(QIODevice::ReadOnly | QIODevice::Text);
-		VclCheck(shader_file.isOpen(), "Shader file is open.");
-
-		// Resolve include files (only one level supported atm)
-		QString builder;
-		QTextStream textStream(&shader_file);
-
-		QRegularExpression inc_regex{ R"(#.*include.*[<"](.+)[">])" };
-		while (!textStream.atEnd())
-		{
-			auto curr_tok = textStream.readLine();
-
-			QRegularExpressionMatch match_inc;
-			if (curr_tok.indexOf(inc_regex, 0, &match_inc) >= 0 && match_inc.hasMatch())
-			{
-				QString included_file = resolveShaderFile(dir + match_inc.captured(1));
-				builder = builder.append(included_file).append("\n");
-			} else if (curr_tok.indexOf("GL_GOOGLE_include_directive") >= 0)
-			{
-				continue;
-			} else
-			{
-				builder = builder.append(curr_tok).append("\n");
-			}
-		}
-
-		shader_file.close();
-
-		return builder;
-	}
-
-	Vcl::Graphics::Runtime::OpenGL::Shader createShader(Vcl::Graphics::Runtime::ShaderType type, QString path)
-	{
-		QString data = resolveShaderFile(path);
-
-		return { type, 0, data.toUtf8().data() };
-	}
-}
 
 FboRenderer::FboRenderer()
 {
@@ -648,7 +597,8 @@ QPoint MeshView::selectObject(int x, int y)
 	return { -1, -1 };
 }
 
-namespace {
+namespace
+{
 	Eigen::Vector3f computePointForTranslationManipulation(
 		const Vcl::Graphics::Camera& camera,
 		const Eigen::Matrix4f& transform,

@@ -33,7 +33,8 @@
 #include <vcl/geometry/propertygroup.h>
 #include <vcl/geometry/property.h>
 
-namespace Vcl { namespace Geometry {
+namespace Vcl::Geometry
+{
 	template<typename MeshIndex>
 	struct IndexDescriptionTrait;
 
@@ -380,4 +381,4 @@ namespace Vcl { namespace Geometry {
 		//! Volume meta data
 		PropertyPtr<VolumeMetaData, VolumeId> _volumesMetaData;
 	};
-}}
+}

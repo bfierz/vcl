@@ -34,7 +34,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Core {
+namespace Vcl::Core
+{
 	/*!
 	 *	\note The heap order is ignored until the maximum size is reached
 	 */
@@ -92,4 +93,4 @@ namespace Vcl { namespace Core {
 	private:
 		std::vector<T>& _data;
 	};
-}}
+}

@@ -32,7 +32,8 @@
 #include <vcl/graphics/runtime/opengl/resource/buffer.h>
 #include <vcl/graphics/runtime/opengl/state/shaderprogram.h>
 
-namespace Vcl { namespace Graphics {
+namespace Vcl::Graphics
+{
 	/*!
 	 * Note: This implementation is base on NVIDIAs OpenCL scan sample
 	 */
@@ -99,4 +100,4 @@ namespace Vcl { namespace Graphics {
 		//! Memory objects for original keys and work space
 		owner_ptr<Runtime::OpenGL::Buffer> _workSpace;
 	};
-}}
+}

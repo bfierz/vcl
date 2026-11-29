@@ -27,7 +27,8 @@
 // VCL
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Graphics { namespace OpenGL {
+namespace Vcl::Graphics::OpenGL
+{
 	const char* GL::getProfileInfo()
 	{
 		GLint profile;
@@ -176,8 +177,11 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 
 	bool GL::checkGLFramebufferStatus(GLuint fbo)
 	{
-		// check FBO status
-		GLenum status = glCheckNamedFramebufferStatus(fbo, GL_FRAMEBUFFER);
+		return isFramebufferComplete(glCheckNamedFramebufferStatus(fbo, GL_FRAMEBUFFER));
+	}
+
+	bool GL::isFramebufferComplete(GLenum status)
+	{
 		switch (status)
 		{
 		case GL_FRAMEBUFFER_COMPLETE:
@@ -217,4 +221,4 @@ namespace Vcl { namespace Graphics { namespace OpenGL {
 			return false;
 		}
 	}
-}}}
+}

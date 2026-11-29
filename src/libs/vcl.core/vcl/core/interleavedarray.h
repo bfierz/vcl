@@ -32,7 +32,8 @@
 #include <vcl/core/memory/allocator.h>
 #include <vcl/core/contract.h>
 
-namespace Vcl { namespace Core {
+namespace Vcl::Core
+{
 	const int DynamicStride = -1;
 
 	/*!
@@ -239,4 +240,4 @@ namespace Vcl { namespace Core {
 		//! Number of elements being consecutive in memory
 		size_t mStride;
 	};
-}}
+}

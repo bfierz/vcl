@@ -30,11 +30,12 @@
 // VCL
 #include <vcl/graphics/imageprocessing/task.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	class Tonemap : public Task
 	{
 	public:
 		Tonemap();
-		virtual ~Tonemap() = default;
+		~Tonemap() override = default;
 	};
-}}}
+}

@@ -38,7 +38,8 @@
 #include <vcl/core/span.h>
 #include <vcl/graphics/surfaceformat.h>
 
-namespace Vcl { namespace Graphics { namespace Runtime {
+namespace Vcl::Graphics::Runtime
+{
 	VCL_DECLARE_FLAGS(TextureUsage,
 
 					  //! Texture can be the source of copy opertions
@@ -239,9 +240,8 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 		Texture() = default;
 		Texture(const Texture&) = default;
 
-		Texture& operator=(const Texture&) = delete;
-
 	public:
+		Texture& operator=(const Texture&) = delete;
 		virtual ~Texture() = default;
 
 	public:
@@ -306,4 +306,4 @@ namespace Vcl { namespace Graphics { namespace Runtime {
 	private:
 		size_t _sizeInBytes;
 	};
-}}}
+}

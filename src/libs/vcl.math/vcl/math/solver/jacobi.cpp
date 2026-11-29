@@ -24,7 +24,8 @@
  */
 #include <vcl/math/solver/jacobi.h>
 
-namespace Vcl { namespace Mathematics { namespace Solver {
+namespace Vcl::Mathematics::Solver
+{
 	bool Jacobi::solve(JacobiContext* ctx, double* residual)
 	{
 		int dofs = ctx->size();
@@ -92,4 +93,4 @@ namespace Vcl { namespace Mathematics { namespace Solver {
 
 		return true;
 	}
-}}}
+}

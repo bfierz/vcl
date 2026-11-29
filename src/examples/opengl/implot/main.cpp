@@ -38,7 +38,7 @@ public:
 	{
 		ImPlot::CreateContext();
 	}
-	virtual ~DemoImPlotApplication()
+	~DemoImPlotApplication() override
 	{
 		ImPlot::DestroyContext();
 	}

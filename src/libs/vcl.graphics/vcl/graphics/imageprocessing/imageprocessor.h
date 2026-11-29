@@ -38,7 +38,8 @@
 #include <vcl/graphics/imageprocessing/task.h>
 #include <vcl/graphics/runtime/resource/texture.h>
 
-namespace Vcl { namespace Graphics { namespace ImageProcessing {
+namespace Vcl::Graphics::ImageProcessing
+{
 	class ImageProcessor
 	{
 	public:
@@ -57,7 +58,7 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 			Eigen::Vector4i* outRanges,
 			size_t nr_outputs,
 			const Runtime::Texture** raw_inputs = nullptr,
-			Eigen::Vector4i* rawInRanges = 0,
+			Eigen::Vector4i* rawInRanges = nullptr,
 			size_t nr_raw_inputs = 0,
 			const Runtime::Texture** sampled_inputs = nullptr,
 			Eigen::Vector4i* sampledInRanges = nullptr,
@@ -74,4 +75,4 @@ namespace Vcl { namespace Graphics { namespace ImageProcessing {
 			std::set<Task*>& permanent,
 			std::set<Task*>& temporary);
 	};
-}}}
+}
