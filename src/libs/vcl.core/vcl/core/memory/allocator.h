@@ -31,8 +31,8 @@
 #if (defined(VCL_ARCH_X86) || defined(VCL_ARCH_X64)) && !defined(VCL_ABI_WINAPI)
 #	include <mm_malloc.h> // Required for _mm_malloc
 #endif
-#include <cstddef>   // Required for size_t and ptrdiff_t and NULL
-#include <cstdlib>   // Required for aligned_alloc
+#include <cstddef>   // Required for std::size_t and std::ptrdiff_t
+#include <cstdlib>   // Required for std::aligned_alloc and std::free
 #include <limits>    // Required for numeric_limits
 #include <memory>    // Required for std::allocator
 #include <new>       // Required for placement new and std::bad_alloc
