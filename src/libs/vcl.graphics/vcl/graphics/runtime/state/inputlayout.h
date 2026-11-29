@@ -87,12 +87,7 @@ namespace Vcl::Graphics::Runtime {
 				loc += std::max(1, (int)elem.NumberLocations);
 			}
 		}
-		InputLayoutDescription(const InputLayoutDescription& rhs)
-		{
-			_bindings = rhs._bindings;
-			_elements = rhs._elements;
-			_locations = rhs._locations;
-		}
+		InputLayoutDescription(const InputLayoutDescription& rhs) = default;
 		InputLayoutDescription(InputLayoutDescription&& rhs)
 		{
 			std::swap(_bindings, rhs._bindings);
