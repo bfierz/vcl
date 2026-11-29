@@ -49,6 +49,11 @@ std::basic_string<Char, Traits, Allocator> read_stream_into_string(
 	std::basic_ostringstream<Char, Traits, Allocator> ss(
 		std::basic_string<Char, Traits, Allocator>(std::move(alloc)));
 
+	// Inserting a stream buffer that yields no characters sets failbit, so an
+	// empty stream is not an error
+	if (Traits::eq_int_type(in.peek(), Traits::eof()))
+		return ss.str();
+
 	if (!(ss << in.rdbuf()))
 		throw std::ios_base::failure{ "error" };
 
@@ -220,6 +225,13 @@ int main(int argc, char* argv[])
 		// Copy the file to a temporary buffer
 		std::string data = read_stream_into_string(ifile);
 		ifile.close();
+
+		// C++ has no zero-sized arrays, so there is no source to write
+		if (data.empty())
+		{
+			std::cout << "Input file is empty: " << settings.input_file << std::endl;
+			return 1;
+		}
 
 		if (ofile.is_open())
 		{
