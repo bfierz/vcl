@@ -31,6 +31,8 @@
 #include <iomanip>
 #include <iostream>
 #include <iterator>
+#include <sstream>
+#include <string>
 #include <vector>
 #include <utility>
 
@@ -53,15 +55,131 @@ std::basic_string<Char, Traits, Allocator> read_stream_into_string(
 	return ss.str();
 }
 
+namespace Vcl::Tools::Bin2c
+{
+	//! Settings of a conversion, read from the command line
+	struct Settings
+	{
+		//! Number of bytes written together
+		int width = 1;
+
+		//! Name of the exported symbol
+		std::string export_symbol{ "BinData" };
+
+		//! File to convert
+		std::string input_file;
+
+		//! Source file to write
+		std::string output_file;
+	};
+
+	//! Read the settings from the parsed command line
+	//! \returns 0 when the conversion can run, else the exit code of the tool
+	int readSettings(const cxxopts::Options& options, const cxxopts::ParseResult& parsed_options, Settings& settings)
+	{
+		if (parsed_options.count("help") > 0)
+		{
+			std::cout << options.help({ "" }) << std::endl;
+			return 1;
+		}
+
+		if (parsed_options.count("input-file") == 0 || parsed_options.count("output-file") == 0)
+		{
+			std::cout << options.help({ "" }) << std::endl;
+			return 1;
+		}
+
+		if (parsed_options.count("group") > 0)
+		{
+			int group = parsed_options["group"].as<int>();
+			if (!(group == 1 || group == 2 || group == 4 || group == 8))
+			{
+				std::cout << options.help({ "" }) << std::endl;
+				return -1;
+			}
+
+			settings.width = group;
+		}
+
+		if (parsed_options.count("symbol") > 0)
+		{
+			settings.export_symbol = parsed_options["symbol"].as<std::string>();
+		}
+
+		settings.input_file = parsed_options["input-file"].as<std::string>();
+		settings.output_file = parsed_options["output-file"].as<std::string>();
+		return 0;
+	}
+
+	//! C type of an array element holding 'width' bytes
+	std::string elementType(int width)
+	{
+		switch (width)
+		{
+		case 1:
+			return "uint8_t";
+		case 2:
+			return "uint16_t";
+		case 4:
+			return "uint32_t";
+		case 8:
+			return "uint64_t";
+		default:
+			return {};
+		}
+	}
+
+	//! Write 'data' as a C array of 'width'-byte elements, followed by its size
+	void writeSource(std::ostream& ofile, std::string data, int width, const std::string& export_symbol)
+	{
+		const std::string element_type = elementType(width);
+
+		// Pad to the requested output width
+		for (int i = 0; i < width - 1; i++)
+		{
+			data.push_back(0);
+		}
+
+		// Write header
+		ofile << R"(#include <cstddef>)"
+			  << "\n";
+		ofile << R"(#include <cstdint>)"
+			  << "\n";
+		ofile << element_type << " " << export_symbol << "[] = \n{\n";
+
+		// Write data
+		ofile << "\t";
+		for (int e = 0; e + width <= (int)data.size(); e += width)
+		{
+			ofile << "0x";
+			for (int i = width - 1; i >= 0; i--)
+			{
+				auto content = static_cast<unsigned int>(static_cast<unsigned char>(data[e + i]));
+				ofile << std::setfill('0') << std::hex << std::setw(2) << content;
+			}
+
+			if (e + 2 * width <= (int)data.size())
+			{
+				ofile << ", ";
+
+				if ((e + width - 1) % 16 == 15)
+					ofile << "\n\t";
+			}
+		}
+
+		// Write footer
+		ofile << "\n};\n";
+		ofile << "\nsize_t " << export_symbol << "Size = sizeof(" << export_symbol << ") / sizeof(" << element_type << ");\n";
+	}
+}
+
 int main(int argc, char* argv[])
 {
+	using namespace Vcl::Tools::Bin2c;
+
 	cxxopts::Options options(argv[0], "bin2c - command line options");
 
-	// Output width
-	int width = 1;
-
-	// Export symbol name
-	std::string export_symbol{ "BinData" };
+	Settings settings;
 
 	// Input file
 	std::ifstream ifile;
@@ -84,105 +202,28 @@ int main(int argc, char* argv[])
 		options.parse_positional("input-file");
 
 		cxxopts::ParseResult parsed_options = options.parse(argc, argv);
-
-		if (parsed_options.count("help") > 0)
+		if (int exit_code = readSettings(options, parsed_options, settings); exit_code != 0)
 		{
-			std::cout << options.help({ "" }) << std::endl;
-			return 1;
+			return exit_code;
 		}
 
-		if (parsed_options.count("input-file") == 0 || parsed_options.count("output-file") == 0)
-		{
-			std::cout << options.help({ "" }) << std::endl;
-			return 1;
-		}
-
-		if (parsed_options.count("group") > 0)
-		{
-			int group = parsed_options["group"].as<int>();
-			if (!(group == 1 || group == 2 || group == 4 || group == 8))
-			{
-				std::cout << options.help({ "" }) << std::endl;
-				return -1;
-			}
-
-			width = group;
-		}
-
-		if (parsed_options.count("symbol") > 0)
-		{
-			export_symbol = parsed_options["symbol"].as<std::string>();
-		}
-
-		ifile.open(parsed_options["input-file"].as<std::string>(), std::ios_base::binary | std::ios_base::in);
-		ofile.open(parsed_options["output-file"].as<std::string>());
+		ifile.open(settings.input_file, std::ios_base::binary | std::ios_base::in);
+		ofile.open(settings.output_file);
 	} catch (const cxxopts::exceptions::exception& e)
 	{
 		std::cout << "Error parsing options: " << e.what() << std::endl;
 		return 1;
 	}
 
-	std::string width_symbol;
-	switch (width)
-	{
-	case 1:
-		width_symbol = "uint8_t";
-		break;
-	case 2:
-		width_symbol = "uint16_t";
-		break;
-	case 4:
-		width_symbol = "uint32_t";
-		break;
-	case 8:
-		width_symbol = "uint64_t";
-		break;
-	}
-
 	if (ifile.is_open())
 	{
 		// Copy the file to a temporary buffer
-		std::string tmp_buffer = read_stream_into_string(ifile);
+		std::string data = read_stream_into_string(ifile);
 		ifile.close();
-
-		// Pad to the requested output width
-		for (int i = 0; i < width - 1; i++)
-		{
-			tmp_buffer.push_back(0);
-		}
 
 		if (ofile.is_open())
 		{
-			// Write header
-			ofile << R"(#include <cstddef>)"
-				  << "\n";
-			ofile << R"(#include <cstdint>)"
-				  << "\n";
-			ofile << width_symbol << " " << export_symbol << "[] = \n{\n";
-
-			// Write data
-			ofile << "\t";
-			for (int e = 0; e + width <= (int)tmp_buffer.size(); e += width)
-			{
-				ofile << "0x";
-				for (int i = width - 1; i >= 0; i--)
-				{
-					unsigned int content = (unsigned int)(unsigned char)tmp_buffer[e + i];
-					ofile << std::setfill('0') << std::hex << std::setw(2) << content;
-				}
-
-				if (e + 2 * width <= (int)tmp_buffer.size())
-				{
-					ofile << ", ";
-
-					if ((e + width - 1) % 16 == 15)
-						ofile << "\n\t";
-				}
-			}
-
-			// Write footer
-			ofile << "\n};\n";
-			ofile << "\nsize_t " << export_symbol << "Size = sizeof(" << export_symbol << ") / sizeof(" << width_symbol << ");\n";
+			writeSource(ofile, std::move(data), settings.width, settings.export_symbol);
 		}
 	}
 
