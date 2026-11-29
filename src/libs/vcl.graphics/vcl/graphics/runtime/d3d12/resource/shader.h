@@ -33,7 +33,7 @@
 #include <vector>
 
 // VCL
-#include <vcl/core/3rdparty/expected.hpp>
+#include <nonstd/expected.hpp>
 #include <vcl/core/span.h>
 #include <vcl/graphics/runtime/resource/shader.h>
 

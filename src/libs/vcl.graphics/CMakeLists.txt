@@ -284,6 +284,7 @@ vcl_target_sources(vcl_graphics "vcl/graphics" ${SOURCE})
 target_link_libraries(vcl_graphics
 	PUBLIC
 		vcl_core
+		nonstd::expected-lite
 )
 
 if(VCL_OPENGL_SUPPORT)

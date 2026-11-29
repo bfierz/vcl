@@ -34,7 +34,7 @@
 
 VCL_BEGIN_EXTERNAL_HEADERS
 // CxxOpts
-#include <vcl/core/3rdparty/cxxopts.hpp>
+#include <cxxopts.hpp>
 VCL_END_EXTERNAL_HEADERS
 
 // Windows API
@@ -368,7 +368,7 @@ int main(int argc, char* argv[])
 
 		// Create a source file with the binary
 		embedFatBinary(tmp_file_base, parsed_options);
-	} catch (const cxxopts::OptionException& e)
+	} catch (const cxxopts::exceptions::exception& e)
 	{
 		std::cout << "Error parsing options: " << e.what() << std::endl;
 		return 1;

@@ -33,7 +33,7 @@
 
 VCL_BEGIN_EXTERNAL_HEADERS
 // CxxOpts
-#include <vcl/core/3rdparty/cxxopts.hpp>
+#include <cxxopts.hpp>
 VCL_END_EXTERNAL_HEADERS
 
 // Local
@@ -286,7 +286,7 @@ int main(int argc, char* argv[])
 		ww.open(parsed_options["output-file"].as<std::string>(), std::ios_base::binary);
 		createWrappers(ww, kernels, module_buffer);
 		ww.close();
-	} catch (const cxxopts::OptionException& e)
+	} catch (const cxxopts::exceptions::exception& e)
 	{
 		std::cout << "Error parsing options: " << e.what() << std::endl;
 		return 1;

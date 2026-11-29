@@ -35,7 +35,7 @@
 #include <utility>
 
 // CxxOpts
-#include <vcl/core/3rdparty/cxxopts.hpp>
+#include <cxxopts.hpp>
 
 // Copy entire file to container
 // Source: http://cpp.indi.frih.net/blog/2014/09/how-to-read-an-entire-file-into-memory-in-cpp/
@@ -116,7 +116,7 @@ int main(int argc, char* argv[])
 
 		ifile.open(parsed_options["input-file"].as<std::string>(), std::ios_base::binary | std::ios_base::in);
 		ofile.open(parsed_options["output-file"].as<std::string>());
-	} catch (const cxxopts::OptionException& e)
+	} catch (const cxxopts::exceptions::exception& e)
 	{
 		std::cout << "Error parsing options: " << e.what() << std::endl;
 		return 1;
