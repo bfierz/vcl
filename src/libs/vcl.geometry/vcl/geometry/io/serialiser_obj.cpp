@@ -244,15 +244,15 @@ namespace Vcl::Geometry::IO
 			fout << "f";
 
 			// Write the indices
-			for (int j = 0; j < face.size(); j++)
+			for (unsigned int index : face)
 			{
-				fout << " " << face[j] + 1;
+				fout << " " << index + 1;
 				if (serialiser->hasNormals())
 				{
 					fout << "/";
 					//if (tex_coords.size() > 0) fout << it[i].x() + 1;
 					fout << "/";
-					fout << face[j] + 1;
+					fout << index + 1;
 				}
 			}
 

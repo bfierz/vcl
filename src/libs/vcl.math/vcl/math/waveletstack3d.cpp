@@ -173,14 +173,14 @@ namespace Vcl::Mathematics
 		VCL_SAFE_DELETE_ARRAY(mBufferHighFreq);
 		VCL_SAFE_DELETE_ARRAY(mBufferHalfSize);
 
-		for (size_t x = 0; x < mStack.size(); x++)
+		for (float* level : mStack)
 		{
-			if (mStack[x] != nullptr) delete mStack[x];
+			if (level != nullptr) delete level;
 		}
 
-		for (size_t x = 0; x < mCoeff.size(); x++)
+		for (float* coeff : mCoeff)
 		{
-			if (mCoeff[x] != nullptr) delete mCoeff[x];
+			if (coeff != nullptr) delete coeff;
 		}
 
 		mStack.clear();
