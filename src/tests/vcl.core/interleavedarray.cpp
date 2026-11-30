@@ -50,7 +50,7 @@ void consecutiveLayoutTest(size_t size)
 	// Random number generator for the reference data
 	std::mt19937 rnd_dev;
 	std::uniform_real_distribution<float> rnd_dist;
-	auto rnd = std::bind(rnd_dist, rnd_dev);
+	auto rnd = [&rnd_dist, &rnd_dev] { return rnd_dist(rnd_dev); };
 
 	// Create reference data
 	std::vector<Eigen::Matrix<float, ROWS, COLS>, Eigen::aligned_allocator<Eigen::Matrix<float, ROWS, COLS>>> ref_data(size);
@@ -128,7 +128,7 @@ void stridedLayoutTest(size_t size)
 	// Random number generator for the reference data
 	std::mt19937 rnd_dev;
 	std::uniform_real_distribution<float> rnd_dist;
-	auto rnd = std::bind(rnd_dist, rnd_dev);
+	auto rnd = [&rnd_dist, &rnd_dev] { return rnd_dist(rnd_dev); };
 
 	// Create reference data
 	std::vector<Eigen::Matrix<float, ROWS, COLS>, Eigen::aligned_allocator<Eigen::Matrix<float, ROWS, COLS>>> ref_data(size);
