@@ -157,8 +157,8 @@ TEST(OpenGL, CheckExplicitBufferReadWrite)
 		numbers[i] = (float)i;
 
 	float zeros[256];
-	for (int i = 0; i < 256; i++)
-		zeros[i] = 0;
+	for (float& zero : zeros)
+		zero = 0;
 
 	BufferDescription desc = {
 		1024,

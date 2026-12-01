@@ -225,7 +225,7 @@ namespace Vcl::Components
 		{
 			// For some reason the 'this->' is important for GCC
 			auto components = this->_components.equal_range(id);
-			auto comp_iter = std::find_if(components.first, components.second, std::bind(_func, comp_id));
+			auto comp_iter = std::find_if(components.first, components.second, [this, &comp_id](const auto&) { return _func(comp_id); });
 
 			if (comp_iter != components.end())
 				return comp_iter->second;

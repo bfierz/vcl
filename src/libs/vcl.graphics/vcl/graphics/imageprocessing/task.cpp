@@ -38,23 +38,23 @@ namespace Vcl::Graphics::ImageProcessing
 
 		// Create sufficient slots
 		_inputSlots.reserve(_desc.Inputs.size());
-		for (unsigned int i = 0; i < _desc.Inputs.size(); i++)
+		for (const auto& input : _desc.Inputs)
 		{
-			//if (_desc.Inputs[i].Type == InputSlotType::Task)
+			//if (input.Type == InputSlotType::Task)
 			//{
-			//	_inputSlots.push_back(std::make_unique<FilterInputSlot>(_desc.Inputs[i].Name)));
+			//	_inputSlots.push_back(std::make_unique<FilterInputSlot>(input.Name)));
 			//}
-			//else if (_desc.Inputs[i].Type == InputSlotType::Resource)
+			//else if (input.Type == InputSlotType::Resource)
 			//{
-			//	_inputSlots.push_back(std::make_unique<ResourceInputSlot>(_desc.Inputs[i].Name)));
+			//	_inputSlots.push_back(std::make_unique<ResourceInputSlot>(input.Name)));
 			//}
-			_inputSlots.push_back(std::make_unique<InputSlot>(_desc.Inputs[i].Name, this));
+			_inputSlots.push_back(std::make_unique<InputSlot>(input.Name, this));
 		}
 
 		_outputSlots.reserve(_desc.Outputs.size());
-		for (unsigned int o = 0; o < _desc.Outputs.size(); o++)
+		for (const auto& output : _desc.Outputs)
 		{
-			_outputSlots.push_back(std::make_unique<OutputSlot>(_desc.Outputs[o].Name, this));
+			_outputSlots.push_back(std::make_unique<OutputSlot>(output.Name, this));
 		}
 	}
 

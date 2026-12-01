@@ -240,15 +240,15 @@ namespace Vcl::Geometry
 		}
 
 		// Fix the orientations of the elements
-		for (size_t i = 0; i < volumes.size(); i++)
+		for (auto& volume : volumes)
 		{
-			Vector3f p0 = positions[volumes[i][0]];
-			Vector3f p1 = positions[volumes[i][1]];
-			Vector3f p2 = positions[volumes[i][2]];
-			Vector3f p3 = positions[volumes[i][3]];
+			Vector3f p0 = positions[volume[0]];
+			Vector3f p1 = positions[volume[1]];
+			Vector3f p2 = positions[volume[2]];
+			Vector3f p3 = positions[volume[3]];
 
 			if (Vcl::Geometry::Tetrahedron<float, 3>(p0, p1, p2, p3).computeSignedVolume() < 0)
-				std::swap(volumes[i][2], volumes[i][3]);
+				std::swap(volume[2], volume[3]);
 		}
 
 		return std::make_unique<TetraMesh>(positions, volumes);
