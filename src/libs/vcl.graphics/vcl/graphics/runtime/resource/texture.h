@@ -245,7 +245,7 @@ namespace Vcl::Graphics::Runtime
 		virtual ~Texture() = default;
 
 	public:
-		virtual std::unique_ptr<Texture> clone() const = 0;
+		[[nodiscard]] virtual std::unique_ptr<Texture> clone() const = 0;
 
 	public:
 		TextureType type() const { return _type; }

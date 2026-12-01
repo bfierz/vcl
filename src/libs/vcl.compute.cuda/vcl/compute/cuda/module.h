@@ -55,7 +55,7 @@ namespace Vcl::Compute::Cuda
 		virtual ~Module();
 
 	public:
-		static Core::owner_ptr<Module> loadFromBinary(Context* ctx, const int8_t* data, size_t size);
+		[[nodiscard]] static Core::owner_ptr<Module> loadFromBinary(Context* ctx, const int8_t* data, size_t size);
 
 	public:
 		inline operator CUmodule() const { return _module; }

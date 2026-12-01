@@ -73,7 +73,7 @@ namespace Vcl::Graphics::Vulkan
 		bool supportsExtension(const char* name) const;
 
 		//! \returns a new context object
-		std::unique_ptr<Context> createContext(stdext::span<const char*> extensions = stdext::span<const char*>{});
+		[[nodiscard]] std::unique_ptr<Context> createContext(stdext::span<const char*> extensions = stdext::span<const char*>{});
 
 		//! Access the available memory heaps
 		//! \returns A list of available memory heaps

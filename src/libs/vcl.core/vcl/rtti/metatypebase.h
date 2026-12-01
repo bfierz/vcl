@@ -90,7 +90,7 @@ namespace Vcl::RTTI
 
 	public:
 		/// Allocate memory for a new instance of this type
-		void* allocate() const;
+		[[nodiscard]] void* allocate() const;
 
 		/// Free the memory of a desctructed object
 		void deallocate(void* ptr) const;

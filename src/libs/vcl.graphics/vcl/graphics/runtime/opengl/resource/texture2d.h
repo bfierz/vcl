@@ -40,7 +40,7 @@ namespace Vcl::Graphics::Runtime::OpenGL
 		Texture2D(Texture2D&&);
 		Texture2D(const Texture2D&);
 
-		std::unique_ptr<Runtime::Texture> clone() const override;
+		[[nodiscard]] std::unique_ptr<Runtime::Texture> clone() const override;
 
 	private:
 		void allocImpl(GLenum colour_fmt) override;

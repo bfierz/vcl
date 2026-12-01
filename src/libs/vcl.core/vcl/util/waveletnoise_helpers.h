@@ -35,7 +35,7 @@
 
 namespace Vcl::Util::Details
 {
-	inline std::unique_ptr<std::mt19937> make_twister(unsigned int seed)
+	[[nodiscard]] inline std::unique_ptr<std::mt19937> make_twister(unsigned int seed)
 	{
 		auto twister = std::make_unique<std::mt19937>();
 		twister->seed(seed);

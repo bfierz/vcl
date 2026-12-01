@@ -46,19 +46,19 @@ namespace Vcl::Geometry
 	class MeshFactory<TetraMesh>
 	{
 	public:
-		static std::unique_ptr<TetraMesh> createHomogenousCubes(unsigned int count_x = 1, unsigned int count_y = 1, unsigned int count_z = 1);
+		[[nodiscard]] static std::unique_ptr<TetraMesh> createHomogenousCubes(unsigned int count_x = 1, unsigned int count_y = 1, unsigned int count_z = 1);
 	};
 
 	class TriMeshFactory
 	{
 	public:
-		static std::unique_ptr<TriMesh> createCube(unsigned int count_x = 1, unsigned int count_y = 1, unsigned int count_z = 1);
+		[[nodiscard]] static std::unique_ptr<TriMesh> createCube(unsigned int count_x = 1, unsigned int count_y = 1, unsigned int count_z = 1);
 
-		static std::unique_ptr<TriMesh> createSphere(const Vector3f& center, float radius, unsigned int stacks, unsigned int slices, bool inverted);
+		[[nodiscard]] static std::unique_ptr<TriMesh> createSphere(const Vector3f& center, float radius, unsigned int stacks, unsigned int slices, bool inverted);
 
-		static std::unique_ptr<TriMesh> createArrow(float small_radius, float large_radius, float handle_length, float head_length, unsigned int slices);
+		[[nodiscard]] static std::unique_ptr<TriMesh> createArrow(float small_radius, float large_radius, float handle_length, float head_length, unsigned int slices);
 
-		static std::unique_ptr<TriMesh> createTorus(
+		[[nodiscard]] static std::unique_ptr<TriMesh> createTorus(
 			float outer_radius,
 			float inner_radius,
 			unsigned int nr_radial_segments,
