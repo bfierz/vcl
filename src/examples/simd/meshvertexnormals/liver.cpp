@@ -23,6 +23,9 @@
  * SOFTWARE.
  */
 
+// C++ standard library
+#include <iterator>
+
 // clang-format off
 float liver_points[] = {
 	11.3805f, 6.10116f, 11.6117f,
@@ -5034,7 +5037,7 @@ float liver_points[] = {
 	11.6681f, 6.3104099f, 13.681f,
 	3.05439f, 18.255499f, 15.311f
 };
-int num_liver_points = sizeof(liver_points) / sizeof(float);
+int num_liver_points = std::size(liver_points);
 
 int liver_faces[] = {
 	1, 2, 210,
@@ -15038,5 +15041,5 @@ int liver_faces[] = {
 	3713, 4444, 4568,
 	5008, 3079, 109
 };
-int num_liver_faces = sizeof(liver_faces) / sizeof(int);
+int num_liver_faces = std::size(liver_faces);
 // clang-format on

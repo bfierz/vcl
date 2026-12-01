@@ -27,6 +27,9 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
+// C++ standard library
+#include <iterator>
+
 // Include the relevant parts from the library
 #include <vcl/core/simd/memory.h>
 #include <vcl/core/simd/vectorscalar.h>
@@ -62,7 +65,7 @@ TEST(ScatterTest, Scalar)
 		10.1965f, 11.632f, 11.3976f,
 		10.0714f, 11.5502f, 11.5733f
 	};
-	float out[sizeof(mem) / sizeof(float)];
+	float out[std::size(mem)];
 
 	memset(out, 0, sizeof(out));
 	Vcl::scatter(mem[3], out, 3);
@@ -73,7 +76,7 @@ TEST(ScatterTest, Scalar)
 
 	memset(out, 0, sizeof(out));
 	Vcl::scatter<float, 4>(ref4, out, idx4);
-	for (unsigned i = 0; i < sizeof(mem) / sizeof(float); i++)
+	for (unsigned i = 0; i < std::size(mem); i++)
 	{
 		EXPECT_TRUE(implies(out[i] > 0, out[i] == mem[i])) << "4-way code failed.";
 	}
@@ -86,7 +89,7 @@ TEST(ScatterTest, Scalar)
 
 	memset(out, 0, sizeof(out));
 	Vcl::scatter<float, 8>(ref8, out, idx8);
-	for (unsigned i = 0; i < sizeof(mem) / sizeof(float); i++)
+	for (unsigned i = 0; i < std::size(mem); i++)
 	{
 		EXPECT_TRUE(implies(out[i] > 0, out[i] == mem[i])) << "8-way code failed.";
 	}
@@ -101,7 +104,7 @@ TEST(ScatterTest, Scalar)
 
 	memset(out, 0, sizeof(out));
 	Vcl::scatter<float, 16>(ref16, out, idx16);
-	for (unsigned i = 0; i < sizeof(mem) / sizeof(float); i++)
+	for (unsigned i = 0; i < std::size(mem); i++)
 	{
 		EXPECT_TRUE(implies(out[i] > 0, out[i] == mem[i])) << "16-way code failed.";
 	}
@@ -154,7 +157,7 @@ TEST(ScatterTest, Matrix)
 		Eigen::Vector3f(18.2603f, 12.7318f, 18.630499f)
 	};
 
-	Eigen::Vector3f out[sizeof(mem) / sizeof(Eigen::Vector3f)];
+	Eigen::Vector3f out[std::size(mem)];
 
 	memset(out, 0, sizeof(out));
 	Vcl::scatter<float, 3, 1>(mem[3], out, 3);
@@ -169,7 +172,7 @@ TEST(ScatterTest, Matrix)
 
 	memset(out, 0, sizeof(out));
 	Vcl::scatter<float, 4, 3, 1>(ref4, out, idx4);
-	for (unsigned i = 0; i < sizeof(mem) / sizeof(Eigen::Vector3f); i++)
+	for (unsigned i = 0; i < std::size(mem); i++)
 	{
 		EXPECT_TRUE(implies(out[i] != Eigen::Vector3f::Zero(), out[i] == mem[i])) << "4-way code failed.";
 	}
@@ -189,7 +192,7 @@ TEST(ScatterTest, Matrix)
 
 	memset(out, 0, sizeof(out));
 	Vcl::scatter<float, 8, 3, 1>(ref8, out, idx8);
-	for (unsigned i = 0; i < sizeof(mem) / sizeof(Eigen::Vector3f); i++)
+	for (unsigned i = 0; i < std::size(mem); i++)
 	{
 		EXPECT_TRUE(implies(out[i] != Eigen::Vector3f::Zero(), out[i] == mem[i])) << "8-way code failed.";
 	}
@@ -217,7 +220,7 @@ TEST(ScatterTest, Matrix)
 
 	memset(out, 0, sizeof(out));
 	Vcl::scatter<float, 16, 3, 1>(ref16, out, idx16);
-	for (unsigned i = 0; i < sizeof(mem) / sizeof(Eigen::Vector3f); i++)
+	for (unsigned i = 0; i < std::size(mem); i++)
 	{
 		EXPECT_TRUE(implies(out[i] != Eigen::Vector3f::Zero(), out[i] == mem[i])) << "16-way code failed.";
 	}

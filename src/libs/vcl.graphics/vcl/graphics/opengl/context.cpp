@@ -26,6 +26,7 @@
 
 // C++ standard library
 #include <iostream>
+#include <iterator>
 
 // VCL
 #include <vcl/core/contract.h>
@@ -477,7 +478,7 @@ namespace Vcl::Graphics::OpenGL
 		};
 		glDebugMessageControl(
 			GL_DEBUG_SOURCE_API, GL_DEBUG_TYPE_PERFORMANCE, GL_DONT_CARE,
-			sizeof(perf_messages_ids) / sizeof(GLuint), perf_messages_ids, GL_FALSE);
+			std::size(perf_messages_ids), perf_messages_ids, GL_FALSE);
 
 		// Register debug callback
 		glDebugMessageCallback(OpenGLDebugMessageCallback, nullptr);
