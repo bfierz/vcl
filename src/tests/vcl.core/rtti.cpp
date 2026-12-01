@@ -493,6 +493,20 @@ TEST(RttiTest, AttributeOwnedMember)
 	EXPECT_EQ(std::string{ "String" }, obj.ownedObj()->name()) << "Property 'Name' was not set.";
 }
 
+TEST(RttiTest, MetaTypeLookup)
+{
+	// Types declaring 'metaType' are resolved through the dynamic type of the object
+	DerivedObject derived;
+	const BaseObject& base = derived;
+	EXPECT_EQ(vcl_meta_type<DerivedObject>(), vcl_meta_type(base));
+	EXPECT_EQ(vcl_meta_type<DerivedObject>(), vcl_meta_type(&base));
+
+	// Other types are resolved through their static type
+	const int unregistered = 42;
+	EXPECT_EQ(nullptr, vcl_meta_type(unregistered));
+	EXPECT_EQ(nullptr, vcl_meta_type(&unregistered));
+}
+
 TEST(RttiTest, SimpleObjectSerialization)
 {
 	using namespace Vcl::RTTI;

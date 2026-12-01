@@ -142,3 +142,33 @@ TEST(EntityManagerTest, CreateDestroyMultiComponents)
 	EXPECT_EQ("E2_1", c2_1->Name);
 	EXPECT_EQ("E2_2", c2_2->Name);
 }
+
+TEST(EntityManagerTest, AccessComponentStores)
+{
+	using namespace Vcl::Components;
+
+	EntityManager em;
+	auto e0 = em.create();
+	auto e1 = em.create();
+
+	em.registerComponent<NameComponent>();
+	em.registerComponent<SecondaryNameComponent>([](const SecondaryNameComponent& c, const std::string& s) {
+		return c.Name == s;
+	});
+
+	em.create<NameComponent>(e0, "E0");
+	em.create<SecondaryNameComponent>(e1, "E1_1");
+	em.create<SecondaryNameComponent>(e1, "E1_2");
+
+	// Unique components are kept in a ComponentStore
+	ComponentStore<NameComponent>* unique_store = em.get<NameComponent>();
+	ASSERT_NE(nullptr, unique_store);
+	EXPECT_TRUE(unique_store->has(e0.id()));
+	EXPECT_FALSE(unique_store->has(e1.id()));
+
+	// Components with multiple instances per entity are kept in a MultiComponentStore
+	MultiComponentStoreBase<SecondaryNameComponent>* multi_store = em.get<SecondaryNameComponent>();
+	ASSERT_NE(nullptr, multi_store);
+	EXPECT_FALSE(multi_store->has(e0.id()));
+	EXPECT_TRUE(multi_store->has(e1.id()));
+}
