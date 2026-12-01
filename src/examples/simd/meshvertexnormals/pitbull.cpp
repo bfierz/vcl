@@ -23,6 +23,9 @@
  * SOFTWARE.
  */
 
+// C++ standard library
+#include <iterator>
+
 // clang-format off
 float pitbull_core_points[] = {
 	54.843079f, -45.140915f, 5.875645f,
@@ -7598,7 +7601,7 @@ float pitbull_core_points[] = {
 	46.043098f, 5.889100f, -0.125591f,
 	44.043049f, 6.206028f, 0.274420f
 };
-int num_pitbull_core_points = sizeof(pitbull_core_points) / sizeof(float);
+int num_pitbull_core_points = std::size(pitbull_core_points);
 
 float pitbull_core_texcoords[] = {
 	0.732128f, 0.005432f,
@@ -15174,7 +15177,7 @@ float pitbull_core_texcoords[] = {
 	0.890048f, 0.993839f,
 	0.925527f, 1.000008f
 };
-int num_pitbull_core_texcoords = sizeof(pitbull_core_texcoords) / sizeof(float);
+int num_pitbull_core_texcoords = std::size(pitbull_core_texcoords);
 
 float pitbull_core_normals[] = {
 	0.211684f, -0.345448f, -0.914251f,
@@ -22750,7 +22753,7 @@ float pitbull_core_normals[] = {
 	-0.081131f, 0.305909f, 0.948598f,
 	-0.017771f, -0.046300f, 0.998770f
 };
-int num_pitbull_core_normals = sizeof(pitbull_core_normals) / sizeof(float);
+int num_pitbull_core_normals = std::size(pitbull_core_normals);
 
 int pitbull_core_faces[] = {
 	4, 4, 4, 2, 2, 2, 3, 3, 3,
@@ -37922,5 +37925,5 @@ int pitbull_core_faces[] = {
 	7568, 7568, 7568, 7571, 7571, 7571, 7572, 7572, 7572,
 	7572, 7572, 7572, 7563, 7563, 7563, 7562, 7562, 7562,
 };
-int num_pitbull_core_faces = sizeof(pitbull_core_faces) / sizeof(int);
+int num_pitbull_core_faces = std::size(pitbull_core_faces);
 // clang-format on
