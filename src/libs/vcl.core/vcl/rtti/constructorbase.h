@@ -32,7 +32,6 @@
 #include <initializer_list>
 #include <unordered_map>
 #include <memory>
-#include <numeric>
 #include <string>
 #include <tuple>
 #include <typeinfo>
