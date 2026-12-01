@@ -327,6 +327,33 @@ TEST(RttiTest, MultiParamConstructor)
 	free(obj_a_b);
 }
 
+struct ThreeParamObject
+{
+	ThreeParamObject(int a, int b, int c)
+	: Sum(a + b + c) {}
+
+	int Sum;
+};
+
+TEST(RttiTest, MultiParamConstructorParameters)
+{
+	using namespace Vcl::RTTI;
+
+	Constructor<ThreeParamObject, int, int, int> constr{
+		Parameter<int>("a"), Parameter<int>("b"), Parameter<int>("c")
+	};
+
+	// Every parameter is found, not only the first and the last one
+	EXPECT_TRUE(constr.hasParam("a"));
+	EXPECT_TRUE(constr.hasParam("b"));
+	EXPECT_TRUE(constr.hasParam("c"));
+	EXPECT_FALSE(constr.hasParam("d"));
+
+	EXPECT_EQ(constr.param(0).data().name(), "a");
+	EXPECT_EQ(constr.param(1).data().name(), "b");
+	EXPECT_EQ(constr.param(2).data().name(), "c");
+}
+
 TEST(RttiTest, SimpleConstructor)
 {
 	using namespace Vcl::RTTI;

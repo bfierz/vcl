@@ -146,7 +146,7 @@ namespace Vcl::RTTI
 		template<typename... Ts>
 		bool hasParamImpl(const std::tuple<Ts...>& tuple, const std::string_view& name) const
 		{
-			if (head(_parameters).data().name() == name)
+			if (head(tuple).data().name() == name)
 				return true;
 			else
 				return hasParamImpl(tail(tuple), name);
