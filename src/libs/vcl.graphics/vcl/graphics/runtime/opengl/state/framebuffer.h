@@ -67,7 +67,7 @@ namespace Vcl::Graphics::Runtime::OpenGL
 
 	private:
 		// Implementation defined maximum number of render targets
-		static const unsigned int maxNrRenderTargets = 8;
+		static constexpr unsigned int maxNrRenderTargets = 8;
 
 		//! Colour render target
 		std::array<const Runtime::Texture*, 8> _colourTargets;

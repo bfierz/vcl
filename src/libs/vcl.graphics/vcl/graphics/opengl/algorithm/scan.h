@@ -84,14 +84,14 @@ namespace Vcl::Graphics
 		std::unique_ptr<Runtime::OpenGL::ShaderProgram> _uniformUpdateKernel;
 
 	private: // Configurations
-		static const unsigned int MaxWorkgroupInclusiveScanSize = 1024;
+		static constexpr unsigned int MaxWorkgroupInclusiveScanSize = 1024;
 
-		static const unsigned int WorkgroupSize = 256;
-		static const unsigned int MaxBatchElements = 64 * 1048576;
-		static const unsigned int MinShortArraySize = 4;
-		static const unsigned int MaxShortArraySize = 4 * WorkgroupSize;
-		static const unsigned int MinLargeArraySize = 4 * WorkgroupSize;
-		static const unsigned int MaxLargeArraySize = 4 * WorkgroupSize * WorkgroupSize;
+		static constexpr unsigned int WorkgroupSize = 256;
+		static constexpr unsigned int MaxBatchElements = 64 * 1048576;
+		static constexpr unsigned int MinShortArraySize = 4;
+		static constexpr unsigned int MaxShortArraySize = 4 * WorkgroupSize;
+		static constexpr unsigned int MinLargeArraySize = 4 * WorkgroupSize;
+		static constexpr unsigned int MaxLargeArraySize = 4 * WorkgroupSize * WorkgroupSize;
 
 	private: // Buffers
 		//! Maximum number of stored entries

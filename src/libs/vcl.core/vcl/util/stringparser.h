@@ -60,7 +60,7 @@ namespace Vcl::Util
 		std::istream* _stream{ nullptr };
 
 		//! Size of the parse buffer
-		static const size_t BufferSize{ 512 * 1024 };
+		static constexpr size_t BufferSize{ 512 * 1024 };
 
 		//! Intermediate parse buffer
 		std::vector<char> _streamBuffer;

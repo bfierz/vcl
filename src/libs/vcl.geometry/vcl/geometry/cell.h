@@ -54,11 +54,11 @@ namespace Vcl::Geometry
 	class Cell
 	{
 	public:
-		static const int NumFaces = CellTraits<Derived>::NumFaces;
-		static const int NumVertices = CellTraits<Derived>::NumVertices;
-		static const int NumTriFaces = CellTraits<Derived>::NumTriFaces;
-		static const int NumQuadFaces = CellTraits<Derived>::NumQuadFaces;
-		static const int NumEdges = CellTraits<Derived>::NumEdges;
+		static constexpr int NumFaces = CellTraits<Derived>::NumFaces;
+		static constexpr int NumVertices = CellTraits<Derived>::NumVertices;
+		static constexpr int NumTriFaces = CellTraits<Derived>::NumTriFaces;
+		static constexpr int NumQuadFaces = CellTraits<Derived>::NumQuadFaces;
+		static constexpr int NumEdges = CellTraits<Derived>::NumEdges;
 
 	public:
 		using Traits = CellTraits<Derived>;
@@ -247,15 +247,15 @@ namespace Vcl::Geometry
 	template<typename IndexType>
 	struct CellTraits<TetrahedralCell<IndexType>>
 	{
-		static const int NumEdges = 6;
-		static const int NumVertices = 4;
-		static const int NumFaces = 4;
-		static const int NumTriFaces = 4;
-		static const int NumQuadFaces = 0;
+		static constexpr int NumEdges = 6;
+		static constexpr int NumVertices = 4;
+		static constexpr int NumFaces = 4;
+		static constexpr int NumTriFaces = 4;
+		static constexpr int NumQuadFaces = 0;
 
-		static const int edges[NumEdges][2];
-		static const int quadFaces[1][4]; // NumQuadFaces is 0, which would result in a linker error, so setting to a dummy 1
-		static const int triFaces[NumTriFaces][3];
+		static constexpr int edges[NumEdges][2] = { { 0, 1 }, { 0, 2 }, { 0, 3 }, { 1, 2 }, { 1, 3 }, { 2, 3 } };
+		static constexpr int quadFaces[1][4] = { { -1, -1, -1, -1 } }; // NumQuadFaces is 0, but an array cannot be empty, so it holds one dummy entry
+		static constexpr int triFaces[NumTriFaces][3] = { { 1, 2, 3 }, { 2, 0, 3 }, { 3, 0, 1 }, { 0, 2, 1 } };
 	};
 
 	template<typename IndexType>
@@ -367,15 +367,15 @@ namespace Vcl::Geometry
 	template<typename IndexType>
 	struct CellTraits<PyramidralCell<IndexType>>
 	{
-		static const int NumEdges = 8;
-		static const int NumVertices = 5;
-		static const int NumFaces = 5;
-		static const int NumTriFaces = 4;
-		static const int NumQuadFaces = 1;
+		static constexpr int NumEdges = 8;
+		static constexpr int NumVertices = 5;
+		static constexpr int NumFaces = 5;
+		static constexpr int NumTriFaces = 4;
+		static constexpr int NumQuadFaces = 1;
 
-		static const int edges[NumEdges][2];
-		static const int quadFaces[NumQuadFaces][4];
-		static const int triFaces[NumTriFaces][3];
+		static constexpr int edges[NumEdges][2] = { { 1, 2 }, { 2, 3 }, { 3, 4 }, { 4, 1 }, { 0, 1 }, { 0, 2 }, { 0, 3 }, { 0, 4 } };
+		static constexpr int quadFaces[NumQuadFaces][4] = { { 1, 2, 3, 4 } };
+		static constexpr int triFaces[NumTriFaces][3] = { { 0, 1, 4 }, { 0, 2, 1 }, { 0, 3, 2 }, { 0, 4, 3 } };
 	};
 
 	template<typename IndexType>
@@ -481,15 +481,15 @@ namespace Vcl::Geometry
 	template<typename IndexType>
 	struct CellTraits<PrismaCell<IndexType>>
 	{
-		static const int NumEdges = 9;
-		static const int NumVertices = 6;
-		static const int NumFaces = 5;
-		static const int NumTriFaces = 2;
-		static const int NumQuadFaces = 3;
+		static constexpr int NumEdges = 9;
+		static constexpr int NumVertices = 6;
+		static constexpr int NumFaces = 5;
+		static constexpr int NumTriFaces = 2;
+		static constexpr int NumQuadFaces = 3;
 
-		static const int edges[NumEdges][2];
-		static const int quadFaces[NumQuadFaces][4];
-		static const int triFaces[NumTriFaces][3];
+		static constexpr int edges[NumEdges][2] = { { 0, 1 }, { 1, 2 }, { 2, 0 }, { 3, 4 }, { 4, 5 }, { 5, 3 }, { 0, 3 }, { 1, 4 }, { 2, 5 } };
+		static constexpr int quadFaces[NumQuadFaces][4] = { { 0, 3, 4, 1 }, { 0, 2, 5, 3 }, { 1, 4, 5, 2 } };
+		static constexpr int triFaces[NumTriFaces][3] = { { 0, 1, 2 }, { 5, 4, 3 } };
 	};
 
 	template<typename IndexType>
@@ -613,42 +613,15 @@ namespace Vcl::Geometry
 	template<typename IndexType>
 	struct CellTraits<HexahedralCell<IndexType>>
 	{
-		static const int NumEdges = 12;
-		static const int NumVertices = 8;
-		static const int NumFaces = 6;
-		static const int NumTriFaces = 0;
-		static const int NumQuadFaces = 6;
+		static constexpr int NumEdges = 12;
+		static constexpr int NumVertices = 8;
+		static constexpr int NumFaces = 6;
+		static constexpr int NumTriFaces = 0;
+		static constexpr int NumQuadFaces = 6;
 
-		static const int edges[NumEdges][2];
-		static const int quadFaces[NumQuadFaces][4];
-		static const int triFaces[1][3]; // NumTriFaces is 0, which would result in a linker error, so setting to a dummy 1
+		static constexpr int edges[NumEdges][2] = { { 0, 1 }, { 1, 2 }, { 2, 3 }, { 0, 3 }, { 4, 5 }, { 5, 6 }, { 6, 7 }, { 4, 7 }, { 0, 4 }, { 1, 5 }, { 2, 6 }, { 3, 7 } };
+		static constexpr int quadFaces[NumQuadFaces][4] = { { 0, 1, 5, 4 }, { 2, 3, 7, 6 }, { 1, 2, 6, 5 }, { 0, 4, 7, 3 }, { 0, 3, 2, 1 }, { 4, 5, 6, 7 } };
+		static constexpr int triFaces[1][3] = { { -1, -1, -1 } }; // NumTriFaces is 0, but an array cannot be empty, so it holds one dummy entry
 	};
 
-	template<typename IndexType>
-	const int CellTraits<TetrahedralCell<IndexType>>::edges[NumEdges][2] = { { 0, 1 }, { 0, 2 }, { 0, 3 }, { 1, 2 }, { 1, 3 }, { 2, 3 } };
-	template<typename IndexType>
-	const int CellTraits<TetrahedralCell<IndexType>>::quadFaces[1][4] = { { -1, -1, -1, -1 } };
-	template<typename IndexType>
-	const int CellTraits<TetrahedralCell<IndexType>>::triFaces[NumTriFaces][3] = { { 1, 2, 3 }, { 2, 0, 3 }, { 3, 0, 1 }, { 0, 2, 1 } };
-
-	template<typename IndexType>
-	const int CellTraits<PyramidralCell<IndexType>>::edges[NumEdges][2] = { { 1, 2 }, { 2, 3 }, { 3, 4 }, { 4, 1 }, { 0, 1 }, { 0, 2 }, { 0, 3 }, { 0, 4 } };
-	template<typename IndexType>
-	const int CellTraits<PyramidralCell<IndexType>>::quadFaces[NumQuadFaces][4] = { { 1, 2, 3, 4 } };
-	template<typename IndexType>
-	const int CellTraits<PyramidralCell<IndexType>>::triFaces[NumTriFaces][3] = { { 0, 1, 4 }, { 0, 2, 1 }, { 0, 3, 2 }, { 0, 4, 3 } };
-
-	template<typename IndexType>
-	const int CellTraits<PrismaCell<IndexType>>::edges[NumEdges][2] = { { 0, 1 }, { 1, 2 }, { 2, 0 }, { 3, 4 }, { 4, 5 }, { 5, 3 }, { 0, 3 }, { 1, 4 }, { 2, 5 } };
-	template<typename IndexType>
-	const int CellTraits<PrismaCell<IndexType>>::quadFaces[NumQuadFaces][4] = { { 0, 3, 4, 1 }, { 0, 2, 5, 3 }, { 1, 4, 5, 2 } };
-	template<typename IndexType>
-	const int CellTraits<PrismaCell<IndexType>>::triFaces[NumTriFaces][3] = { { 0, 1, 2 }, { 5, 4, 3 } };
-
-	template<typename IndexType>
-	const int CellTraits<HexahedralCell<IndexType>>::edges[NumEdges][2] = { { 0, 1 }, { 1, 2 }, { 2, 3 }, { 0, 3 }, { 4, 5 }, { 5, 6 }, { 6, 7 }, { 4, 7 }, { 0, 4 }, { 1, 5 }, { 2, 6 }, { 3, 7 } };
-	template<typename IndexType>
-	const int CellTraits<HexahedralCell<IndexType>>::quadFaces[NumQuadFaces][4] = { { 0, 1, 5, 4 }, { 2, 3, 7, 6 }, { 1, 2, 6, 5 }, { 0, 4, 7, 3 }, { 0, 3, 2, 1 }, { 4, 5, 6, 7 } };
-	template<typename IndexType>
-	const int CellTraits<HexahedralCell<IndexType>>::triFaces[1][3] = { { -1, -1, -1 } };
 }

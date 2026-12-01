@@ -34,7 +34,7 @@
 
 namespace Vcl::Core
 {
-	const int DynamicStride = -1;
+	inline constexpr int DynamicStride = -1;
 
 	/*!
 	 *	Compute the width of the vector given its internal type
@@ -42,7 +42,7 @@ namespace Vcl::Core
 	template<typename T1, typename T2>
 	struct VectorWidth
 	{
-		static const int value = sizeof(T1) / sizeof(T2);
+		static constexpr int value = sizeof(T1) / sizeof(T2);
 	};
 
 	/*!
@@ -52,9 +52,9 @@ namespace Vcl::Core
 	class InterleavedArray
 	{
 	public:
-		static const int Cols = COLS;
-		static const int Rows = ROWS;
-		static const int Stride = ((STRIDE == 0) || (STRIDE == 1)) ? 1 : STRIDE;
+		static constexpr int Cols = COLS;
+		static constexpr int Rows = ROWS;
+		static constexpr int Stride = ((STRIDE == 0) || (STRIDE == 1)) ? 1 : STRIDE;
 
 	public:
 		/*!

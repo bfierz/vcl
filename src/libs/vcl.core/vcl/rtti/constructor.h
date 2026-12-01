@@ -75,7 +75,7 @@ namespace Vcl::RTTI
 	template<typename T, typename... Params>
 	class Constructor : public ConstructorBase
 	{
-		static const int NumParams = sizeof...(Params);
+		static constexpr int NumParams = sizeof...(Params);
 
 	public:
 		Constructor(Parameter<Params>... desc)
@@ -134,7 +134,7 @@ namespace Vcl::RTTI
 	template<typename T>
 	class Constructor<T> : public ConstructorBase
 	{
-		static const int NumParams = 0;
+		static constexpr int NumParams = 0;
 
 	public:
 		Constructor()

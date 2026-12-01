@@ -98,10 +98,10 @@ namespace Vcl::Core::OpenCL
 
 	private: // Buffers
 		//! Warp size
-		static const unsigned int WarpSize = 32;
+		static constexpr unsigned int WarpSize = 32;
 
 		//! Work group size
-		static const unsigned int LocalSize = 128;
+		static constexpr unsigned int LocalSize = 128;
 
 		//! Maximum number of stored entries
 		size_t _maxElements = 0;

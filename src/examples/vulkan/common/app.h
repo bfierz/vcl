@@ -131,7 +131,7 @@ protected:
 	FrameContext* frame(int i) { return &_frames[i]; }
 
 	//! Number of frames in the swap-queue
-	static const int NumberOfFrames;
+	static constexpr int NumberOfFrames = 3;
 
 private:
 	bool initVulkan(const GlfwInstance& glfw, GLFWwindow* windowHandle);

@@ -58,7 +58,7 @@ namespace Vcl::Core::Simd
 		using Type = void;
 
 		//! Number of values in a register
-		static const int Width = 0;
+		static constexpr int Width = 0;
 	};
 
 	template<>
@@ -66,7 +66,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = float;
 		using Type = float;
-		static const int Width = 1;
+		static constexpr int Width = 1;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{
@@ -82,7 +82,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = int;
 		using Type = int;
-		static const int Width = 1;
+		static constexpr int Width = 1;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{
@@ -98,7 +98,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = bool;
 		using Type = bool;
-		static const int Width = 1;
+		static constexpr int Width = 1;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{
@@ -116,7 +116,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = float;
 		using Type = __m128;
-		static const int Width = 4;
+		static constexpr int Width = 4;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{
@@ -140,7 +140,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = int;
 		using Type = __m128i;
-		static const int Width = 4;
+		static constexpr int Width = 4;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{
@@ -164,7 +164,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = bool;
 		using Type = __m128;
-		static const int Width = 4;
+		static constexpr int Width = 4;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{
@@ -196,7 +196,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = float;
 		using Type = __m256;
-		static const int Width = 8;
+		static constexpr int Width = 8;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{
@@ -228,7 +228,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = int;
 		using Type = __m256i;
-		static const int Width = 8;
+		static constexpr int Width = 8;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{
@@ -260,7 +260,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = bool;
 		using Type = __m256;
-		static const int Width = 8;
+		static constexpr int Width = 8;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{
@@ -304,7 +304,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = float;
 		using Type = __m512;
-		static const int Width = 16;
+		static constexpr int Width = 16;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0)
 		{
@@ -344,7 +344,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = int;
 		using Type = __m512i;
-		static const int Width = 16;
+		static constexpr int Width = 16;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0)
 		{
@@ -384,7 +384,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = bool;
 		using Type = __mmask16;
-		static const int Width = 16;
+		static constexpr int Width = 16;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0)
 		{
@@ -445,7 +445,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = float;
 		using Type = float32x4_t;
-		static const int Width = 4;
+		static constexpr int Width = 4;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{
@@ -481,7 +481,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = int;
 		using Type = int32x4_t;
-		static const int Width = 4;
+		static constexpr int Width = 4;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{
@@ -517,7 +517,7 @@ namespace Vcl::Core::Simd
 	{
 		using Scalar = bool;
 		using Type = uint32x4_t;
-		static const int Width = 4;
+		static constexpr int Width = 4;
 
 		VCL_STRONG_INLINE static Type set(Scalar s0) noexcept
 		{

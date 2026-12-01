@@ -61,7 +61,7 @@ namespace Vcl::Components
 	template<>
 	struct ComponentTraits<SecondaryNameComponent>
 	{
-		static const bool IsUnique{ false };
+		static constexpr bool IsUnique{ false };
 	};
 }
 
