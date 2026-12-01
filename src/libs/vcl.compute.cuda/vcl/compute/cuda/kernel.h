@@ -136,8 +136,7 @@ namespace Vcl::Compute::Cuda
 			const Args&... args)
 		{
 			size_t param_size = 0;
-			size_t _[] = { addToParams(param_size, args)... };
-			(void)_;
+			(addToParams(param_size, args), ...);
 
 			void* config[] = {
 				CU_LAUNCH_PARAM_BUFFER_POINTER, _paramMemory.get(),

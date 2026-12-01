@@ -685,17 +685,11 @@ namespace Vcl::Core::Simd
 			setImpl(tag, i + 1, vals...);
 		}
 
-		template<int W>
-		VCL_STRONG_INLINE void setImpl(SimdWidthTag<W>, int i, const RegType& v0) noexcept
-		{
-			_data[i] = SimdRegister<Scalar, Type>::set(v0);
-		}
-
 		template<int W, typename... T>
-		VCL_STRONG_INLINE void setImpl(SimdWidthTag<W> tag, int i, const RegType& v0, T... vals) noexcept
+		VCL_STRONG_INLINE void setImpl(SimdWidthTag<W>, int i, const RegType& v0, T... vals) noexcept
 		{
 			_data[i] = SimdRegister<Scalar, Type>::set(v0);
-			setImpl(tag, i + 1, vals...);
+			((_data[++i] = SimdRegister<Scalar, Type>::set(static_cast<const RegType&>(vals))), ...);
 		}
 	};
 

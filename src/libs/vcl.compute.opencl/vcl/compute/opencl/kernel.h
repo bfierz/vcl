@@ -31,6 +31,7 @@
 // C++ standard library
 #include <array>
 #include <string>
+#include <utility>
 
 // VCL
 #include <vcl/compute/opencl/commandqueue.h>
@@ -75,7 +76,7 @@ namespace Vcl::Compute::OpenCL
 			std::array<size_t, 3> localDim,
 			const Args&... args)
 		{
-			pushArgs<0>(args...);
+			pushArgs(std::index_sequence_for<Args...>{}, args...);
 
 			run(queue, dim, globalDim, localDim);
 		}
@@ -83,16 +84,14 @@ namespace Vcl::Compute::OpenCL
 		void run(CommandQueue& queue, int dim, std::array<size_t, 3> globalDim, std::array<size_t, 3> localDim);
 
 	private:
-		template<int I, typename Arg, typename... Args>
-		void pushArgs(const Arg& arg, const Args&... args)
+		template<size_t... Is, typename... Args>
+		void pushArgs(std::index_sequence<Is...>, const Args&... args)
 		{
-			VCL_CL_SAFE_CALL(clSetKernelArg(_func, I, KernelArg<Arg>::size(arg), KernelArg<Arg>::ptr(arg)));
-
-			pushArgs<I + 1>(args...);
+			(pushArg<Is>(args), ...);
 		}
 
-		template<int I, typename Arg>
-		void pushArgs(const Arg& arg)
+		template<size_t I, typename Arg>
+		void pushArg(const Arg& arg)
 		{
 			VCL_CL_SAFE_CALL(clSetKernelArg(_func, I, KernelArg<Arg>::size(arg), KernelArg<Arg>::ptr(arg)));
 		}
