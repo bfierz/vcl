@@ -29,6 +29,7 @@
 // C++ Standard Library
 #include <filesystem>
 #include <iostream>
+#include <iterator>
 #include <vector>
 
 VCL_BEGIN_EXTERNAL_HEADERS
@@ -70,7 +71,7 @@ namespace Vcl::Tools::Cui
 
 		DWORD flags = FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS | FORMAT_MESSAGE_MAX_WIDTH_MASK;
 
-		FormatMessage(flags, nullptr, errorCode, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), errorMessage, sizeof(errorMessage) / sizeof(TCHAR), nullptr);
+		FormatMessage(flags, nullptr, errorCode, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), errorMessage, static_cast<DWORD>(std::size(errorMessage)), nullptr);
 
 #ifdef _UNICODE
 		std::wcerr << L"Error : " << errorDesc << std::endl;

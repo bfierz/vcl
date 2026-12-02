@@ -74,7 +74,7 @@ protected:
 	void resetCommandList();
 
 	//! Number of frames in the swap-queue
-	static const int NumberOfFrames;
+	static constexpr int NumberOfFrames = 3;
 
 private:
 	bool initD3d12(HWND hWnd, const Vcl::Graphics::Runtime::BindlessLayoutDescription& layout);

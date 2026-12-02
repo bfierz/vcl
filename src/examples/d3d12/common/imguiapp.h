@@ -36,7 +36,7 @@ class ImGuiApplication : public Application
 {
 public:
 	ImGuiApplication(LPCSTR title);
-	~ImGuiApplication();
+	~ImGuiApplication() override;
 
 protected:
 	ID3D12DescriptorHeap* imGuiDescriptorHeap() const { return _imguiDescrHeap.Get(); }

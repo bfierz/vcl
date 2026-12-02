@@ -59,7 +59,7 @@ namespace Vcl::Graphics::D3D12
 	{
 		VCL_DIRECT3D_SAFE_CALL(device->CreateFence(_value, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&_d3d12Fence)));
 #ifdef _WIN32
-		_event = ::CreateEvent(NULL, FALSE, FALSE, NULL);
+		_event = ::CreateEvent(nullptr, FALSE, FALSE, nullptr);
 #else
 		_eventFd = eventfd(0, EFD_CLOEXEC);
 		if (_eventFd == 0)

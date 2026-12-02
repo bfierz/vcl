@@ -63,8 +63,8 @@ struct VkWin32SurfaceCreateInfoKHR
 	HWND hwnd;
 };
 
-typedef VkResult(APIENTRY* PFN_vkCreateWin32SurfaceKHR)(VkInstance, const VkWin32SurfaceCreateInfoKHR*, const VkAllocationCallbacks*, VkSurfaceKHR*);
-typedef VkBool32(APIENTRY* PFN_vkGetPhysicalDeviceWin32PresentationSupportKHR)(VkPhysicalDevice, uint32_t);
+using PFN_vkCreateWin32SurfaceKHR = VkResult(APIENTRY*)(VkInstance, const VkWin32SurfaceCreateInfoKHR*, const VkAllocationCallbacks*, VkSurfaceKHR*);
+using PFN_vkGetPhysicalDeviceWin32PresentationSupportKHR = VkBool32(APIENTRY*)(VkPhysicalDevice, uint32_t);
 
 static VkResult vkWin32CreateWindowSurface(
 	VkInstance instance,
@@ -87,7 +87,7 @@ static VkResult vkWin32CreateWindowSurface(
 
 	memset(&sci, 0, sizeof(sci));
 	sci.sType = VK_STRUCTURE_TYPE_WIN32_SURFACE_CREATE_INFO_KHR;
-	sci.hinstance = GetModuleHandle(NULL);
+	sci.hinstance = GetModuleHandle(nullptr);
 	sci.hwnd = window;
 
 	err = vkCreateWin32SurfaceKHR(instance, &sci, allocator, surface);
@@ -120,7 +120,7 @@ public:
 #ifdef VCL_ABI_WINAPI
 		WNDCLASS wc = { 0 };
 		wc.lpfnWndProc = WndProc;
-		wc.hInstance = GetModuleHandle(NULL);
+		wc.hInstance = GetModuleHandle(nullptr);
 		wc.hbrBackground = (HBRUSH)(COLOR_BACKGROUND);
 		wc.lpszClassName = "VulkanContextWindowClass";
 		wc.style = CS_OWNDC;
