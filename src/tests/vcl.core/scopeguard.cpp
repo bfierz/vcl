@@ -72,3 +72,31 @@ TEST(ScopeGuardTest, ScopeGuardSuccess)
 
 	EXPECT_TRUE(guard_triggered) << "Success guard triggered.";
 }
+
+namespace
+{
+	// Runs a success guard in its destructor, which may itself run during stack unwinding
+	struct SuccessGuardInDestructor
+	{
+		bool& triggered;
+		~SuccessGuardInDestructor()
+		{
+			VCL_SCOPE_SUCCESS { triggered = true; };
+		}
+	};
+}
+
+TEST(ScopeGuardTest, ScopeGuardSuccessDuringUnwinding)
+{
+	bool guard_triggered = false;
+
+	try
+	{
+		SuccessGuardInDestructor guard{ guard_triggered };
+		throw std::exception{};
+	} catch (...)
+	{
+	}
+
+	EXPECT_TRUE(guard_triggered) << "Success guard triggered in a destructor run by stack unwinding.";
+}
