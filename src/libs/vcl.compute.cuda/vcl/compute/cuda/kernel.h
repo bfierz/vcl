@@ -31,6 +31,7 @@
 // C++ standard library
 #include <array>
 #include <string>
+#include <type_traits>
 
 // CUDA
 #include <vector_types.h>
@@ -78,7 +79,7 @@ namespace Vcl::Compute::Cuda
 	struct KernelArg<ref_ptr<U>>
 	{
 		KernelArg(const ref_ptr<U>& arg)
-		: Arg(static_cast<const Compute::Cuda::Buffer*>(arg.get())->devicePtr()) { static_assert(std::is_base_of<Compute::Buffer, std::decay<U>::type>::value, "Type is derived from Buffer."); }
+		: Arg(static_cast<const Compute::Cuda::Buffer*>(arg.get())->devicePtr()) { static_assert(std::is_base_of_v<Compute::Buffer, std::decay_t<U>>, "Type is derived from Buffer."); }
 
 		static size_t alignment() { return alignof(CUdeviceptr); }
 		static size_t size() { return sizeof(CUdeviceptr); }
@@ -112,7 +113,7 @@ namespace Vcl::Compute::Cuda
 
 	public:
 		Kernel(const std::string& name, CUfunction func);
-		virtual ~Kernel() = default;
+		~Kernel() override = default;
 
 	public: // Attributes
 		int nrMaxThreadsPerBlock() const { return _nrMaxThreadsPerBlock; }
@@ -153,7 +154,7 @@ namespace Vcl::Compute::Cuda
 		template<typename T>
 		size_t addToParams(size_t& param_size, T&& arg)
 		{
-			KernelArg<typename std::decay<T>::type> a{ arg };
+			KernelArg<std::decay_t<T>> a{ arg };
 
 			param_size = ALIGN_UP(param_size, a.alignment());
 			memcpy(_paramMemory.get() + param_size, a.ptr(), a.size());

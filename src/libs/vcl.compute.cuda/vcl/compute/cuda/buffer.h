@@ -41,7 +41,7 @@ namespace Vcl::Compute::Cuda
 	{
 	public:
 		Buffer(Context* owner, BufferAccess hostAccess, size_t size);
-		virtual ~Buffer();
+		~Buffer() override;
 
 	public:
 		void resize(size_t new_size);

@@ -52,7 +52,7 @@ namespace Vcl::Compute::Cuda
 		Module& operator=(const Module&) = delete;
 
 		//! Destructor
-		virtual ~Module();
+		~Module() override;
 
 	public:
 		[[nodiscard]] static Core::owner_ptr<Module> loadFromBinary(Context* ctx, const int8_t* data, size_t size);
@@ -62,7 +62,7 @@ namespace Vcl::Compute::Cuda
 
 	public:
 		//! Access a kernel object through its name
-		virtual ref_ptr<Compute::Kernel> kernel(const std::string& name) override;
+		ref_ptr<Compute::Kernel> kernel(const std::string& name) override;
 
 	private:
 		//! CUDA handle to a program module

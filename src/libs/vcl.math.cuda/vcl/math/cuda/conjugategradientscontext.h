@@ -50,39 +50,39 @@ namespace Vcl::Mathematics::Solver::Cuda
 	{
 	public:
 		ConjugateGradientsContext(ref_ptr<Compute::Context> ctx, ref_ptr<Compute::CommandQueue> queue, int size);
-		virtual ~ConjugateGradientsContext();
+		~ConjugateGradientsContext() override;
 
 	public:
-		virtual int size() const override;
+		int size() const override;
 
 	public:
 		virtual void setX(ref_ptr<Compute::Buffer> x);
 
 	public:
 		// d = r = b - A*x
-		virtual void computeInitialResidual() = 0;
+		void computeInitialResidual() override = 0;
 
 		// q = A*d
-		virtual void computeQ() = 0;
+		void computeQ() override = 0;
 
 		// d_r = dot(r, r)
 		// d_g = dot(d, q)
 		// d_b = dot(r, q)
 		// d_a = dot(q, q)
-		virtual void reduceVectors() override;
+		void reduceVectors() override;
 
 		// alpha = d_r / d_g;
 		// beta = (d_r - 2.0f * alpha * d_b + alpha * alpha * d_a) / d_r;
 		// x = x + alpha * d
 		// r = r - alpha * q
 		// d = r + beta * d
-		virtual void updateVectors() override;
+		void updateVectors() override;
 
 		// abs(beta * d_r);
-		virtual double computeError() override;
+		double computeError() override;
 
 		//! Called after the last iteration. Returns d_r
-		virtual void finish(double* residual = nullptr) override;
+		void finish(double* residual = nullptr) override;
 
 	protected:
 		ref_ptr<Compute::Context> context() { return _ownerCtx; }

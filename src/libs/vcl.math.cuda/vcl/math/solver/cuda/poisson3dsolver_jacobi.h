@@ -52,7 +52,7 @@ namespace Vcl::Mathematics::Solver::Cuda
 			ref_ptr<Compute::Context> ctx,
 			ref_ptr<Compute::CommandQueue> queue,
 			const Eigen::Vector3ui& dim);
-		~Poisson3DJacobiCtx();
+		~Poisson3DJacobiCtx() override;
 
 		void setData(map_t unknowns, const_map_t rhs);
 		void setData(ref_ptr<Compute::Cuda::Buffer> unknowns, ref_ptr<Compute::Cuda::Buffer> rhs);

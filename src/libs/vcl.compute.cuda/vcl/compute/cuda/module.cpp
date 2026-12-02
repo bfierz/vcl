@@ -36,7 +36,7 @@ namespace Vcl::Compute::Cuda
 		VclRequire(ctx->isCurrent(), "Current context is set.");
 
 		// Load the module
-		CUmodule mod = 0;
+		CUmodule mod = nullptr;
 		VCL_CU_SAFE_CALL(cuModuleLoadData(&mod, data));
 
 		return Core::make_owner<Module>(mod);

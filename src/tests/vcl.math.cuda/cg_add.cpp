@@ -53,7 +53,7 @@ public:
 		_devX = Vcl::static_pointer_cast<Vcl::Compute::Cuda::Buffer>(_ownerCtx->createBuffer(Vcl::Compute::BufferAccess::None, size * sizeof(float)));
 	}
 
-	virtual ~CgContextUpdateMock()
+	~CgContextUpdateMock() override
 	{
 		_ownerCtx->release(_devX);
 	}
