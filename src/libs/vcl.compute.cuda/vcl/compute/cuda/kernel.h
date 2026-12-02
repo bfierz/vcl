@@ -30,6 +30,7 @@
 
 // C++ standard library
 #include <array>
+#include <cstring>
 #include <string>
 #include <type_traits>
 
@@ -157,7 +158,7 @@ namespace Vcl::Compute::Cuda
 			KernelArg<std::decay_t<T>> a{ arg };
 
 			param_size = ALIGN_UP(param_size, a.alignment());
-			memcpy(_paramMemory.get() + param_size, a.ptr(), a.size());
+			std::memcpy(_paramMemory.get() + param_size, a.ptr(), a.size());
 			param_size += a.size();
 
 			return param_size;
