@@ -39,15 +39,15 @@ namespace Vcl::Compute::OpenCL
 	, _capMinor(0)
 	{
 		cl_platform_id platform_id;
-		VCL_CL_SAFE_CALL(clGetDeviceInfo(dev, CL_DEVICE_PLATFORM, sizeof(platform_id), &platform_id, 0));
+		VCL_CL_SAFE_CALL(clGetDeviceInfo(dev, CL_DEVICE_PLATFORM, sizeof(platform_id), &platform_id, nullptr));
 
 		// Read the device name
 		std::vector<char> buffer(1024, 0);
-		VCL_CL_SAFE_CALL(clGetDeviceInfo(dev, CL_DEVICE_NAME, buffer.size(), buffer.data(), 0));
+		VCL_CL_SAFE_CALL(clGetDeviceInfo(dev, CL_DEVICE_NAME, buffer.size(), buffer.data(), nullptr));
 		_name = buffer.data();
 
 		// Read the compute capability
-		VCL_CL_SAFE_CALL(clGetPlatformInfo(platform_id, CL_PLATFORM_VERSION, buffer.size(), buffer.data(), 0));
+		VCL_CL_SAFE_CALL(clGetPlatformInfo(platform_id, CL_PLATFORM_VERSION, buffer.size(), buffer.data(), nullptr));
 		std::string version = buffer.data();
 		auto start = version.find(" ");
 		auto delim = version.find(".");
@@ -58,7 +58,7 @@ namespace Vcl::Compute::OpenCL
 		}
 
 		// Read the number of compute units
-		VCL_CL_SAFE_CALL(clGetDeviceInfo(dev, CL_DEVICE_MAX_COMPUTE_UNITS, sizeof(_nrComputeUnits), &_nrComputeUnits, 0));
+		VCL_CL_SAFE_CALL(clGetDeviceInfo(dev, CL_DEVICE_MAX_COMPUTE_UNITS, sizeof(_nrComputeUnits), &_nrComputeUnits, nullptr));
 
 		//cl_device_type dev_type;
 		//cl_device_fp_config fp_config;

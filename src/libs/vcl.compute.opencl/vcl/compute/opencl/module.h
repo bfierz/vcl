@@ -52,7 +52,7 @@ namespace Vcl::Compute::OpenCL
 		Module& operator=(const Module&) = delete;
 
 		//! Destructor
-		virtual ~Module();
+		~Module() override;
 
 	public:
 		[[nodiscard]] static Core::owner_ptr<Module> loadFromSource(Context* ctx, const int8_t* source, size_t size);
@@ -62,7 +62,7 @@ namespace Vcl::Compute::OpenCL
 
 	public:
 		//! Access a kernel object through its name
-		virtual Core::ref_ptr<Compute::Kernel> kernel(const std::string& name) override;
+		Core::ref_ptr<Compute::Kernel> kernel(const std::string& name) override;
 
 	private:
 		//! OpenCL handle to a program module

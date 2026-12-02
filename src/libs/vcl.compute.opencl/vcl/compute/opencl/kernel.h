@@ -65,7 +65,7 @@ namespace Vcl::Compute::OpenCL
 	{
 	public:
 		Kernel(const std::string& name, cl_kernel func);
-		virtual ~Kernel() = default;
+		~Kernel() override = default;
 
 	public:
 		template<typename... Args>

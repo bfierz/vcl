@@ -43,7 +43,7 @@ namespace Vcl::Compute::OpenCL
 		Context(const Device&);
 
 		//! Destructor
-		virtual ~Context();
+		~Context() override;
 
 		//! Convert to OpenCL device ID
 		inline operator cl_context() const
@@ -52,9 +52,9 @@ namespace Vcl::Compute::OpenCL
 		}
 
 	public: // Resource allocation
-		virtual ref_ptr<Compute::Module> createModuleFromSource(const int8_t* source, size_t size) override;
-		virtual ref_ptr<Compute::Buffer> createBuffer(BufferAccess access, size_t size) override;
-		virtual ref_ptr<Compute::CommandQueue> createCommandQueue() override;
+		ref_ptr<Compute::Module> createModuleFromSource(const int8_t* source, size_t size) override;
+		ref_ptr<Compute::Buffer> createBuffer(BufferAccess access, size_t size) override;
+		ref_ptr<Compute::CommandQueue> createCommandQueue() override;
 
 	public:
 		const Device& device() const { return _dev; }
