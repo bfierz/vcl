@@ -120,7 +120,7 @@ namespace Vcl::Graphics::Runtime::Vulkan
 	{                                                                                                                                                                    \
 	public:                                                                                                                                                              \
 		name(Vcl::Graphics::Vulkan::Context* context, const description& desc, const TextureResource* init_data = nullptr, VkCommandBuffer cmd_buffer = VK_NULL_HANDLE); \
-		std::unique_ptr<Runtime::Texture> clone() const override;                                                                                                        \
+		[[nodiscard]] std::unique_ptr<Runtime::Texture> clone() const override;                                                                                          \
 	}
 
 	VCL_VULKAN_DECLARE_TEXTURE(Texture1D, Texture1DDescription);

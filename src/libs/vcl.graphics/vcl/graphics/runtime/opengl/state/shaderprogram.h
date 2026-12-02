@@ -450,9 +450,9 @@ namespace Vcl::Graphics::Runtime::OpenGL
 
 	/// Create a new shader program from a OpenGL shader objects
 	/// @returns The compiled shader progam, or the error-string in case of failure
-	nonstd::expected<std::unique_ptr<ShaderProgram>, std::string> makeShaderProgram(const ShaderProgramDescription& desc);
+	[[nodiscard]] nonstd::expected<std::unique_ptr<ShaderProgram>, std::string> makeShaderProgram(const ShaderProgramDescription& desc);
 
-	inline std::unique_ptr<Runtime::OpenGL::ShaderProgram> createComputeKernel(const char* source, std::initializer_list<const char*> headers = {})
+	[[nodiscard]] inline std::unique_ptr<Runtime::OpenGL::ShaderProgram> createComputeKernel(const char* source, std::initializer_list<const char*> headers = {})
 	{
 		using namespace Vcl::Graphics::Runtime;
 

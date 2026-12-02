@@ -24,6 +24,9 @@
  */
 #include <vcl/graphics/vulkan/descriptorheap.h>
 
+// C++ standard library
+#include <iterator>
+
 // VCL
 #include <vcl/core/contract.h>
 #include <vcl/graphics/runtime/vulkan/state/sampler.h>
@@ -46,7 +49,7 @@ namespace Vcl::Graphics::Vulkan
 			VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE,
 			VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,
 		};
-		constexpr uint32_t NrResourceHeapTypes = sizeof(ResourceHeapTypes) / sizeof(VkDescriptorType);
+		constexpr uint32_t NrResourceHeapTypes = static_cast<uint32_t>(std::size(ResourceHeapTypes));
 
 		VkDescriptorType toVulkan(ResourceViewType type)
 		{

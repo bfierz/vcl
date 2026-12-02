@@ -73,7 +73,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 		Texture1D(Graphics::D3D12::Device* device, const Texture1DDescription& desc, const TextureResource* init_data = nullptr, ID3D12GraphicsCommandList* cmd_queue = nullptr);
 		Texture1D(const Texture1D&);
 
-		std::unique_ptr<Runtime::Texture> clone() const override;
+		[[nodiscard]] std::unique_ptr<Runtime::Texture> clone() const override;
 	};
 
 	class Texture1DArray final : public Texture
@@ -82,7 +82,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 		Texture1DArray(Graphics::D3D12::Device* device, const Texture1DDescription& desc, const TextureResource* init_data = nullptr, ID3D12GraphicsCommandList* cmd_queue = nullptr);
 		Texture1DArray(const Texture1DArray&);
 
-		std::unique_ptr<Runtime::Texture> clone() const override;
+		[[nodiscard]] std::unique_ptr<Runtime::Texture> clone() const override;
 	};
 
 	class Texture2D final : public Texture
@@ -91,7 +91,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 		Texture2D(Graphics::D3D12::Device* device, const Texture2DDescription& desc, const TextureResource* init_data = nullptr, ID3D12GraphicsCommandList* cmd_queue = nullptr);
 		Texture2D(const Texture2D&);
 
-		std::unique_ptr<Runtime::Texture> clone() const override;
+		[[nodiscard]] std::unique_ptr<Runtime::Texture> clone() const override;
 	};
 
 	class Texture2DArray final : public Texture
@@ -100,7 +100,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 		Texture2DArray(Graphics::D3D12::Device* device, const Texture2DDescription& desc, const TextureResource* init_data = nullptr, ID3D12GraphicsCommandList* cmd_queue = nullptr);
 		Texture2DArray(const Texture2DArray&);
 
-		std::unique_ptr<Runtime::Texture> clone() const override;
+		[[nodiscard]] std::unique_ptr<Runtime::Texture> clone() const override;
 	};
 
 	class Texture3D final : public Texture
@@ -109,7 +109,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 		Texture3D(Graphics::D3D12::Device* device, const Texture3DDescription& desc, const TextureResource* init_data = nullptr, ID3D12GraphicsCommandList* cmd_queue = nullptr);
 		Texture3D(const Texture3D&);
 
-		std::unique_ptr<Runtime::Texture> clone() const override;
+		[[nodiscard]] std::unique_ptr<Runtime::Texture> clone() const override;
 	};
 
 	class TextureCube final : public Texture
@@ -118,7 +118,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 		TextureCube(Graphics::D3D12::Device* device, const TextureCubeDescription& desc, const TextureResource* init_data = nullptr, ID3D12GraphicsCommandList* cmd_queue = nullptr);
 		TextureCube(const TextureCube&);
 
-		std::unique_ptr<Runtime::Texture> clone() const override;
+		[[nodiscard]] std::unique_ptr<Runtime::Texture> clone() const override;
 	};
 
 	class TextureCubeArray final : public Texture
@@ -127,6 +127,6 @@ namespace Vcl::Graphics::Runtime::D3D12
 		TextureCubeArray(Graphics::D3D12::Device* device, const TextureCubeDescription& desc, const TextureResource* init_data = nullptr, ID3D12GraphicsCommandList* cmd_queue = nullptr);
 		TextureCubeArray(const TextureCubeArray&);
 
-		std::unique_ptr<Runtime::Texture> clone() const override;
+		[[nodiscard]] std::unique_ptr<Runtime::Texture> clone() const override;
 	};
 }

@@ -35,7 +35,7 @@
 
 namespace Vcl::Util::Details
 {
-	inline std::unique_ptr<std::mt19937> make_twister(unsigned int seed)
+	[[nodiscard]] inline std::unique_ptr<std::mt19937> make_twister(unsigned int seed)
 	{
 		auto twister = std::make_unique<std::mt19937>();
 		twister->seed(seed);
@@ -43,7 +43,7 @@ namespace Vcl::Util::Details
 	}
 
 	// clang-format off
-	constexpr std::array<float, 32> ACoeffs =
+	inline constexpr std::array<float, 32> ACoeffs =
 	{
 		 0.000334f,-0.001528f, 0.000410f, 0.003545f,-0.000938f,-0.008233f, 0.002172f, 0.019120f,
 		-0.005040f,-0.044412f, 0.011655f, 0.103311f,-0.025936f,-0.243780f, 0.033979f, 0.655340f,
@@ -51,7 +51,7 @@ namespace Vcl::Util::Details
 		 0.019120f, 0.002172f,-0.008233f,-0.000938f, 0.003546f, 0.000410f,-0.001528f, 0.000334f
 	};
 	// clang-format on
-	constexpr std::array<float, 4> PCoeffs = { 0.25f, 0.75f, 0.75f, 0.25f };
+	inline constexpr std::array<float, 4> PCoeffs = { 0.25f, 0.75f, 0.75f, 0.25f };
 
 	//! Evaluate quadratic B-spline basis functions
 	inline void evaluateQuadraticSplineBasisImpl(float t, std::array<float, 3>& w) noexcept

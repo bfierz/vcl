@@ -310,7 +310,7 @@ namespace Vcl
 		};
 
 		template<typename T, typename... Args>
-		owner_ptr<T> make_owner(Args&&... args)
+		[[nodiscard]] owner_ptr<T> make_owner(Args&&... args)
 		{
 			return owner_ptr<T>(new T(std::forward<Args>(args)...));
 		}

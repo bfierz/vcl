@@ -51,7 +51,7 @@ protected:
 	virtual void renderFrame() {}
 
 	//! Number of frames in the swap-queue
-	static const int NumberOfFrames;
+	static constexpr int NumberOfFrames = 3;
 
 private:
 	//! Handle to the GLFW window

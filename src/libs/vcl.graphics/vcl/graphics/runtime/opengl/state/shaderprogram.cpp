@@ -25,6 +25,7 @@
 #include <vcl/graphics/runtime/opengl/state/shaderprogram.h>
 
 // C++ standard library
+#include <iterator>
 #include <vector>
 
 VCL_BEGIN_EXTERNAL_HEADERS
@@ -67,7 +68,7 @@ namespace Vcl::Graphics::Runtime::OpenGL
 			std::vector<char> name(32);
 
 			const GLenum properties[] = { GL_LOCATION, GL_TYPE, GL_NAME_LENGTH };
-			const size_t num_properties = sizeof(properties) / sizeof(GLenum);
+			const size_t num_properties = std::size(properties);
 			for (int u = 0; u < nr_active_attributes; ++u)
 			{
 				GLint values[num_properties];
@@ -100,7 +101,7 @@ namespace Vcl::Graphics::Runtime::OpenGL
 			std::vector<char> name(32);
 
 			const GLenum properties[] = { GL_LOCATION, GL_TYPE, GL_NAME_LENGTH };
-			const size_t num_properties = sizeof(properties) / sizeof(GLenum);
+			const size_t num_properties = std::size(properties);
 			for (int u = 0; u < nr_active_outputs; ++u)
 			{
 				GLint values[num_properties];
@@ -133,7 +134,7 @@ namespace Vcl::Graphics::Runtime::OpenGL
 			std::vector<char> name(32);
 
 			const GLenum properties[] = { GL_BLOCK_INDEX, GL_TYPE, GL_NAME_LENGTH, GL_LOCATION, GL_ARRAY_SIZE };
-			const size_t num_properties = sizeof(properties) / sizeof(GLenum);
+			const size_t num_properties = std::size(properties);
 			for (int u = 0; u < nr_active_uniforms; ++u)
 			{
 				GLint values[num_properties];
@@ -179,7 +180,7 @@ namespace Vcl::Graphics::Runtime::OpenGL
 			std::vector<char> name(32);
 
 			const GLenum properties[] = { GL_NAME_LENGTH };
-			const size_t num_properties = sizeof(properties) / sizeof(GLenum);
+			const size_t num_properties = std::size(properties);
 			for (int u = 0; u < nr_active_uniforms; ++u)
 			{
 				GLint values[num_properties];
@@ -219,7 +220,7 @@ namespace Vcl::Graphics::Runtime::OpenGL
 			std::vector<char> name(32);
 
 			const GLenum properties[] = { GL_NAME_LENGTH, GL_BUFFER_BINDING };
-			const size_t num_properties = sizeof(properties) / sizeof(GLenum);
+			const size_t num_properties = std::size(properties);
 			for (int u = 0; u < nr_active_uniforms; ++u)
 			{
 				GLint values[num_properties];

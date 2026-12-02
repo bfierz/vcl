@@ -25,6 +25,7 @@
 #include <vcl/graphics/runtime/vulkan/state/pipelinestate.h>
 
 // C++ standard library
+#include <iterator>
 #include <vector>
 
 // VCL
@@ -83,7 +84,7 @@ namespace Vcl::Graphics::Runtime::Vulkan
 			};
 			VkPipelineDynamicStateCreateInfo dynamic_state = {};
 			dynamic_state.sType = VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO;
-			dynamic_state.dynamicStateCount = static_cast<uint32_t>(sizeof(dynamic_states) / sizeof(VkDynamicState));
+			dynamic_state.dynamicStateCount = static_cast<uint32_t>(std::size(dynamic_states));
 			dynamic_state.pDynamicStates = dynamic_states;
 
 			// Render-target formats used with dynamic rendering

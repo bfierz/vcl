@@ -25,6 +25,7 @@
 
 // C++ standard library
 #include <cstddef>
+#include <iterator>
 
 // clang-format off
 float liver_766_points[] = {
@@ -287,7 +288,7 @@ float liver_766_points[] = {
 	20.5374f, 10.5735f, 16.4047f,
 	20.8421f, 12.501f, 17.6582f,
 };
-std::size_t num_liver_766_points = sizeof(liver_766_points) / sizeof(float);
+std::size_t num_liver_766_points = std::size(liver_766_points);
 
 int liver_766_faces[] = {
 	202, 201, 194,
@@ -707,5 +708,5 @@ int liver_766_faces[] = {
 	91, 105, 73,
 	118, 133, 131,
 };
-std::size_t num_liver_766_faces = sizeof(liver_766_faces) / sizeof(int);
+std::size_t num_liver_766_faces = std::size(liver_766_faces);
 // clang-format on

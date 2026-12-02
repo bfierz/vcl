@@ -75,7 +75,7 @@ namespace Vcl::RTTI
 	template<typename T, typename... Params>
 	class Constructor : public ConstructorBase
 	{
-		static const int NumParams = sizeof...(Params);
+		static constexpr int NumParams = sizeof...(Params);
 
 	public:
 		Constructor(Parameter<Params>... desc)
@@ -92,17 +92,20 @@ namespace Vcl::RTTI
 
 		bool hasParam(const std::string_view name) const override
 		{
-			return hasParamImpl(_parameters, name);
+			return std::apply([name](const auto&... params) { return ((params.data().name() == name) || ...); }, _parameters);
 		}
 
 		const ParameterBase& param(int idx) const override
 		{
-			return getParamImpl(_parameters, idx);
+			VclRequire(0 <= idx && idx < NumParams, "Parameter index is in range.");
+
+			const auto params = std::apply([](const auto&... p) { return std::array<const ParameterBase*, NumParams>{ &p... }; }, _parameters);
+			return *params[idx];
 		}
 
 		const std::type_info* paramType(int idx) const override
 		{
-			return getParamImpl(_parameters, idx).type();
+			return param(idx).type();
 		}
 
 	protected:
@@ -124,40 +127,6 @@ namespace Vcl::RTTI
 			return extract<P>::get(params.begin()[I]);
 		}
 
-		template<typename... Ts>
-		const ParameterBase& getParamImpl(const std::tuple<Ts...>& tuple, int idx) const
-		{
-			if (idx == 0)
-				return std::get<0>(tuple);
-			else
-				return getParamImpl(tail(tuple), idx - 1);
-		}
-
-		template<typename P>
-		const ParameterBase& getParamImpl(const std::tuple<P>& tuple, int idx) const
-		{
-			VclRequire(idx == 0, "Tuple with one element has index 0.");
-
-			VCL_UNREFERENCED_PARAMETER(idx);
-
-			return std::get<0>(tuple);
-		}
-
-		template<typename... Ts>
-		bool hasParamImpl(const std::tuple<Ts...>& tuple, const std::string_view& name) const
-		{
-			if (head(_parameters).data().name() == name)
-				return true;
-			else
-				return hasParamImpl(tail(tuple), name);
-		}
-
-		template<typename P>
-		bool hasParamImpl(const std::tuple<P>& tuple, const std::string_view& name) const
-		{
-			return std::get<0>(tuple).data().name() == name;
-		}
-
 	private:
 		std::tuple<Parameter<Params>...> _parameters;
 	};
@@ -165,7 +134,7 @@ namespace Vcl::RTTI
 	template<typename T>
 	class Constructor<T> : public ConstructorBase
 	{
-		static const int NumParams = 0;
+		static constexpr int NumParams = 0;
 
 	public:
 		Constructor()

@@ -62,9 +62,9 @@ namespace Vcl::Graphics::Runtime::OpenGL
 
 	/// Create a new shader from a source string
 	/// @returns The compiled shader, or the error-string in case of failure
-	nonstd::expected<Shader, std::string> makeShader(ShaderType type, int tag, const char* source, std::initializer_list<const char*> headers = {});
+	[[nodiscard]] nonstd::expected<Shader, std::string> makeShader(ShaderType type, int tag, const char* source, std::initializer_list<const char*> headers = {});
 
 	/// Create a new shader from a SPIR-V binary
 	/// @returns The compiled shader, or the error-string in case of failure
-	nonstd::expected<Shader, std::string> makeShader(ShaderType type, int tag, stdext::span<const uint8_t> binary_data, stdext::span<const unsigned int> spec_indices = {}, stdext::span<const unsigned int> spec_values = {});
+	[[nodiscard]] nonstd::expected<Shader, std::string> makeShader(ShaderType type, int tag, stdext::span<const uint8_t> binary_data, stdext::span<const unsigned int> spec_indices = {}, stdext::span<const unsigned int> spec_values = {});
 }

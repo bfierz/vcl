@@ -192,7 +192,8 @@ TEST_F(VulkanBackbufferTest, Create)
 		// We pass the signal semaphore from the submit info
 		// to ensure that the image is not rendered until
 		// all commands have been submitted
-		surface->swapChain()->queuePresent(queue, curr_buf, VK_NULL_HANDLE);
+		// The test does not resize the window, so the result is not checked
+		static_cast<void>(surface->swapChain()->queuePresent(queue, curr_buf, VK_NULL_HANDLE));
 	}
 #endif
 }

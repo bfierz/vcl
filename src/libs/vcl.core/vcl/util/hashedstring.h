@@ -39,10 +39,10 @@ namespace Vcl::Util
 {
 	// Source for prime-numbers:
 	// https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function
-	constexpr uint32_t fnv1a_32_offset = 0x811c9dc5;
-	constexpr uint32_t fnv1a_32_prime = 0x01000193;
-	constexpr uint64_t fnv1a_64_offset = 0xcbf29ce484222325;
-	constexpr uint64_t fnv1a_64_prime = 0x100000001b3;
+	inline constexpr uint32_t fnv1a_32_offset = 0x811c9dc5;
+	inline constexpr uint32_t fnv1a_32_prime = 0x01000193;
+	inline constexpr uint64_t fnv1a_64_offset = 0xcbf29ce484222325;
+	inline constexpr uint64_t fnv1a_64_prime = 0x100000001b3;
 
 	VCL_STRONG_INLINE constexpr uint32_t calculateFnv1a32(const char* str) noexcept
 	{

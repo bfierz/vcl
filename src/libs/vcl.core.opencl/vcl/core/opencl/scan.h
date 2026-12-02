@@ -83,12 +83,12 @@ namespace Vcl::Core::OpenCL
 	private: // Configurations
 		const unsigned int MaxWorkgroupInclusiveScanSize = 1024;
 
-		static const int WorkgroupSize = 256;
-		static const unsigned int MaxBatchElements = 64 * 1048576;
-		static const unsigned int MinShortArraySize = 4;
-		static const unsigned int MaxShortArraySize = 4 * WorkgroupSize;
-		static const unsigned int MinLargeArraySize = 8 * WorkgroupSize;
-		static const unsigned int MaxLargeArraySize = 4 * WorkgroupSize * WorkgroupSize;
+		static constexpr int WorkgroupSize = 256;
+		static constexpr unsigned int MaxBatchElements = 64 * 1048576;
+		static constexpr unsigned int MinShortArraySize = 4;
+		static constexpr unsigned int MaxShortArraySize = 4 * WorkgroupSize;
+		static constexpr unsigned int MinLargeArraySize = 8 * WorkgroupSize;
+		static constexpr unsigned int MaxLargeArraySize = 4 * WorkgroupSize * WorkgroupSize;
 
 	private: // Buffers
 		//! Maximum number of stored entries

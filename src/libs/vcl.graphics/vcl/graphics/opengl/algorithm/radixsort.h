@@ -88,7 +88,7 @@ namespace Vcl::Graphics
 
 	private: // Buffers
 		//! Work group size
-		static const unsigned int LocalSize = 128;
+		static constexpr unsigned int LocalSize = 128;
 
 		//! Maximum number of stored entries
 		size_t _maxElements = 0;

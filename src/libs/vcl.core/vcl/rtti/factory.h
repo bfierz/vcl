@@ -40,7 +40,7 @@ namespace Vcl::RTTI
 	{
 	public:
 		template<typename... Args>
-		static void* create(const std::string_view name, Args... args)
+		[[nodiscard]] static void* create(const std::string_view name, Args... args)
 		{
 			// Get the meta type
 			auto type = vcl_meta_type_by_name(name);

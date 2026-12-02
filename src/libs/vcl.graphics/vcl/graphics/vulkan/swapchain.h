@@ -99,13 +99,13 @@ namespace Vcl::Graphics::Vulkan
 
 	public:
 		//! Aquire the next image of the swap-chain
-		VkResult acquireNextImage(VkSemaphore presentCompleteSemaphore, VkFence presentCompleteFence, uint32_t* currentBuffer);
+		[[nodiscard]] VkResult acquireNextImage(VkSemaphore presentCompleteSemaphore, VkFence presentCompleteFence, uint32_t* currentBuffer);
 
 		//! Present the buffer to the queue
-		VkResult queuePresent(VkQueue queue, uint32_t currentBuffer);
+		[[nodiscard]] VkResult queuePresent(VkQueue queue, uint32_t currentBuffer);
 
 		//! Present the buffer to the queue
-		VkResult queuePresent(VkQueue queue, uint32_t currentBuffer, VkSemaphore waitSemaphore);
+		[[nodiscard]] VkResult queuePresent(VkQueue queue, uint32_t currentBuffer, VkSemaphore waitSemaphore);
 
 	private:
 		//! Owner device
@@ -145,7 +145,7 @@ namespace Vcl::Graphics::Vulkan
 		VkImageView depthBufferView() { return _depthBufferView; }
 
 		//! Create a new frame buffer object for a swap-chain image
-		VkFramebuffer createFramebuffer(uint32_t idx, VkRenderPass pass);
+		[[nodiscard]] VkFramebuffer createFramebuffer(uint32_t idx, VkRenderPass pass);
 
 	private:
 		void createDepthBuffer(VkCommandBuffer cmd_buffer, uint32_t width, uint32_t height, VkFormat depth_format);
@@ -255,5 +255,5 @@ namespace Vcl::Graphics::Vulkan
 		VkFormat DepthFormat;
 	};
 
-	std::unique_ptr<Surface> createBasicSurface(Platform& platform, Context& context, CommandQueue& queue, const BasicSurfaceDescription& desc);
+	[[nodiscard]] std::unique_ptr<Surface> createBasicSurface(Platform& platform, Context& context, CommandQueue& queue, const BasicSurfaceDescription& desc);
 }

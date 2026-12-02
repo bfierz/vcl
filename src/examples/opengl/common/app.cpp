@@ -31,8 +31,6 @@
 
 // VCL
 
-const int Application::NumberOfFrames = 3;
-
 static void printGlfwError(int error, const char* description)
 {
 	fprintf(stdout, "Glfw Error %d: %s\n", error, description);

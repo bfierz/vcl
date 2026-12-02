@@ -263,8 +263,9 @@ int main(int argc, char* argv[])
 		VkSemaphore signal = render_complete[curr_buf];
 		queue.submit({ buffers.data(), buffers.size() }, frame_complete, wait_stage, { &wait, 1 }, { &signal, 1 });
 
-		// Present once rendering is done
-		surface->swapChain()->queuePresent(queue, curr_buf, render_complete[curr_buf]);
+		// Present once rendering is done. The example does not rebuild the swap-chain,
+		// so an out-of-date or suboptimal result is ignored and the next frame retries.
+		static_cast<void>(surface->swapChain()->queuePresent(queue, curr_buf, render_complete[curr_buf]));
 	}
 	queue.waitIdle();
 

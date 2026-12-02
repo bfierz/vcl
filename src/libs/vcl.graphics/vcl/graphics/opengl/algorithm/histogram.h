@@ -61,10 +61,10 @@ namespace Vcl::Graphics
 
 	private: // Limits
 		//! Warp size
-		static const unsigned int WarpSize = 32;
+		static constexpr unsigned int WarpSize = 32;
 
 		//! Work group size
-		static const unsigned int LocalSize = 128;
+		static constexpr unsigned int LocalSize = 128;
 
 	private: // Configuration
 		unsigned int _maxNrElements{ 0 };

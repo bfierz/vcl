@@ -59,8 +59,6 @@ void Application::FrameContext::reset()
 	CmdPool.reset();
 }
 
-const int Application::NumberOfFrames = 3;
-
 Application::Application(const char* title)
 {
 	_glfw = std::make_unique<GlfwInstance>();

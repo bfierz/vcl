@@ -57,8 +57,8 @@ namespace Vcl::Geometry
 		inline virtual ~PropertyBase() = default;
 
 	public:
-		virtual std::unique_ptr<PropertyBase> clone() const = 0;
-		virtual std::unique_ptr<PropertyBase> create() const = 0;
+		[[nodiscard]] virtual std::unique_ptr<PropertyBase> clone() const = 0;
+		[[nodiscard]] virtual std::unique_ptr<PropertyBase> create() const = 0;
 
 	public:
 		inline const std::string& name() const { return _name; }
@@ -161,7 +161,7 @@ namespace Vcl::Geometry
 
 	public:
 		//! Create a deep copy of the property
-		std::unique_ptr<PropertyBase> clone() const override
+		[[nodiscard]] std::unique_ptr<PropertyBase> clone() const override
 		{
 			auto prop = std::make_unique<Property<T, index_type>>(name());
 
@@ -176,7 +176,7 @@ namespace Vcl::Geometry
 			return std::move(prop);
 		}
 
-		std::unique_ptr<PropertyBase> create() const override
+		[[nodiscard]] std::unique_ptr<PropertyBase> create() const override
 		{
 			auto prop = std::make_unique<Property<T, index_type>>(name());
 

@@ -38,7 +38,7 @@ namespace Vcl::Graphics::Runtime::OpenGL
 	public:
 		Texture3D(const Texture3DDescription& desc, const TextureResource* init_data = nullptr);
 
-		std::unique_ptr<Runtime::Texture> clone() const override;
+		[[nodiscard]] std::unique_ptr<Runtime::Texture> clone() const override;
 
 	private:
 		void allocImpl(GLenum colour_fmt) override;

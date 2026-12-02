@@ -34,7 +34,7 @@
 
 namespace
 {
-	std::unique_ptr<Vcl::Graphics::Runtime::OpenGL::Buffer> createBuffer(const void* buffer, size_t nr_elements, size_t stride)
+	[[nodiscard]] std::unique_ptr<Vcl::Graphics::Runtime::OpenGL::Buffer> createBuffer(const void* buffer, size_t nr_elements, size_t stride)
 	{
 		using namespace Vcl::Graphics::Runtime;
 

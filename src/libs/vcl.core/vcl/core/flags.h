@@ -44,7 +44,7 @@
 #define VCL_DECLARE_FLAGS(name, ...)                                            \
 	struct name                                                                 \
 	{                                                                           \
-		static const size_t Count = VCL_PP_VA_NUM_ARGS(__VA_ARGS__);            \
+		static constexpr size_t Count = VCL_PP_VA_NUM_ARGS(__VA_ARGS__);        \
 		static_assert(Count <= sizeof(uint32_t) * 8, "Too many flags");         \
 		enum Enum                                                               \
 		{                                                                       \

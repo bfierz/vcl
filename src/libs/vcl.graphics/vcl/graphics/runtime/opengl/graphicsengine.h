@@ -199,8 +199,8 @@ namespace Vcl::Graphics::Runtime::OpenGL
 		GraphicsEngine(GraphicsEngine&&) = delete;
 
 	public:
-		owner_ptr<Runtime::Texture> createResource(const Texture2DDescription& desc);
-		owner_ptr<Runtime::Buffer> createResource(const BufferDescription& desc);
+		[[nodiscard]] owner_ptr<Runtime::Texture> createResource(const Texture2DDescription& desc);
+		[[nodiscard]] owner_ptr<Runtime::Buffer> createResource(const BufferDescription& desc);
 
 		//! Begin a new frame
 		void beginFrame();

@@ -89,53 +89,28 @@ namespace Vcl::Components
 		}
 
 		template<typename C, typename... Args>
-		std::enable_if_t<ComponentTraits<C>::IsUnique, C*>
-		create(Entity e, Args&&... args)
+		C* create(Entity e, Args&&... args)
 		{
-			VclRequire(_components.find(typeid(C).hash_code()) != _components.end(), "Component type registered.");
 			VclRequire(e._manager == this, "Entity belongs the this system.");
 
-			size_t hash = typeid(C).hash_code();
-			auto c = static_cast<ComponentStore<C>*>(_components[hash].get());
-
-			return c->create(e._id, std::forward<Args>(args)...);
-		}
-
-		template<typename C, typename... Args>
-		std::enable_if_t<!ComponentTraits<C>::IsUnique, C*>
-		create(Entity e, Args&&... args)
-		{
-			VclRequire(_multiComponents.find(typeid(C).hash_code()) != _multiComponents.end(), "Component type registered.");
-			VclRequire(e._manager == this, "Entity belongs the this system.");
-
-			size_t hash = typeid(C).hash_code();
-			auto c = static_cast<MultiComponentStoreBase<C>*>(_multiComponents[hash].get());
-
-			return c->create(e._id, std::forward<Args>(args)...);
+			return get<C>()->create(e._id, std::forward<Args>(args)...);
 		}
 
 		template<typename C>
-		std::enable_if_t<ComponentTraits<C>::IsUnique, ComponentStore<C>>*
-		get() const
+		auto* get() const
 		{
-			VclRequire(_components.find(typeid(C).hash_code()) != _components.end(), "Component type registered.");
-
 			size_t hash = typeid(C).hash_code();
-			auto c = static_cast<ComponentStore<C>*>(_components.find(hash)->second.get());
+			if constexpr (ComponentTraits<C>::IsUnique)
+			{
+				VclRequire(_components.find(hash) != _components.end(), "Component type registered.");
 
-			return c;
-		}
+				return static_cast<ComponentStore<C>*>(_components.find(hash)->second.get());
+			} else
+			{
+				VclRequire(_multiComponents.find(hash) != _multiComponents.end(), "Component type registered.");
 
-		template<typename C>
-		std::enable_if_t<!ComponentTraits<C>::IsUnique, MultiComponentStoreBase<C>>*
-		get() const
-		{
-			VclRequire(_multiComponents.find(typeid(C).hash_code()) != _multiComponents.end(), "Component type registered.");
-
-			size_t hash = typeid(C).hash_code();
-			auto c = static_cast<MultiComponentStoreBase<C>*>(_multiComponents.find(hash)->second.get());
-
-			return c;
+				return static_cast<MultiComponentStoreBase<C>*>(_multiComponents.find(hash)->second.get());
+			}
 		}
 
 		template<typename C>
@@ -143,18 +118,7 @@ namespace Vcl::Components
 		{
 			VclRequire(e._manager == this, "Entity belongs the this system.");
 
-			size_t hash = typeid(C).hash_code();
-			if (ComponentTraits<C>::IsUnique)
-			{
-				auto& c = *static_cast<ComponentStore<C>*>(_components.find(hash)->second.get());
-
-				return c.has(e._id);
-			} else
-			{
-				auto& c = *static_cast<MultiComponentStoreBase<C>*>(_multiComponents.find(hash)->second.get());
-
-				return c.has(e._id);
-			}
+			return get<C>()->has(e._id);
 		}
 
 	public:

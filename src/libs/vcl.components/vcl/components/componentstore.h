@@ -43,7 +43,7 @@ namespace Vcl::Components
 	template<typename T>
 	struct ComponentTraits
 	{
-		static const bool IsUnique{ true };
+		static constexpr bool IsUnique{ true };
 	};
 
 	/*!

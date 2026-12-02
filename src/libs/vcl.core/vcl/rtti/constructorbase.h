@@ -32,7 +32,6 @@
 #include <initializer_list>
 #include <unordered_map>
 #include <memory>
-#include <numeric>
 #include <string>
 #include <tuple>
 #include <typeinfo>
@@ -48,24 +47,6 @@
 
 namespace Vcl::RTTI
 {
-	template<typename T, typename... Ts>
-	auto& head(std::tuple<T, Ts...> t)
-	{
-		return std::get<0>(t);
-	}
-
-	template<std::size_t... Ns, typename... Ts>
-	auto tail_impl(std::index_sequence<Ns...>, const std::tuple<Ts...>& t)
-	{
-		return std::forward_as_tuple(std::get<Ns + 1u>(t)...);
-	}
-
-	template<typename... Ts>
-	auto tail(const std::tuple<Ts...>& t)
-	{
-		return tail_impl(std::make_index_sequence<sizeof...(Ts) - 1u>(), t);
-	}
-
 	class ParameterMetaData
 	{
 	public:
@@ -307,11 +288,7 @@ namespace Vcl::RTTI
 		template<typename... Args, size_t... S>
 		bool checkArgsImpl(const ConstructorBase* constr, std::index_sequence<S...>) const
 		{
-			std::array<bool, sizeof...(Args)> results{ { checkArg<Args, S>(constr)... } };
-
-			return std::accumulate(results.cbegin(), results.cend(), true, [](bool a, bool b) -> bool {
-				return a && b;
-			});
+			return (checkArg<Args, S>(constr) && ...);
 		}
 
 		template<typename T, int I>
