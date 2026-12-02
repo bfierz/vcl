@@ -52,7 +52,7 @@ TEST(D3D12Buffer, Create)
 	D3D12::Buffer buf(device.get(), desc);
 
 	// Verify the result
-	EXPECT_TRUE(buf.handle() != 0) << "Buffer not created.";
+	EXPECT_TRUE(buf.handle() != nullptr) << "Buffer not created.";
 }
 
 /*TEST(D3D12Buffer, Clear)
@@ -163,7 +163,7 @@ TEST(D3D12Buffer, InitWithValues)
 	buf.unmap({ 0, 0 });
 
 	// Verify the result
-	EXPECT_TRUE(buf.handle() != 0) << "Buffer not created.";
+	EXPECT_TRUE(buf.handle() != nullptr) << "Buffer not created.";
 	EXPECT_TRUE(equal) << "Initialisation data is correct.";
 }
 
@@ -177,8 +177,8 @@ TEST(D3D12Buffer, ReadWrite)
 		numbers[i] = (float)i;
 
 	float zeros[256];
-	for (int i = 0; i < 256; i++)
-		zeros[i] = 0;
+	for (float& zero : zeros)
+		zero = 0;
 
 	BufferDescription desc = {
 		1024,
@@ -187,7 +187,7 @@ TEST(D3D12Buffer, ReadWrite)
 
 	D3D12::Buffer buf0(device.get(), desc);
 
-	EXPECT_TRUE(buf0.handle() != 0) << "Buffer not created.";
+	EXPECT_TRUE(buf0.handle() != nullptr) << "Buffer not created.";
 
 	auto writePtr = (float*)buf0.map({ 0, 0 });
 	for (int i = 0; i < 95; i++)
@@ -220,8 +220,8 @@ TEST(D3D12Buffer, DoubleMap)
 		numbers[i] = (float)i;
 
 	float zeros[256];
-	for (int i = 0; i < 256; i++)
-		zeros[i] = 0;
+	for (float& zero : zeros)
+		zero = 0;
 
 	BufferDescription desc = {
 		1024,
@@ -230,7 +230,7 @@ TEST(D3D12Buffer, DoubleMap)
 
 	D3D12::Buffer buf0(device.get(), desc);
 
-	EXPECT_TRUE(buf0.handle() != 0) << "Buffer not created.";
+	EXPECT_TRUE(buf0.handle() != nullptr) << "Buffer not created.";
 
 	auto writePtr0 = (float*)buf0.map({ 0, 0 });
 	auto writePtr1 = (float*)buf0.map({ 0, 0 });
@@ -270,8 +270,8 @@ TEST(D3D12Buffer, DynamicUpdate)
 		numbers[i] = (float)i;
 
 	float zeros[256];
-	for (int i = 0; i < 256; i++)
-		zeros[i] = 0;
+	for (float& zero : zeros)
+		zero = 0;
 
 	if (!device->features().BindlessResources)
 		GTEST_SKIP() << "Bindless resources need shader model 6.6 and resource binding tier 3.";
@@ -284,7 +284,7 @@ TEST(D3D12Buffer, DynamicUpdate)
 	};
 
 	D3D12::Buffer buf0(device.get(), desc);
-	EXPECT_TRUE(buf0.handle() != 0) << "Buffer not created.";
+	EXPECT_TRUE(buf0.handle() != nullptr) << "Buffer not created.";
 
 	const ResourceView view = heap.createView(buf0, ResourceViewType::ConstantBuffer, 0, 1024);
 	EXPECT_TRUE(view);

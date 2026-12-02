@@ -60,52 +60,50 @@
 
 #	include <vcl/math/mcadams/Singular_Value_Decomposition_Preamble.hpp>
 
-namespace Vcl
+namespace Vcl::Mathematics
 {
-	namespace Mathematics
+	int McAdamsJacobiSVD(Eigen::Matrix<float16, 3, 3>& A, Eigen::Quaternion<float16>& U, Eigen::Quaternion<float16>& V, unsigned int sweeps)
 	{
-		int McAdamsJacobiSVD(Eigen::Matrix<float16, 3, 3>& A, Eigen::Quaternion<float16>& U, Eigen::Quaternion<float16>& V, unsigned int sweeps)
-		{
-			using ::sqrt;
+		using ::sqrt;
 
 #	define JACOBI_CONJUGATION_SWEEPS (int)sweeps
 
 #	include <vcl/math/mcadams/Singular_Value_Decomposition_Kernel_Declarations.hpp>
 
-			ENABLE_AVX512_IMPLEMENTATION(Va11 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(0, 0)));)
-			ENABLE_AVX512_IMPLEMENTATION(Va21 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(1, 0)));)
-			ENABLE_AVX512_IMPLEMENTATION(Va31 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(2, 0)));)
-			ENABLE_AVX512_IMPLEMENTATION(Va12 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(0, 1)));)
-			ENABLE_AVX512_IMPLEMENTATION(Va22 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(1, 1)));)
-			ENABLE_AVX512_IMPLEMENTATION(Va32 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(2, 1)));)
-			ENABLE_AVX512_IMPLEMENTATION(Va13 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(0, 2)));)
-			ENABLE_AVX512_IMPLEMENTATION(Va23 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(1, 2)));)
-			ENABLE_AVX512_IMPLEMENTATION(Va33 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(2, 2)));)
+		ENABLE_AVX512_IMPLEMENTATION(Va11 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(0, 0)));)
+		ENABLE_AVX512_IMPLEMENTATION(Va21 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(1, 0)));)
+		ENABLE_AVX512_IMPLEMENTATION(Va31 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(2, 0)));)
+		ENABLE_AVX512_IMPLEMENTATION(Va12 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(0, 1)));)
+		ENABLE_AVX512_IMPLEMENTATION(Va22 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(1, 1)));)
+		ENABLE_AVX512_IMPLEMENTATION(Va32 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(2, 1)));)
+		ENABLE_AVX512_IMPLEMENTATION(Va13 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(0, 2)));)
+		ENABLE_AVX512_IMPLEMENTATION(Va23 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(1, 2)));)
+		ENABLE_AVX512_IMPLEMENTATION(Va33 = _mm512_loadu_ps(reinterpret_cast<float*>(&A(2, 2)));)
 
 #	include <vcl/math/mcadams/Singular_Value_Decomposition_Main_Kernel_Body.hpp>
 
-			ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&U.w()), Vqus);)
-			ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&U.x()), Vquvx);)
-			ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&U.y()), Vquvy);)
-			ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&U.z()), Vquvz);)
-			auto u = U.norm();
-			U.coeffs() /= u;
+		ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&U.w()), Vqus);)
+		ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&U.x()), Vquvx);)
+		ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&U.y()), Vquvy);)
+		ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&U.z()), Vquvz);)
+		auto u = U.norm();
+		U.coeffs() /= u;
 
-			ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&V.w()), Vqvs);)
-			ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&V.x()), Vqvvx);)
-			ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&V.y()), Vqvvy);)
-			ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&V.z()), Vqvvz);)
-			auto v = V.norm();
-			V.coeffs() /= v;
+		ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&V.w()), Vqvs);)
+		ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&V.x()), Vqvvx);)
+		ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&V.y()), Vqvvy);)
+		ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&V.z()), Vqvvz);)
+		auto v = V.norm();
+		V.coeffs() /= v;
 
-			ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&A(0, 0)), Va11);)
-			ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&A(1, 1)), Va22);)
-			ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&A(2, 2)), Va33);)
+		ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&A(0, 0)), Va11);)
+		ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&A(1, 1)), Va22);)
+		ENABLE_AVX512_IMPLEMENTATION(_mm512_storeu_ps(reinterpret_cast<float*>(&A(2, 2)), Va33);)
 
-			return JACOBI_CONJUGATION_SWEEPS * 3 + 3;
-		}
+		return JACOBI_CONJUGATION_SWEEPS * 3 + 3;
 	}
 }
+
 #	ifdef VCL_COMPILER_MSVC
 #		pragma warning(default : 4700)
 #		pragma runtime_checks("u", restore)
