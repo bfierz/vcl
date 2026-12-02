@@ -302,7 +302,7 @@ std::vector<Kernel> parseCudaKernels(std::string cuda_toolkit_root, const std::v
 constexpr char module_template[] = R"(
 #include <cuda.h>
 #include <memory>
-#include <string.h>
+#include <cstring>
 #include <tuple>
 #include <cuda_runtime.h>
 static unsigned char fatbin_data[] = {
@@ -337,7 +337,7 @@ CUresult {{kernel_name}}(dim3 gridDim, dim3 blockDim, unsigned int dynamicShared
 	unsigned char param_buffer[{{cu_param_set_size}}];
 	long long param_buffer_size = sizeof(param_buffer);
 	{{#cu_params}}
-	memcpy(param_buffer + {{{cu_param_offset}}}, &{{{cu_param_name}}}, {{{cu_param_size}}});
+	std::memcpy(param_buffer + {{{cu_param_offset}}}, &{{{cu_param_name}}}, {{{cu_param_size}}});
 	{{/cu_params}}
 	void* params[] =
 	{
