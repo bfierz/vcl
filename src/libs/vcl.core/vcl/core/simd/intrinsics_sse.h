@@ -299,11 +299,11 @@ namespace Vcl
 #	else
 	VCL_STRONG_INLINE __m128 _mmVCL_insert_ps(__m128 a, __m128 b, const int sel) noexcept
 	{
-		typedef union
+		union F32
 		{
 			__m128 x;
 			float a[4];
-		} F32;
+		};
 
 		float tmp;
 		int count_d, zmask;
@@ -329,11 +329,11 @@ namespace Vcl
 	VCL_STRONG_INLINE constexpr int _mmVCL_extract_epi32(__m128i v, int i) noexcept
 	{
 #	if 1
-		typedef union
+		union U32
 		{
 			__m128i x;
 			int32_t a[4];
-		} U32;
+		};
 
 		return U32{ v }.a[i];
 #	else

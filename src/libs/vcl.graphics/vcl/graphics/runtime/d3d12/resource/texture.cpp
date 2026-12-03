@@ -147,10 +147,10 @@ namespace Vcl::Graphics::Runtime::D3D12
 		const D3D12_RESOURCE_DESC d3d12_desc = {
 			toD3DResourceDimension(type()),
 			0,
-			width(),
-			height(),
-			std::max(depth(), layers()),
-			mipMapLevels(),
+			static_cast<UINT64>(width()),
+			static_cast<UINT>(height()),
+			static_cast<UINT16>(std::max(depth(), layers())),
+			static_cast<UINT16>(mipMapLevels()),
 			typeless ? toTypeless(d3d12_format) : d3d12_format,
 			{ 1, 0 },
 			D3D12_TEXTURE_LAYOUT_UNKNOWN,
@@ -280,7 +280,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 		dest.Type = D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX;
 		dest.SubresourceIndex = 0;
 
-		D3D12_BOX source_region{ 0, 0, 0, width(), height(), depth() };
+		D3D12_BOX source_region{ 0, 0, 0, static_cast<UINT>(width()), static_cast<UINT>(height()), static_cast<UINT>(depth()) };
 		cmd_queue->CopyTextureRegion(&dest, 0, 0, 0, &source, &source_region);
 	}
 
@@ -293,10 +293,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 	{
 	}
 
-	Texture1D::Texture1D(const Texture1D& rhs)
-	: Texture(rhs)
-	{
-	}
+	Texture1D::Texture1D(const Texture1D& rhs) = default;
 
 	std::unique_ptr<Runtime::Texture> Texture1D::clone() const
 	{
@@ -312,10 +309,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 	{
 	}
 
-	Texture1DArray::Texture1DArray(const Texture1DArray& rhs)
-	: Texture(rhs)
-	{
-	}
+	Texture1DArray::Texture1DArray(const Texture1DArray& rhs) = default;
 
 	std::unique_ptr<Runtime::Texture> Texture1DArray::clone() const
 	{
@@ -331,10 +325,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 	{
 	}
 
-	Texture2D::Texture2D(const Texture2D& rhs)
-	: Texture(rhs)
-	{
-	}
+	Texture2D::Texture2D(const Texture2D& rhs) = default;
 
 	std::unique_ptr<Runtime::Texture> Texture2D::clone() const
 	{
@@ -350,10 +341,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 	{
 	}
 
-	Texture2DArray::Texture2DArray(const Texture2DArray& rhs)
-	: Texture(rhs)
-	{
-	}
+	Texture2DArray::Texture2DArray(const Texture2DArray& rhs) = default;
 
 	std::unique_ptr<Runtime::Texture> Texture2DArray::clone() const
 	{
@@ -369,10 +357,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 	{
 	}
 
-	Texture3D::Texture3D(const Texture3D& rhs)
-	: Texture(rhs)
-	{
-	}
+	Texture3D::Texture3D(const Texture3D& rhs) = default;
 
 	std::unique_ptr<Runtime::Texture> Texture3D::clone() const
 	{
@@ -388,10 +373,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 	{
 	}
 
-	TextureCube::TextureCube(const TextureCube& rhs)
-	: Texture(rhs)
-	{
-	}
+	TextureCube::TextureCube(const TextureCube& rhs) = default;
 
 	std::unique_ptr<Runtime::Texture> TextureCube::clone() const
 	{
@@ -407,10 +389,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 	{
 	}
 
-	TextureCubeArray::TextureCubeArray(const TextureCubeArray& rhs)
-	: Texture(rhs)
-	{
-	}
+	TextureCubeArray::TextureCubeArray(const TextureCubeArray& rhs) = default;
 
 	std::unique_ptr<Runtime::Texture> TextureCubeArray::clone() const
 	{

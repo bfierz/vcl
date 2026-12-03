@@ -63,7 +63,7 @@ namespace Vcl::Compute::OpenCL
 
 		// Allocate space for platform IDs
 		_platforms.reserve(nr_platforms);
-		std::vector<cl_platform_id> platforms(nr_platforms, 0);
+		std::vector<cl_platform_id> platforms(nr_platforms, nullptr);
 
 		// Get the available platforms
 		VCL_CL_SAFE_CALL(clGetPlatformIDs(nr_platforms, platforms.data(), nullptr));
@@ -75,29 +75,29 @@ namespace Vcl::Compute::OpenCL
 
 			bool success = true;
 			cl_int err;
-			err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_NAME, buffer.size(), buffer.data(), NULL);
+			err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_NAME, buffer.size(), buffer.data(), nullptr);
 			success = success && (err == CL_SUCCESS);
 			desc.Name = buffer.data();
 
-			err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_PROFILE, buffer.size(), buffer.data(), NULL);
+			err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_PROFILE, buffer.size(), buffer.data(), nullptr);
 			success = success && (err == CL_SUCCESS);
 			desc.Profile = buffer.data();
 
-			err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_VERSION, buffer.size(), buffer.data(), NULL);
+			err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_VERSION, buffer.size(), buffer.data(), nullptr);
 			success = success && (err == CL_SUCCESS);
 			desc.Version = buffer.data();
 
-			err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_VENDOR, buffer.size(), buffer.data(), NULL);
+			err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_VENDOR, buffer.size(), buffer.data(), nullptr);
 			success = success && (err == CL_SUCCESS);
 			desc.Vendor = buffer.data();
 
 			size_t extension_buffer_size = 0;
-			err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_EXTENSIONS, 0, NULL, &extension_buffer_size);
+			err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_EXTENSIONS, 0, nullptr, &extension_buffer_size);
 			success = success && (err == CL_SUCCESS);
 			if (err == CL_SUCCESS)
 			{
 				std::vector<char> extension_buffer(extension_buffer_size, 0);
-				err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_EXTENSIONS, extension_buffer_size, extension_buffer.data(), NULL);
+				err = clGetPlatformInfo(platforms[ui], CL_PLATFORM_EXTENSIONS, extension_buffer_size, extension_buffer.data(), nullptr);
 				success = success && (err == CL_SUCCESS);
 				if (err == CL_SUCCESS)
 				{
@@ -130,7 +130,7 @@ namespace Vcl::Compute::OpenCL
 			if (err == CL_SUCCESS)
 			{
 				std::vector<cl_device_id> devices(nr_devices, nullptr);
-				err = clGetDeviceIDs(platforms[ui], CL_DEVICE_TYPE_ALL, nr_devices, devices.data(), 0);
+				err = clGetDeviceIDs(platforms[ui], CL_DEVICE_TYPE_ALL, nr_devices, devices.data(), nullptr);
 				if (err == CL_SUCCESS)
 				{
 					for (auto dev : devices)

@@ -79,7 +79,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 	{
 	public:
 		Buffer(Graphics::D3D12::Device* device, const BufferDescription& desc, const BufferInitData* init_data = nullptr, ID3D12GraphicsCommandList* cmd_queue = nullptr);
-		virtual ~Buffer();
+		~Buffer() override;
 
 		//! Map the device memory to a host visible address
 		void* map(D3D12_RANGE range = { 0, 0 }) const;

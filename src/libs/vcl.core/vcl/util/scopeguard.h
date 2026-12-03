@@ -34,46 +34,6 @@
 // VCL
 #include <vcl/core/preprocessor.h>
 
-// Implementation of uncaught_exceptions is taken from here:
-// https://github.com/panaseleus/stack_unwinding/blob/master/standalone/stack_unwinding.hpp
-
-#if defined(VCL_COMPILER_MSVC) && (_MSC_VER <= 1800)
-namespace std
-{
-	namespace details
-	{
-		extern "C" char* _getptd();
-	}
-	inline int uncaught_exceptions()
-	{
-		// MSVC specific. Tested on {MSVC2005SP1,MSVC2008SP1,MSVC2010SP1,MSVC2012}x{x32,x64}.
-		return *(static_cast<unsigned*>(static_cast<void*>(details::_getptd() + (sizeof(void*) == 8 ? 0x100 : 0x90)))); // x32 offset - 0x90 , x64 - 0x100
-	}
-}
-#elif defined(__APPLE__)
-#	include <cxxabi.h>
-namespace std
-{
-	namespace details
-	{
-		extern "C" char* __cxa_get_globals();
-	}
-	inline int uncaught_exceptions() noexcept
-	{
-		return *(static_cast<unsigned*>(static_cast<void*>(reinterpret_cast<char*>(details::__cxa_get_globals()) + (sizeof(void*) == 8 ? 0x8 : 0x4)))); // x32 offset - 0x4 , x64 - 0x8
-	}
-}
-#elif defined(__GLIBCXX__) || (defined(_LIBCPP_VERSION) && !defined(__EMSCRIPTEN__))
-#	include <cxxabi.h>
-namespace std
-{
-	inline int uncaught_exceptions() noexcept
-	{
-		return *(static_cast<unsigned*>(static_cast<void*>(reinterpret_cast<char*>(__cxxabiv1::__cxa_get_globals()) + (sizeof(void*) == 8 ? 0x8 : 0x4)))); // x32 offset - 0x4 , x64 - 0x8
-	}
-}
-#endif
-
 // Scope guard presentation:
 // https://github.com/CppCon/CppCon2015/blob/master/Presentations/Declarative%20Control%20Flow/Declarative%20Control%20Flow%20-%20Andrei%20Alexandrescu%20-%20CppCon%202015.pdf
 
@@ -82,18 +42,17 @@ namespace Vcl::Util::Detail
 	class UncaughtExceptionCounter
 	{
 	public:
-		UncaughtExceptionCounter()
-		: _exceptionCount(std::uncaught_exceptions()) {}
+		UncaughtExceptionCounter() = default;
 
 		UncaughtExceptionCounter(const UncaughtExceptionCounter& other) = default;
 
-		bool isNewUncaughtException() noexcept
+		bool isNewUncaughtException() const noexcept
 		{
 			return std::uncaught_exceptions() > _exceptionCount;
 		}
 
 	private:
-		int _exceptionCount;
+		int _exceptionCount{ std::uncaught_exceptions() };
 	};
 
 	template<typename FunctionType>

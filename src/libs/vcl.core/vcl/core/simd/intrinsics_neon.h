@@ -208,22 +208,22 @@ namespace Vcl
 
 	VCL_STRONG_INLINE float _mmVCL_extract_ps(__m128 v, int i)
 	{
-		typedef union
+		union F32
 		{
 			__m128 x;
 			float a[4];
-		} F32;
+		};
 
 		return F32 {v}.a[i];
 	}
 
 	VCL_STRONG_INLINE int _mmVCL_extract_epi32(__m128i v, int i)
 	{
-		typedef union
+		union U32
 		{
 			__m128i x;
 			int32_t a[4];
-		} U32;
+		};
 
 		return U32 {v}.a[i];
 	}*/

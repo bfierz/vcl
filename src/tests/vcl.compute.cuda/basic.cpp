@@ -49,7 +49,7 @@ TEST(Cuda, QueryDevices)
 	auto ctx = Vcl::make_owner<Context>(device);
 	ctx->bind();
 
-	CUcontext curr{ 0 };
+	CUcontext curr{ nullptr };
 	cuCtxPopCurrent(&curr);
 
 	EXPECT_EQ((CUcontext)*ctx, curr) << "Context was not set correctly";

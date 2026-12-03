@@ -28,15 +28,15 @@
 
 // Prototypes of the NV compiler
 // Description of prototypes is taken from: https://github.com/ljbade/clcc
-typedef int (*tNvCliCompileProgram)(
+using tNvCliCompileProgram = int (*)(
 	const char** sourceStrings,
 	unsigned int sourceStringsCount,
 	const size_t* sourceStringsLengths,
 	const char* compilerOptions,
 	char** compileLogRet,
 	char** compiledProgramRet);
-typedef void (*tNvCliCompileLogFree)(const char* compileLog);
-typedef void (*tNvCliCompiledProgramFree)(const char* compiledProgram);
+using tNvCliCompileLogFree = void (*)(const char* compileLog);
+using tNvCliCompiledProgramFree = void (*)(const char* compiledProgram);
 
 namespace Vcl::Tools::Clc::Nvidia
 {

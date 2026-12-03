@@ -39,7 +39,7 @@ std::vector<uint32_t> createXorTexture(unsigned int width, unsigned int height)
 	for (int y = 0; y < height; y++)
 		for (int x = 0; x < width; x++)
 		{
-			uint8_t v = static_cast<uint8_t>(x ^ y);
+			auto v = static_cast<uint8_t>(x ^ y);
 			uint32_t col = 0;
 			col |= v;
 			col |= v << 8;

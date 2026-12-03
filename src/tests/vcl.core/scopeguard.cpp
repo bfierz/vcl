@@ -26,6 +26,9 @@
 // VCL configuration
 #include <vcl/config/global.h>
 
+// C++ standard library
+#include <exception>
+
 // Include the relevant parts from the library
 #include <vcl/util/scopeguard.h>
 
@@ -71,4 +74,48 @@ TEST(ScopeGuardTest, ScopeGuardSuccess)
 	}
 
 	EXPECT_TRUE(guard_triggered) << "Success guard triggered.";
+}
+
+namespace
+{
+	//! Thrown to unwind the stack in the tests
+	struct TestException : std::exception
+	{
+	};
+
+	//! Runs a success guard in its destructor, which may itself run during stack unwinding
+	class SuccessGuardInDestructor
+	{
+	public:
+		explicit SuccessGuardInDestructor(bool& triggered)
+		: _triggered(triggered)
+		{
+		}
+
+		SuccessGuardInDestructor(const SuccessGuardInDestructor&) = delete;
+		SuccessGuardInDestructor& operator=(const SuccessGuardInDestructor&) = delete;
+
+		~SuccessGuardInDestructor()
+		{
+			VCL_SCOPE_SUCCESS { _triggered = true; };
+		}
+
+	private:
+		bool& _triggered;
+	};
+
+	//! Throws while a 'SuccessGuardInDestructor' is alive, so its destructor runs during unwinding
+	void throwWithGuardInScope(bool& triggered)
+	{
+		const SuccessGuardInDestructor guard{ triggered };
+		throw TestException{};
+	}
+}
+
+TEST(ScopeGuardTest, ScopeGuardSuccessDuringUnwinding)
+{
+	bool guard_triggered = false;
+
+	EXPECT_THROW(throwWithGuardInScope(guard_triggered), TestException);
+	EXPECT_TRUE(guard_triggered) << "Success guard triggered in a destructor run by stack unwinding.";
 }

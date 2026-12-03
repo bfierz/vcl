@@ -47,7 +47,7 @@ public:
 	{
 		WNDCLASS wc = { 0 };
 		wc.lpfnWndProc = WndProc;
-		wc.hInstance = GetModuleHandle(NULL);
+		wc.hInstance = GetModuleHandle(nullptr);
 		wc.hbrBackground = (HBRUSH)(COLOR_BACKGROUND);
 		wc.lpszClassName = "D3D12WindowClass";
 		wc.style = CS_OWNDC;

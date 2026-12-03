@@ -64,15 +64,15 @@ namespace Vcl::Assert
 			hChildWnd = (HWND)wParam;
 			//to get the text of the Yes button
 			UINT result;
-			if (GetDlgItem(hChildWnd, IDIGNORE) != NULL)
+			if (GetDlgItem(hChildWnd, IDIGNORE) != nullptr)
 			{
 				result = SetDlgItemTextA(hChildWnd, IDIGNORE, "Ignore forever");
 			}
-			if (GetDlgItem(hChildWnd, IDRETRY) != NULL)
+			if (GetDlgItem(hChildWnd, IDRETRY) != nullptr)
 			{
 				result = SetDlgItemTextA(hChildWnd, IDRETRY, "Ignore once");
 			}
-			if (GetDlgItem(hChildWnd, IDABORT) != NULL)
+			if (GetDlgItem(hChildWnd, IDABORT) != nullptr)
 			{
 				result = SetDlgItemTextA(hChildWnd, IDABORT, "Debug");
 			}

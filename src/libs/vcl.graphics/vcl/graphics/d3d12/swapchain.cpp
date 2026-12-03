@@ -36,7 +36,7 @@ namespace Vcl::Graphics::D3D12
 
 	namespace
 	{
-		ComPtr<IDXGIFactory4> queryDXGIFactory()
+		[[nodiscard]] ComPtr<IDXGIFactory4> queryDXGIFactory()
 		{
 			ComPtr<IDXGIFactory4> factory;
 			UINT flags = 0;

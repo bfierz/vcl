@@ -32,8 +32,6 @@
 #include <vcl/graphics/d3d12/d3d.h>
 #include <directx/d3dx12.h>
 
-const int Application::NumberOfFrames = 3;
-
 Application::Application(LPCSTR title, const Vcl::Graphics::Runtime::BindlessLayoutDescription& layout)
 {
 	WNDCLASSEX wc = { sizeof(WNDCLASSEX), CS_CLASSDC, WndProc, 0L, 0L, GetModuleHandle(nullptr), nullptr, nullptr, nullptr, nullptr, _T("VCL D3D12 Example"), nullptr };
@@ -76,7 +74,7 @@ int Application::run()
 	ZeroMemory(&msg, sizeof(msg));
 	while (msg.message != WM_QUIT)
 	{
-		if (::PeekMessage(&msg, NULL, 0U, 0U, PM_REMOVE))
+		if (::PeekMessage(&msg, nullptr, 0U, 0U, PM_REMOVE))
 		{
 			::TranslateMessage(&msg);
 			::DispatchMessage(&msg);

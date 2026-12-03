@@ -41,7 +41,7 @@ namespace Vcl::Compute::OpenCL
 	{
 	public:
 		Buffer(Context* owner, BufferAccess hostAccess, int size);
-		virtual ~Buffer();
+		~Buffer() override;
 
 	public:
 		void resize(size_t new_size);

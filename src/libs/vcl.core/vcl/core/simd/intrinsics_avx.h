@@ -434,11 +434,11 @@ namespace Vcl
 
 	VCL_STRONG_INLINE float _mmVCL_dp_ps(__m256 a, __m256 b)
 	{
-		typedef union
+		union F32
 		{
 			__m256 x;
 			float a[8];
-		} F32;
+		};
 
 		const __m256 dp = _mm256_dp_ps(a, b, 0xff);
 		return F32{ dp }.a[0] + F32{ dp }.a[4];
@@ -447,11 +447,11 @@ namespace Vcl
 	VCL_STRONG_INLINE float _mmVCL_extract_ps(__m256 v, int i)
 	{
 #	if 1
-		typedef union
+		union F32
 		{
 			__m256 x;
 			float a[8];
-		} F32;
+		};
 
 		return F32{ v }.a[i];
 #	else
@@ -491,11 +491,11 @@ namespace Vcl
 	VCL_STRONG_INLINE int _mmVCL_extract_epi32(__m256i v, int i)
 	{
 #	if 1
-		typedef union
+		union U32
 		{
 			__m256i x;
 			int32_t a[8];
-		} U32;
+		};
 
 		return U32{ v }.a[i];
 #	else

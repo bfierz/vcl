@@ -41,7 +41,7 @@ namespace Vcl::Compute::Cuda
 	{
 	public:
 		CommandQueue(Context* owner);
-		virtual ~CommandQueue();
+		~CommandQueue() override;
 
 	public:
 		//! Convert to OpenCL command queue ID

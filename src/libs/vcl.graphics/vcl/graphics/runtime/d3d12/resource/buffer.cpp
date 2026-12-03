@@ -160,9 +160,7 @@ namespace Vcl::Graphics::Runtime::D3D12
 		}
 	}
 
-	Buffer::~Buffer()
-	{
-	}
+	Buffer::~Buffer() = default;
 
 	void Buffer::unmap(D3D12_RANGE range) const
 	{

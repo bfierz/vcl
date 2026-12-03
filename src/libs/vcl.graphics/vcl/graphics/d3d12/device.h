@@ -111,22 +111,22 @@ namespace Vcl::Graphics::D3D12
 
 		//! \name D3D12 Helpers
 		//! \{
-		ComPtr<ID3D12Fence> createFence();
+		[[nodiscard]] ComPtr<ID3D12Fence> createFence();
 
 		//! Create a new command queue
-		ComPtr<ID3D12CommandQueue> createCommandQueue(D3D12_COMMAND_LIST_TYPE type);
+		[[nodiscard]] ComPtr<ID3D12CommandQueue> createCommandQueue(D3D12_COMMAND_LIST_TYPE type);
 
-		ComPtr<ID3D12CommandAllocator> createCommandAllocator(D3D12_COMMAND_LIST_TYPE type);
+		[[nodiscard]] ComPtr<ID3D12CommandAllocator> createCommandAllocator(D3D12_COMMAND_LIST_TYPE type);
 
-		ComPtr<ID3D12GraphicsCommandList4> createCommandList(ID3D12CommandAllocator* cmd_allocator, D3D12_COMMAND_LIST_TYPE type);
+		[[nodiscard]] ComPtr<ID3D12GraphicsCommandList4> createCommandList(ID3D12CommandAllocator* cmd_allocator, D3D12_COMMAND_LIST_TYPE type);
 
-		ComPtr<ID3D12RootSignature> createRootSignature(const D3D12_VERSIONED_ROOT_SIGNATURE_DESC& desc);
+		[[nodiscard]] ComPtr<ID3D12RootSignature> createRootSignature(const D3D12_VERSIONED_ROOT_SIGNATURE_DESC& desc);
 
-		ComPtr<ID3D12DescriptorHeap> createDescriptorHeap(D3D12_DESCRIPTOR_HEAP_TYPE type, uint32_t numDescriptors, bool visible_to_shaders);
+		[[nodiscard]] ComPtr<ID3D12DescriptorHeap> createDescriptorHeap(D3D12_DESCRIPTOR_HEAP_TYPE type, uint32_t numDescriptors, bool visible_to_shaders);
 
-		ComPtr<ID3D12PipelineState> createComputePipelineState(const D3D12_COMPUTE_PIPELINE_STATE_DESC& desc);
+		[[nodiscard]] ComPtr<ID3D12PipelineState> createComputePipelineState(const D3D12_COMPUTE_PIPELINE_STATE_DESC& desc);
 
-		ComPtr<ID3D12PipelineState> createGraphicsPipelineState(const D3D12_GRAPHICS_PIPELINE_STATE_DESC& desc);
+		[[nodiscard]] ComPtr<ID3D12PipelineState> createGraphicsPipelineState(const D3D12_GRAPHICS_PIPELINE_STATE_DESC& desc);
 		//! \}
 
 	private:

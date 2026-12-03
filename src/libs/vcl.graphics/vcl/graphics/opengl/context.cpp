@@ -274,7 +274,7 @@ namespace Vcl::Graphics::OpenGL
 		// Create a hidden OpenGL window (message only window)
 		WNDCLASS wc = { 0 };
 		wc.lpfnWndProc = WndProc;
-		wc.hInstance = GetModuleHandle(NULL);
+		wc.hInstance = GetModuleHandle(nullptr);
 		wc.hbrBackground = (HBRUSH)(COLOR_BACKGROUND);
 		wc.lpszClassName = "OpenGLContextWindowClass";
 		wc.style = CS_OWNDC;
