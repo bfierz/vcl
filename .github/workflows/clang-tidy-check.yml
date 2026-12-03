@@ -18,7 +18,7 @@ jobs:
     - uses: actions/checkout@v4
 
     # libclang is for the cui tool; Conan installs the other system packages it needs
-    - name: Install clang-tidy
+    - name: Install clang-tidy and libclang
       run: |
         sudo apt-get update
         sudo apt-get install -y --no-install-recommends \
@@ -31,15 +31,17 @@ jobs:
         .venv-conan/bin/pip install -r ci/requirements-conan.txt
         echo "$PWD/.venv-conan/bin" >> "$GITHUB_PATH"
 
-    # Conan package cache, keyed like the Azure jobs on the lockfile and the profile. Bump the
-    # version in the key when the options below change. The cache is saved right after the
-    # install, so a failing clang-tidy run still keeps it.
+    # Conan package cache, keyed on the lockfile, the recipe and the profile. The options below are
+    # not in the key: bump the version in it when they change. A key miss falls back to the newest
+    # cache of the same version, so a lockfile bump only rebuilds what changed. The cache is saved
+    # right after the install, so a failing clang-tidy run still keeps it.
     - name: Restore Conan package cache
       id: conan-cache
       uses: actions/cache/restore@v4
       with:
         path: ${{ env.CONAN_HOME }}/p
-        key: conan-clang-tidy-v1-${{ runner.os }}-${{ hashFiles('conan.lock', 'conan/profiles/linux-gcc') }}
+        key: conan-clang-tidy-v1-${{ runner.os }}-${{ hashFiles('conan.lock', 'conanfile.py', 'conan/profiles/linux-gcc') }}
+        restore-keys: conan-clang-tidy-v1-${{ runner.os }}-
 
     - name: Conan install
       run: |
