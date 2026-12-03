@@ -1,3 +1,6 @@
+# Code shared by the tools
+SUBDIRS(common)
+
 # VCL binary to C translator
 SUBDIRS(bin2c)
 
