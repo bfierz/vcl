@@ -193,3 +193,8 @@ namespace Vcl::Assert
 }
 
 #endif
+
+namespace Vcl { namespace ThrowawayTidyGate {
+	typedef int Index;
+	const char* name = NULL;
+}}
