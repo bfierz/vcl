@@ -43,6 +43,8 @@ jobs:
         key: conan-clang-tidy-v1-${{ runner.os }}-${{ hashFiles('conan.lock', 'conanfile.py', 'conan/profiles/linux-gcc') }}
         restore-keys: conan-clang-tidy-v1-${{ runner.os }}-
 
+    # Dawn's C++20 module interface needs dependency scanning, which CMake 4 only offers for gcc 14
+    # and up; the runner's gcc 13 fails Dawn's configure. VCL only uses Dawn's C API.
     - name: Conan install
       run: |
         conan profile detect --force
@@ -51,6 +53,7 @@ jobs:
           -o '&:with_opengl=True' -o '&:with_egl=True' -o '&:with_vulkan=True' -o '&:with_webgpu=True' \
           -o '&:build_tests=True' -o '&:build_benchmarks=True' -o '&:build_examples=True' -o '&:build_tools=True' \
           -c tools.system.package_manager:mode=install -c tools.system.package_manager:sudo=True \
+          -c 'dawn/*:tools.cmake.cmaketoolchain:extra_variables={"DAWN_SUPPORTS_CXX_MODULES": "OFF"}' \
           --lockfile=conan.lock --build=missing
       # Optional secrets: without them (fork PRs get no secrets) the pinned conan-index clone is used
       env:
