@@ -42,18 +42,17 @@ namespace Vcl::Util::Detail
 	class UncaughtExceptionCounter
 	{
 	public:
-		UncaughtExceptionCounter()
-		: _exceptionCount(std::uncaught_exceptions()) {}
+		UncaughtExceptionCounter() = default;
 
 		UncaughtExceptionCounter(const UncaughtExceptionCounter& other) = default;
 
-		bool isNewUncaughtException() noexcept
+		bool isNewUncaughtException() const noexcept
 		{
 			return std::uncaught_exceptions() > _exceptionCount;
 		}
 
 	private:
-		int _exceptionCount;
+		int _exceptionCount{ std::uncaught_exceptions() };
 	};
 
 	template<typename FunctionType>
