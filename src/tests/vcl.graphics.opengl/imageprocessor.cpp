@@ -234,7 +234,7 @@ TEST(OpenGL, ImageProcessingTaskLuminance)
 
 	float log_lum = half_to_float_fast5(luminance[0]).f;
 	float scaled_lum = roundf(255.0f * std::exp(log_lum));
-	unsigned char lum = (unsigned char)scaled_lum;
+	auto lum = (unsigned char)scaled_lum;
 
 	EXPECT_EQ(127, lum) << "Luminance computation was not successful";
 }

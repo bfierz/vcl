@@ -61,7 +61,7 @@ namespace Vcl::Geometry
 		{
 			// Find the mean point
 			vector_t mu = vector_t::Zero();
-			const real_t size = static_cast<real_t>(points.size());
+			const auto size = static_cast<real_t>(points.size());
 			const real_t inv_size = 1 / size;
 			for (const auto& p : points)
 			{

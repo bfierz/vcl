@@ -159,7 +159,7 @@ namespace Vcl::Mathematics
 	WaveletStack3D::WaveletStack3D(int x_res, int y_res, int z_res)
 	: mResX(x_res), mResY(y_res), mResZ(z_res)
 	{
-		const size_t elem_cnt = static_cast<size_t>(mResX * mResY * mResZ);
+		const auto elem_cnt = static_cast<size_t>(mResX * mResY * mResZ);
 		mBufferInput = new float[elem_cnt];
 		mBufferLowFreq = new float[elem_cnt];
 		mBufferHighFreq = new float[elem_cnt];
@@ -282,7 +282,7 @@ namespace Vcl::Mathematics
 		// Create the image stack
 		for (size_t x = 0; x < static_cast<size_t>(levels); x++)
 		{
-			const size_t curr_elem_cnt = static_cast<size_t>(currentXRes * currentYRes * currentZRes);
+			const auto curr_elem_cnt = static_cast<size_t>(currentXRes * currentYRes * currentZRes);
 			if (mStack[x] == nullptr) mStack[x] = new float[curr_elem_cnt];
 			if (mCoeff[x] == nullptr) mCoeff[x] = new float[curr_elem_cnt];
 
@@ -320,7 +320,7 @@ namespace Vcl::Mathematics
 			mStack.resize(1, nullptr);
 		}
 
-		const size_t elem_cnt = static_cast<size_t>(mResX * mResY * mResZ);
+		const auto elem_cnt = static_cast<size_t>(mResX * mResY * mResZ);
 		if (mStack[0] == nullptr) mStack[0] = new float[elem_cnt];
 
 		Decompose(data, mBufferLowFreq, mBufferHighFreq, mBufferHalfSize, mResX, mResY, mResZ);

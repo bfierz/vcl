@@ -59,9 +59,9 @@ namespace Vcl::Graphics::Runtime::OpenGL
 	void TextureCube::updateImpl(const TextureResource& data)
 	{
 		ImageFormat img_fmt = toImageFormat(data.Format != SurfaceFormat::Unknown ? data.Format : format());
-		GLsizei w = (GLsizei)data.Width;
-		GLsizei h = (GLsizei)data.Height;
-		GLsizei mip = (GLsizei)data.MipMap;
+		auto w = (GLsizei)data.Width;
+		auto h = (GLsizei)data.Height;
+		auto mip = (GLsizei)data.MipMap;
 
 #if defined(VCL_GL_ARB_direct_state_access)
 		glTextureSubImage3D(_glId, mip, 0, 0, 0, w, h, 6, img_fmt.Format, img_fmt.Type, data.data());

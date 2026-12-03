@@ -79,8 +79,8 @@ void consecutiveLayoutTest(size_t size)
 		data1.template at<float>(i) = ref_data[i];
 	}
 
-	const size_t cRows = static_cast<size_t>(ROWS);
-	const size_t cCols = static_cast<size_t>(COLS);
+	const auto cRows = static_cast<size_t>(ROWS);
+	const auto cCols = static_cast<size_t>(COLS);
 
 	float* data_ptr0 = data0.data();
 	float* data_ptr1 = data1.data();
@@ -157,9 +157,9 @@ void stridedLayoutTest(size_t size)
 		data1.template at<float>(i) = ref_data[i];
 	}
 
-	const size_t cStride = static_cast<size_t>(STRIDE);
-	const size_t cRows = static_cast<size_t>(ROWS);
-	const size_t cCols = static_cast<size_t>(COLS);
+	const auto cStride = static_cast<size_t>(STRIDE);
+	const auto cRows = static_cast<size_t>(ROWS);
+	const auto cCols = static_cast<size_t>(COLS);
 
 	float* data_ptr0 = data0.data();
 	float* data_ptr1 = data1.data();

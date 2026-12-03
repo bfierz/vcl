@@ -283,7 +283,7 @@ TEST(RttiTest, DefaultConstructor)
 	Constructor<BaseObject> def_constr{};
 
 	// Allocate memory for the test object
-	BaseObject* obj = (BaseObject*)malloc(sizeof(BaseObject));
+	auto* obj = (BaseObject*)malloc(sizeof(BaseObject));
 
 	// Calls the default ctor
 	def_constr.call(obj);
@@ -369,7 +369,7 @@ TEST(RttiTest, SimpleConstructor)
 	EXPECT_EQ(def_constr.param(0).data().name(), "Name");
 
 	// Allocate memory for the test object
-	BaseObject* obj = (BaseObject*)malloc(sizeof(BaseObject));
+	auto* obj = (BaseObject*)malloc(sizeof(BaseObject));
 
 	// Calls the default ctor
 	def_constr.call(obj, "String");

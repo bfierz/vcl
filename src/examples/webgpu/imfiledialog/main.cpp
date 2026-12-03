@@ -57,7 +57,7 @@ public:
 			return (void*)std::get<1>(texture_data);
 		};
 		ifd::FileDialog::Instance().DeleteTexture = [this](void* tex) {
-			WGPUTextureView tex_view = (WGPUTextureView)((uintptr_t)tex);
+			auto tex_view = (WGPUTextureView)((uintptr_t)tex);
 			auto entry = fi_img_cache.find(tex_view);
 			wgpuTextureRelease(entry->second);
 			wgpuTextureViewRelease(tex_view);

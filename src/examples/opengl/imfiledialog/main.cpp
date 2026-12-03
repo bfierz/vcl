@@ -70,7 +70,7 @@ public:
 			return (void*)tex;
 		};
 		ifd::FileDialog::Instance().DeleteTexture = [this](void* tex) {
-			GLuint tex_id = (GLuint)((uintptr_t)tex);
+			auto tex_id = (GLuint)((uintptr_t)tex);
 			//fi_img_cache.erase(fi_img_cache.find(tex_id));
 			glDeleteTextures(1, &tex_id);
 		};
