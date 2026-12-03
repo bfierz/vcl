@@ -17,7 +17,8 @@ RUN apt-get update && apt-get install -y software-properties-common \
 
 # Core build deps, C++ toolchains, debuggers, helpers and the runtime and development bits for
 # the GUI, OpenGL, Vulkan (lavapipe) and the noVNC stack. The list is sorted alphabetically.
-# - clang-format is 18 on Ubuntu 24.04; .github/workflows/clang-format-check.yml must use the same major version
+# - clang-format and clang-tidy are 18 on Ubuntu 24.04; .github/workflows/clang-format-check.yml and
+#   clang-tidy-check.yml must use the same major version
 # - GLEW, the Vulkan headers/loader and glslc come from Conan; egl/system checks for libegl-dev
 # - Conan's vulkan-loader builds its X11/XCB/Wayland window-system support from the lib*-dev packages
 RUN apt-get update && apt-get install -y --no-install-recommends \

@@ -1,0 +1,86 @@
+# The curated check set (.clang-tidy, docs/adr/0002-cpp17-idioms-enforced-by-clang-tidy.md) over
+# the whole tree. One Linux configuration that reaches every Linux-buildable backend: Release,
+# AVX 2, OpenGL, EGL, Vulkan and WebGPU, with tests, benchmarks, examples and tools.
+# .clang-tidy sets WarningsAsErrors, so any diagnostic fails the job.
+name: clang-tidy Check
+on: [push, pull_request]
+jobs:
+  clang-tidy:
+    name: clang-tidy Check
+    runs-on: ubuntu-24.04
+    env:
+      # Keep in sync with clang-format-check.yml and the clang-tidy package in
+      # .devcontainer/Dockerfile (Ubuntu 24.04 ships 18). The check set is defined for 18.
+      CLANG_TIDY_VERSION: '18'
+      CONAN_HOME: ${{ github.workspace }}/.conan2
+      BUILD_DIR: build/Release
+    steps:
+    - uses: actions/checkout@v4
+
+    # libclang is for the cui tool; Conan installs the other system packages it needs
+    - name: Install clang-tidy
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          clang-tidy-${CLANG_TIDY_VERSION} libclang-${CLANG_TIDY_VERSION}-dev
+        clang-tidy-${CLANG_TIDY_VERSION} --version
+
+    - name: Install Conan
+      run: |
+        python3 -m venv .venv-conan
+        .venv-conan/bin/pip install -r ci/requirements-conan.txt
+        echo "$PWD/.venv-conan/bin" >> "$GITHUB_PATH"
+
+    # Conan package cache, keyed like the Azure jobs on the lockfile and the profile. Bump the
+    # version in the key when the options below change. The cache is saved right after the
+    # install, so a failing clang-tidy run still keeps it.
+    - name: Restore Conan package cache
+      id: conan-cache
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ env.CONAN_HOME }}/p
+        key: conan-clang-tidy-v1-${{ runner.os }}-${{ hashFiles('conan.lock', 'conan/profiles/linux-gcc') }}
+
+    - name: Conan install
+      run: |
+        conan profile detect --force
+        bash ci/conan-setup-remotes.sh
+        conan install . -pr:h=conan/profiles/linux-gcc -pr:b=default -s build_type=Release \
+          -o '&:with_opengl=True' -o '&:with_egl=True' -o '&:with_vulkan=True' -o '&:with_webgpu=True' \
+          -o '&:build_tests=True' -o '&:build_benchmarks=True' -o '&:build_examples=True' -o '&:build_tools=True' \
+          -c tools.system.package_manager:mode=install -c tools.system.package_manager:sudo=True \
+          --lockfile=conan.lock --build=missing
+      # Optional secrets: without them (fork PRs get no secrets) the pinned conan-index clone is used
+      env:
+        VCL_CONAN_B4Z_URL: ${{ secrets.VCL_CONAN_B4Z_URL }}
+        CONAN_LOGIN_USERNAME_B4Z: ${{ secrets.CONAN_LOGIN_USERNAME_B4Z }}
+        CONAN_PASSWORD_B4Z: ${{ secrets.CONAN_PASSWORD_B4Z }}
+
+    - name: Save Conan package cache
+      if: steps.conan-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: ${{ env.CONAN_HOME }}/p
+        key: ${{ steps.conan-cache.outputs.cache-primary-key }}
+
+    # The configure writes compile_commands.json. Ubuntu keeps libclang's header and library
+    # under /usr/lib/llvm-18, outside the default search paths.
+    - name: Configure
+      run: |
+        cmake --preset conan-release -DVCL_VECTORIZE:STRING="AVX 2" \
+          -DLIBCLANG_INCLUDE_DIR=/usr/lib/llvm-${CLANG_TIDY_VERSION}/include \
+          -DLIBCLANG_LIBRARY=/usr/lib/llvm-${CLANG_TIDY_VERSION}/lib/libclang.so
+
+    # Sources include the headers that glslc and bin2c generate at build time
+    - name: Generate the shader headers
+      run: |
+        mapfile -t generated < <(ninja -C "$BUILD_DIR" -t targets all | sed -n 's/^\([^:]*\.spv\.\(h\|cpp\)\): .*/\1/p')
+        echo "${#generated[@]} generated files"
+        if (( ${#generated[@]} )); then ninja -C "$BUILD_DIR" "${generated[@]}"; fi
+
+    # The file argument limits the run to VCL's sources (the Dear ImGui backends compiled from the
+    # Conan package are left out). An absolute path keeps the header filter of .clang-tidy working.
+    - name: Run clang-tidy
+      run: |
+        run-clang-tidy-${CLANG_TIDY_VERSION} -clang-tidy-binary clang-tidy-${CLANG_TIDY_VERSION} \
+          -p "$BUILD_DIR" -quiet -j "$(nproc)" "$PWD/src/"

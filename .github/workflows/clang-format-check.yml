@@ -10,7 +10,7 @@ jobs:
     - name: Run clang-format style check for C/C++ programs.
       uses: jidicula/clang-format-action@v4.18.0
       with:
-        # Keep in sync with the clang-format package in .devcontainer/Dockerfile (Ubuntu 24.04 ships 18)
+        # Keep in sync with clang-tidy-check.yml and the clang-format package in .devcontainer/Dockerfile (Ubuntu 24.04 ships 18)
         clang-format-version: '18'
         check-path: 'src'
         exclude-regex: '.*/3rdparty/.*|.*/simd/detail/.*|.*/math/mcadams/.*|.*/tests/vcl.geometry/ref/.*'

@@ -71,7 +71,11 @@ run-clang-tidy-18 -clang-tidy-binary clang-tidy-18 -p build/Release "$PWD/src/" 
 ```
 
 `run-clang-tidy-18` calls a plain `clang-tidy` unless `-clang-tidy-binary` names the versioned one.
-Every diagnostic is an error, so until the tree is clean an attached build stops at the first file that has one.
+Every diagnostic is an error, so an attached build stops at the first file that has one.
+
+The `clang-tidy Check` workflow (`.github/workflows/clang-tidy-check.yml`) is the CI gate: on every push and pull request it runs the same `run-clang-tidy-18` command over the whole tree, and any diagnostic fails it.
+It checks one Linux configuration that reaches every Linux-buildable backend: Release, `VCL_VECTORIZE="AVX 2"`, `with_opengl`, `with_egl`, `with_vulkan` and `with_webgpu`, with tests, benchmarks, examples and tools.
+Code outside that configuration (D3D12, CUDA, OpenCL, other ISAs) is not checked by CI.
 
 C++ feature matrices:
 A good overview on the feature support for different compiler versions can be found here: https://en.cppreference.com/w/cpp/compiler_support
