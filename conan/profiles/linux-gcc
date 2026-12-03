@@ -5,6 +5,12 @@ include(default)
 compiler.cppstd=17
 # Dawn needs C++20 to build; VCL only uses its C API (webgpu.h)
 dawn/*:compiler.cppstd=20
+# Match the binaries ConanCenter publishes, so these aren't built from source. abseil and gtest
+# turn off cppstd compatibility and only ship gnu17; gnu17 and 17 are the same standard level.
+abseil/*:compiler.cppstd=gnu17
+gtest/*:compiler.cppstd=gnu17
+# spirv-cross cci.20211113 only ships gcc 11 binaries; libstdc++ keeps them link-compatible with gcc 13
+spirv-cross/*:compiler.version=11
 compiler.libcxx=libstdc++11
 
 [options]
