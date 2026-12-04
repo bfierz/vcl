@@ -313,9 +313,9 @@ namespace Vcl::Geometry
 
 		// Create the positions
 		size_t index = 0;
-		float fstacks = static_cast<float>(stacks);
-		float fslices = static_cast<float>(slices);
-		float pi = Mathematics::pi<float>();
+		auto fstacks = static_cast<float>(stacks);
+		auto fslices = static_cast<float>(slices);
+		auto pi = Mathematics::pi<float>();
 
 		positions[index].y() = center.y() + radius;
 		positions[index].z() = 0;
@@ -323,14 +323,14 @@ namespace Vcl::Geometry
 		index++;
 		for (unsigned int i = 1; i < static_cast<unsigned int>(stacks); ++i)
 		{
-			float fi = static_cast<float>(i);
+			auto fi = static_cast<float>(i);
 			float rad_y = pi / 2.0f - fi / fstacks * pi;
 			float sin_y = sin(rad_y);
 			float cos_y = cos(rad_y);
 
 			for (unsigned int j = 0; j <= static_cast<unsigned int>(slices); ++j)
 			{
-				float fj = static_cast<float>(j);
+				auto fj = static_cast<float>(j);
 				float rad_xz = fj / fslices * 2.0f * pi;
 				float sin_xz = sin(rad_xz - pi);
 				float cos_xz = cos(rad_xz - pi);
@@ -412,10 +412,10 @@ namespace Vcl::Geometry
 		const unsigned int nr_vertices = nr_handle_vertices + nr_head_vertices;
 		const unsigned int nr_indices = (nr_handle_faces + nr_head_faces) * 3;
 
-		const float fslices = static_cast<float>(slices);
-		const unsigned int stride = static_cast<unsigned int>(slices);
+		const auto fslices = static_cast<float>(slices);
+		const auto stride = static_cast<unsigned int>(slices);
 
-		const float pi = Mathematics::pi<float>();
+		const auto pi = Mathematics::pi<float>();
 
 		std::vector<Vector3f> positions{ nr_vertices };
 		std::vector<Vector3f> normals{ nr_vertices };
@@ -431,7 +431,7 @@ namespace Vcl::Geometry
 		index++;
 		for (unsigned int j = 0; j < static_cast<unsigned int>(slices); ++j)
 		{
-			float fj = static_cast<float>(j);
+			auto fj = static_cast<float>(j);
 			float rad_xz = fj / fslices * 2.0f * pi;
 			float sin_xz = sin(rad_xz - pi);
 			float cos_xz = cos(rad_xz - pi);
@@ -463,7 +463,7 @@ namespace Vcl::Geometry
 		index++;
 		for (unsigned int j = 0; j < static_cast<unsigned int>(slices); ++j)
 		{
-			float fj = static_cast<float>(j);
+			auto fj = static_cast<float>(j);
 			float rad_xz = fj / fslices * 2.0f * pi;
 			float sin_xz = sin(rad_xz - pi);
 			float cos_xz = cos(rad_xz - pi);

@@ -127,7 +127,7 @@ TEST_F(VulkanBufferTest, CopyBuffer)
 	};
 	Vulkan::Buffer read_buffer(_context.get(), read_buffer_desc);
 
-	unsigned* mem = (unsigned*)write_buffer.memory()->map(0, 1024);
+	auto* mem = (unsigned*)write_buffer.memory()->map(0, 1024);
 	for (int i = 0; i < 256; i++)
 		mem[i] = 0xDEADC0DE;
 	write_buffer.memory()->unmap();
