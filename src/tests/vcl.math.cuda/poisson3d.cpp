@@ -123,30 +123,31 @@ TEST(Poisson3DCuda, MakeStencilShiftsOnlyActiveCells)
 	for (const auto& matrix : { ctx_cpu.matrix(), ctx_dev.matrix() })
 	{
 		// Ac, Ax_l, Ax_r, Ay_l, Ay_r, Az_l, Az_r
-		std::array<std::vector<float>, 7> A;
+		std::array<std::vector<float>, 7> coeffs;
 		for (int i = 0; i < 7; i++)
 		{
-			A[i].assign(n, -1.0f);
-			queue->read(A[i].data(), matrix[i], true);
+			// Fill with a value the stencil never produces, so an unwritten coefficient shows up
+			coeffs[i].assign(n, -1.0f);
+			queue->read(coeffs[i].data(), matrix[i], true);
 		}
 
 		// Masked cells have an empty stencil, regardless of o
 		for (int idx : { 0, 13 })
 			for (int i = 0; i < 7; i++)
-				EXPECT_EQ(A[i][idx], 0.0f) << "Masked cell " << idx << ", coefficient " << i;
+				EXPECT_EQ(coeffs[i][idx], 0.0f) << "Masked cell " << idx << ", coefficient " << i;
 
 		// Active corner (2, 2, 2): three neighbours, all on the left
 		const std::array<float, 7> corner = { 24.0f + o, -8.0f, 0.0f, -8.0f, 0.0f, -8.0f, 0.0f };
 		for (int i = 0; i < 7; i++)
-			EXPECT_FLOAT_EQ(A[i][26], corner[i]) << "Corner cell, coefficient " << i;
+			EXPECT_FLOAT_EQ(coeffs[i][26], corner[i]) << "Corner cell, coefficient " << i;
 
 		// Active cell (1, 0, 0) on the grid edge: four neighbours
 		const std::array<float, 7> edge = { 32.0f + o, -8.0f, -8.0f, 0.0f, -8.0f, 0.0f, -8.0f };
 		for (int i = 0; i < 7; i++)
-			EXPECT_FLOAT_EQ(A[i][1], edge[i]) << "Edge cell, coefficient " << i;
+			EXPECT_FLOAT_EQ(coeffs[i][1], edge[i]) << "Edge cell, coefficient " << i;
 
 		// Active face centre (1, 1, 0): five neighbours
-		EXPECT_FLOAT_EQ(A[0][4], 40.0f + o);
+		EXPECT_FLOAT_EQ(coeffs[0][4], 40.0f + o);
 	}
 
 	default_ctx->release(skip_dev);
