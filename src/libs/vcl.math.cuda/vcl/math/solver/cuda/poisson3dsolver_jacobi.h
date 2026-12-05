@@ -104,7 +104,7 @@ namespace Vcl::Mathematics::Solver::Cuda
 		//! Laplacian matrix (center, x(l/r), y(l/r), z(l/r))
 		std::array<ref_ptr<Compute::Cuda::Buffer>, 7> _laplacian;
 
-		//! Left-hand side
+		//! Unknowns (solution vector)
 		PoissonVector<float> _unknowns;
 
 		//! Right-hand side
