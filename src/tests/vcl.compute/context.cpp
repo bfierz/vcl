@@ -86,6 +86,22 @@ namespace
 	class FakeContext : public Vcl::Compute::Context
 	{
 	public:
+		FakeContext() = default;
+		FakeContext(const FakeContext&) = delete;
+		FakeContext& operator=(const FakeContext&) = delete;
+
+		//! owner_ptr does not delete, so destroy what the test left alive.
+		//! Keeps the live counters independent of test order and repetition.
+		~FakeContext() override
+		{
+			for (auto& p : _buffers)
+				delete p.get();
+			for (auto& p : _modules)
+				delete p.get();
+			for (auto& p : _queues)
+				delete p.get();
+		}
+
 		ref_ptr<Vcl::Compute::Module> createModuleFromSource(const int8_t*, size_t) override
 		{
 			_modules.emplace_back(Vcl::Core::make_owner<FakeModule>());
