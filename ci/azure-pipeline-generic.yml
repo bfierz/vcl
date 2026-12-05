@@ -164,6 +164,8 @@ steps:
       if ($LastExitCode -ne "0") { exit $LastExitCode }
       cmake --build $(buildDir) --config $(buildConfig) --target vcl.components.test
       if ($LastExitCode -ne "0") { exit $LastExitCode }
+      cmake --build $(buildDir) --config $(buildConfig) --target vcl.compute.test
+      if ($LastExitCode -ne "0") { exit $LastExitCode }
       cmake --build $(buildDir) --config $(buildConfig) --target vcl.geometry.test
       if ($LastExitCode -ne "0") { exit $LastExitCode }
       cmake --build $(buildDir) --config $(buildConfig) --target vcl.math.test

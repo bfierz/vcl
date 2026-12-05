@@ -36,6 +36,7 @@
 #include <vcl/compute/cuda/buffer.h>
 #include <vcl/compute/cuda/context.h>
 #include <vcl/compute/cuda/module.h>
+#include <vcl/math/solver/cuda/poissonvector.h>
 #include <vcl/math/solver/jacobi.h>
 #include <vcl/math/solver/poisson.h>
 
@@ -68,6 +69,14 @@ namespace Vcl::Mathematics::Solver::Cuda
 		//! \name Access internal solver state
 		//! \{
 		std::array<ref_ptr<Compute::Cuda::Buffer>, 7> matrix() const { return _laplacian; }
+
+		//! \returns How the unknowns were passed. If host-mapped, the context owns
+		//!          the device buffer; otherwise it borrows the caller's buffer.
+		PoissonVectorBinding unknownsBinding() const { return _unknowns.binding; }
+
+		//! \returns How the right-hand side was passed. If host-mapped, the context
+		//!          owns the device buffer; otherwise it borrows the caller's buffer.
+		PoissonVectorBinding rhsBinding() const { return _rhs.binding; }
 		//! \}
 
 		//! \name Interface implementation
@@ -95,11 +104,11 @@ namespace Vcl::Mathematics::Solver::Cuda
 		//! Laplacian matrix (center, x(l/r), y(l/r), z(l/r))
 		std::array<ref_ptr<Compute::Cuda::Buffer>, 7> _laplacian;
 
-		//! Left-hand side
-		std::tuple<ref_ptr<Compute::Cuda::Buffer>, map_t> _unknowns;
+		//! Unknowns (solution vector)
+		PoissonVector<float> _unknowns;
 
 		//! Right-hand side
-		std::tuple<ref_ptr<Compute::Cuda::Buffer>, map_t> _rhs;
+		PoissonVector<const float> _rhs;
 
 		//! Temporary buffer for the updated solution
 		ref_ptr<Compute::Cuda::Buffer> _next;

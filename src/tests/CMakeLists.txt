@@ -36,7 +36,8 @@ add_subdirectory(vcl.core)
 add_subdirectory(vcl.geometry)
 add_subdirectory(vcl.math)
 add_subdirectory(vcl.components)
-set(test_project vcl.core.test vcl.geometry.test vcl.math.test vcl.components.test)
+add_subdirectory(vcl.compute)
+set(test_project vcl.core.test vcl.geometry.test vcl.math.test vcl.components.test vcl.compute.test)
 
 # D3D12 related tests
 if(VCL_D3D12_SUPPORT)
