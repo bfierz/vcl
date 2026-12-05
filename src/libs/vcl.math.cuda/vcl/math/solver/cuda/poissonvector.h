@@ -69,8 +69,9 @@ namespace Vcl::Mathematics::Solver::Cuda
 		//! \returns True if the caller passed host memory
 		bool isHostMapped() const { return binding == PoissonVectorBinding::HostMapped; }
 
-		//! \returns True if the context allocated `device` and must release it
-		bool ownsDevice() const { return binding == PoissonVectorBinding::HostMapped; }
+		//! \returns True if the context allocated `device` and must release it.
+		//!          Only host-mapped vectors get a device buffer of their own.
+		bool ownsDevice() const { return isHostMapped(); }
 
 		//! Use host memory, with a device buffer the context allocated
 		void mapHost(Compute::Context& ctx, T* data, size_t size)
