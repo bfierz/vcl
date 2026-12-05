@@ -36,14 +36,22 @@
 
 namespace Vcl::Mathematics::Solver::Cuda
 {
+	//! How the caller passed a vector of a CUDA Poisson solver
+	enum class PoissonVectorBinding
+	{
+		//! No data was set yet
+		None,
+
+		//! The caller passed host memory. The context borrows it and owns the
+		//! device buffer it allocated as a working copy.
+		HostMapped,
+
+		//! The caller passed a device buffer. The context borrows it, and there
+		//! is no host memory.
+		BorrowedDevice
+	};
+
 	//! \brief One vector of a CUDA Poisson solver (unknowns or right-hand side)
-	//!
-	//! The vector either mirrors host memory the caller passed in, or uses a
-	//! device buffer the caller passed in:
-	//! - Host-mapped: the host memory is borrowed, and the context owns the
-	//!   device buffer it allocated as a working copy.
-	//! - Device: the caller's device buffer is borrowed, and there is no host
-	//!   memory.
 	//!
 	//! \tparam T `float` for the unknowns, `const float` for the right-hand side
 	template<typename T>
@@ -52,14 +60,17 @@ namespace Vcl::Mathematics::Solver::Cuda
 		//! Device buffer the solver works on
 		ref_ptr<Compute::Cuda::Buffer> device;
 
-		//! Host memory the caller passed in, nullptr if the caller passed a device buffer
+		//! Host memory the caller passed in, nullptr unless the vector is host-mapped
 		T* host{ nullptr };
 
-		//! True if the context allocated `device` and must release it
-		bool ownsDevice{ false };
+		//! How the caller passed the vector
+		PoissonVectorBinding binding{ PoissonVectorBinding::None };
 
 		//! \returns True if the caller passed host memory
-		bool isHostMapped() const { return host != nullptr; }
+		bool isHostMapped() const { return binding == PoissonVectorBinding::HostMapped; }
+
+		//! \returns True if the context allocated `device` and must release it
+		bool ownsDevice() const { return binding == PoissonVectorBinding::HostMapped; }
 
 		//! Use host memory, with a device buffer the context allocated
 		void mapHost(Compute::Context& ctx, T* data, size_t size)
@@ -67,7 +78,7 @@ namespace Vcl::Mathematics::Solver::Cuda
 			release(ctx);
 			device = static_pointer_cast<Compute::Cuda::Buffer>(ctx.createBuffer(Compute::BufferAccess::None, size * sizeof(std::remove_const_t<T>)));
 			host = data;
-			ownsDevice = true;
+			binding = PoissonVectorBinding::HostMapped;
 		}
 
 		//! Use the caller's device buffer
@@ -75,18 +86,17 @@ namespace Vcl::Mathematics::Solver::Cuda
 		{
 			release(ctx);
 			device = buffer;
-			host = nullptr;
-			ownsDevice = false;
+			binding = PoissonVectorBinding::BorrowedDevice;
 		}
 
 		//! Release the device buffer if the context owns it, and forget the data
 		void release(Compute::Context& ctx)
 		{
-			if (ownsDevice && device)
+			if (ownsDevice() && device)
 				ctx.release(device);
 			device = nullptr;
 			host = nullptr;
-			ownsDevice = false;
+			binding = PoissonVectorBinding::None;
 		}
 	};
 }

@@ -70,18 +70,13 @@ namespace Vcl::Mathematics::Solver::Cuda
 		//! \{
 		std::array<ref_ptr<Compute::Cuda::Buffer>, 7> matrix() const { return _laplacian; }
 
-		//! \returns True if the unknowns were passed as host memory, which the
-		//!          context copies to and from a device buffer it owns
-		bool unknownsHostMapped() const { return _unknowns.isHostMapped(); }
+		//! \returns How the unknowns were passed. If host-mapped, the context owns
+		//!          the device buffer; otherwise it borrows the caller's buffer.
+		PoissonVectorBinding unknownsBinding() const { return _unknowns.binding; }
 
-		//! \returns True if the context owns the device buffer of the unknowns
-		bool ownsUnknownsBuffer() const { return _unknowns.ownsDevice; }
-
-		//! \returns True if the right-hand side was passed as host memory
-		bool rhsHostMapped() const { return _rhs.isHostMapped(); }
-
-		//! \returns True if the context owns the device buffer of the right-hand side
-		bool ownsRhsBuffer() const { return _rhs.ownsDevice; }
+		//! \returns How the right-hand side was passed. If host-mapped, the context
+		//!          owns the device buffer; otherwise it borrows the caller's buffer.
+		PoissonVectorBinding rhsBinding() const { return _rhs.binding; }
 		//! \}
 
 		//! \name Interface implementation
