@@ -34,7 +34,8 @@
 #include <vcl/compute/cuda/buffer.h>
 #include <vcl/compute/cuda/context.h>
 
-namespace Vcl { namespace Mathematics { namespace Solver { namespace Cuda {
+namespace Vcl::Mathematics::Solver::Cuda
+{
 	//! \brief One vector of a CUDA Poisson solver (unknowns or right-hand side)
 	//!
 	//! The vector either mirrors host memory the caller passed in, or uses a
@@ -88,4 +89,4 @@ namespace Vcl { namespace Mathematics { namespace Solver { namespace Cuda {
 			ownsDevice = false;
 		}
 	};
-}}}}
+}
