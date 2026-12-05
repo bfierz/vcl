@@ -39,6 +39,44 @@ VCL_BEGIN_EXTERNAL_HEADERS
 #include <gtest/gtest.h>
 VCL_END_EXTERNAL_HEADERS
 
+TEST(Poisson1D, MakeStencilShiftsOnlyActiveCells)
+{
+	using namespace Vcl::Mathematics::Solver;
+	using map_t = Eigen::Map<Eigen::VectorXf>;
+
+	// 4 cells, h = 0.5 and k = -2: every neighbour coefficient is k / h^2 = -8,
+	// so the Laplacian part of Ac is 8 times the number of neighbours.
+	const float o = 1.5f;
+	const int n = 4;
+
+	// Mask the left end and one cell away from the grid edge
+	std::vector<unsigned char> skip = { 1, 0, 1, 0 };
+
+	Eigen::VectorXf Ac(n), Ax_l(n), Ax_r(n);
+	makePoissonStencil<float>(
+		n, 0.5f, -2.0f, o,
+		map_t{ Ac.data(), n }, map_t{ Ax_l.data(), n }, map_t{ Ax_r.data(), n },
+		{ skip.data(), n });
+
+	// Masked cells have an empty stencil, regardless of o
+	for (int idx : { 0, 2 })
+	{
+		EXPECT_EQ(Ac[idx], 0.0f) << "Masked cell " << idx;
+		EXPECT_EQ(Ax_l[idx], 0.0f);
+		EXPECT_EQ(Ax_r[idx], 0.0f);
+	}
+
+	// Active cell away from the grid edge: two neighbours
+	EXPECT_FLOAT_EQ(Ac[1], 16.0f + o);
+	EXPECT_FLOAT_EQ(Ax_l[1], -8.0f);
+	EXPECT_FLOAT_EQ(Ax_r[1], -8.0f);
+
+	// Active right end: one neighbour, on the left
+	EXPECT_FLOAT_EQ(Ac[3], 8.0f + o);
+	EXPECT_FLOAT_EQ(Ax_l[3], -8.0f);
+	EXPECT_FLOAT_EQ(Ax_r[3], 0.0f);
+}
+
 TEST(Poisson1D, SimpleJacobiIdentityReference)
 {
 	using namespace Vcl::Mathematics::Solver;
@@ -118,4 +156,40 @@ TEST(Poisson1D, SimpleCgNoBlocker)
 	Eigen::VectorXf lhs;
 	lhs.setZero(nr_pts);
 	runPoissonTest<ConjugateGradients, Poisson1DCgCtx<float>, unsigned int>(nr_pts, h, lhs, rhs, sol, skip, nr_pts, 3e-4f);
+}
+
+TEST(Poisson1D, SimpleJacobiScaledAndShifted)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	float h;
+	Eigen::VectorXf rhs, sol;
+	std::vector<unsigned char> skip;
+	unsigned int nr_pts = createPoisson1DProblem(h, rhs, sol, skip);
+
+	const float k = -2.0f;
+	const float o = 5.0f;
+	shiftPoissonProblem(k, o, rhs, sol, skip);
+
+	Eigen::VectorXf lhs;
+	lhs.setZero(sol.size());
+	runPoissonTest<Jacobi, Poisson1DJacobiCtx<float>, unsigned int>(nr_pts, h, lhs, rhs, sol, skip, 1000, 5e-3f, k, o);
+}
+
+TEST(Poisson1D, SimpleCgScaledAndShifted)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	float h;
+	Eigen::VectorXf rhs, sol;
+	std::vector<unsigned char> skip;
+	unsigned int nr_pts = createPoisson1DProblem(h, rhs, sol, skip);
+
+	const float k = -2.0f;
+	const float o = 5.0f;
+	shiftPoissonProblem(k, o, rhs, sol, skip);
+
+	Eigen::VectorXf lhs;
+	lhs.setZero(sol.size());
+	runPoissonTest<ConjugateGradients, Poisson1DCgCtx<float>, unsigned int>(nr_pts, h, lhs, rhs, sol, skip, nr_pts, 3e-4f, k, o);
 }

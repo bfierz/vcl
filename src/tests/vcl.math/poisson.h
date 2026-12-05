@@ -265,15 +265,30 @@ inline unsigned int createPoisson3DProblem(float& h, Eigen::VectorXf& rhs, Eigen
 	return nr_pts;
 }
 
-template<typename Solver, typename Ctx, typename Dim>
-void runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs, const Eigen::VectorXf& sol, const std::vector<unsigned char>& skip, int max_iters, float eps)
+// Turns a problem with rhs = -Laplace(sol) into one for (k * Laplace + o) * sol = rhs.
+// Masked cells get a nonzero right-hand side that the solver has to ignore.
+inline void shiftPoissonProblem(float k, float o, Eigen::VectorXf& rhs, const Eigen::VectorXf& sol, const std::vector<unsigned char>& skip)
 {
+	for (Eigen::VectorXf::Index i = 0; i < rhs.size(); i++)
+	{
+		if (skip[i] != 0)
+			rhs(i) = 1;
+		else
+			rhs(i) = -k * rhs(i) + o * sol(i);
+	}
+}
+
+template<typename Solver, typename Ctx, typename Dim>
+void runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs, const Eigen::VectorXf& sol, const std::vector<unsigned char>& skip, int max_iters, float eps, float k = -1, float o = 0)
+{
+	const Eigen::VectorXf initial = lhs;
+
 	Eigen::Map<Eigen::VectorXf> x(lhs.data(), lhs.size());
 	Eigen::Map<Eigen::VectorXf> y(rhs.data(), rhs.size());
 	Eigen::Map<const Eigen::Matrix<unsigned char, Eigen::Dynamic, 1>> boundary(skip.data(), (int64_t)skip.size());
 
 	Ctx ctx{ dim };
-	ctx.updatePoissonStencil(h, -1, 0, boundary);
+	ctx.updatePoissonStencil(h, k, o, boundary);
 	ctx.setData(x, y);
 
 	// Execute the poisson solver
@@ -291,4 +306,11 @@ void runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs
 
 	Eigen::VectorXf::Index max_err_idx;
 	EXPECT_LE(err.maxCoeff(&max_err_idx), eps) << "Maximum error at index " << max_err_idx;
+
+	// Masked cells keep their initial value
+	for (Eigen::VectorXf::Index i = 0; i < lhs.size(); i++)
+	{
+		if (skip[i] != 0)
+			EXPECT_EQ(lhs(i), initial(i)) << "Masked cell " << i << " changed";
+	}
 }

@@ -28,7 +28,9 @@
 #include <vcl/config/eigen.h>
 
 // C++ standard library
+#include <array>
 #include <random>
+#include <vector>
 
 // Include the relevant parts from the library
 #include <vcl/math/solver/poisson3dsolver_cg.h>
@@ -88,6 +90,69 @@ TEST(Poisson3DCuda, MakeStencil)
 	default_ctx->release(skip_dev);
 }
 
+TEST(Poisson3DCuda, MakeStencilShiftsOnlyActiveCells)
+{
+	using namespace Vcl::Core;
+	using namespace Vcl::Compute::Cuda;
+	using namespace Vcl::Mathematics::Solver;
+
+	using Vcl::Compute::BufferAccess;
+	using Vcl::Compute::BufferView;
+
+	auto queue = default_ctx->defaultQueue();
+
+	// 3x3x3 grid, h = 0.5 and k = -2: every neighbour coefficient is k / h^2 = -8,
+	// so the Laplacian part of Ac is 8 times the number of neighbours.
+	const float o = 1.5f;
+	const int n = 27;
+
+	// Mask the corner (0, 0, 0) and the centre (1, 1, 1)
+	std::vector<unsigned char> skip_cpu(n, 0);
+	skip_cpu[0] = 1;
+	skip_cpu[13] = 1;
+	auto skip_dev = static_pointer_cast<Buffer>(default_ctx->createBuffer(BufferAccess::None, n * sizeof(unsigned char)));
+	queue->write(BufferView{ skip_dev }, skip_cpu.data(), false);
+
+	// Stencil built on the host and by the stencil kernel
+	Cuda::Poisson3DJacobiCtx ctx_cpu{ default_ctx, queue, { 3, 3, 3 } };
+	ctx_cpu.updatePoissonStencil(0.5f, -2.0f, o, { skip_cpu.data(), n });
+
+	Cuda::Poisson3DJacobiCtx ctx_dev{ default_ctx, queue, { 3, 3, 3 } };
+	ctx_dev.updatePoissonStencil(0.5f, -2.0f, o, *skip_dev);
+
+	for (const auto& matrix : { ctx_cpu.matrix(), ctx_dev.matrix() })
+	{
+		// Ac, Ax_l, Ax_r, Ay_l, Ay_r, Az_l, Az_r
+		std::array<std::vector<float>, 7> coeffs;
+		for (int i = 0; i < 7; i++)
+		{
+			// Fill with a value the stencil never produces, so an unwritten coefficient shows up
+			coeffs[i].assign(n, -1.0f);
+			queue->read(coeffs[i].data(), matrix[i], true);
+		}
+
+		// Masked cells have an empty stencil, regardless of o
+		for (int idx : { 0, 13 })
+			for (int i = 0; i < 7; i++)
+				EXPECT_EQ(coeffs[i][idx], 0.0f) << "Masked cell " << idx << ", coefficient " << i;
+
+		// Active corner (2, 2, 2): three neighbours, all on the left
+		const std::array<float, 7> corner = { 24.0f + o, -8.0f, 0.0f, -8.0f, 0.0f, -8.0f, 0.0f };
+		for (int i = 0; i < 7; i++)
+			EXPECT_FLOAT_EQ(coeffs[i][26], corner[i]) << "Corner cell, coefficient " << i;
+
+		// Active cell (1, 0, 0) on the grid edge: four neighbours
+		const std::array<float, 7> edge = { 32.0f + o, -8.0f, -8.0f, 0.0f, -8.0f, 0.0f, -8.0f };
+		for (int i = 0; i < 7; i++)
+			EXPECT_FLOAT_EQ(coeffs[i][1], edge[i]) << "Edge cell, coefficient " << i;
+
+		// Active face centre (1, 1, 0): five neighbours
+		EXPECT_FLOAT_EQ(coeffs[0][4], 40.0f + o);
+	}
+
+	default_ctx->release(skip_dev);
+}
+
 TEST(Poisson3DCuda, SimpleJacobiNoBlockerIdentity)
 {
 	using namespace Vcl::Mathematics::Solver;
@@ -140,4 +205,22 @@ TEST(Poisson3DCuda, SimpleCgNoBlocker)
 	Eigen::VectorXf lhs;
 	lhs.setZero(nr_pts * nr_pts * nr_pts);
 	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 10, 1e-0f);
+}
+
+TEST(Poisson3DCuda, SimpleJacobiScaledAndShifted)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	float h;
+	Eigen::VectorXf rhs, sol;
+	std::vector<unsigned char> skip;
+	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
+
+	const float k = -2.0f;
+	const float o = 5.0f;
+	shiftPoissonProblem(k, o, rhs, sol, skip);
+
+	Eigen::VectorXf lhs;
+	lhs.setZero(nr_pts * nr_pts * nr_pts);
+	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 5e-3f, k, o);
 }

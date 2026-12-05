@@ -42,6 +42,64 @@ VCL_BEGIN_EXTERNAL_HEADERS
 #include <gtest/gtest.h>
 VCL_END_EXTERNAL_HEADERS
 
+TEST(Poisson3D, MakeStencilShiftsOnlyActiveCells)
+{
+	using namespace Vcl::Mathematics::Solver;
+	using map_t = Eigen::Map<Eigen::VectorXf>;
+
+	// 3x3x3 grid, h = 0.5 and k = -2: every neighbour coefficient is k / h^2 = -8,
+	// so the Laplacian part of Ac is 8 times the number of neighbours.
+	const Eigen::Vector3ui dim{ 3, 3, 3 };
+	const float o = 1.5f;
+	const int n = 27;
+
+	// Mask the corner (0, 0, 0) and the centre (1, 1, 1)
+	std::vector<unsigned char> skip(n, 0);
+	skip[0] = 1;
+	skip[13] = 1;
+
+	Eigen::VectorXf Ac(n), Ax_l(n), Ax_r(n), Ay_l(n), Ay_r(n), Az_l(n), Az_r(n);
+	makePoissonStencil<float>(
+		dim, 0.5f, -2.0f, o,
+		map_t{ Ac.data(), n }, map_t{ Ax_l.data(), n }, map_t{ Ax_r.data(), n },
+		map_t{ Ay_l.data(), n }, map_t{ Ay_r.data(), n },
+		map_t{ Az_l.data(), n }, map_t{ Az_r.data(), n },
+		{ skip.data(), n });
+
+	// Masked cells have an empty stencil, regardless of o
+	for (int idx : { 0, 13 })
+	{
+		EXPECT_EQ(Ac[idx], 0.0f) << "Masked cell " << idx;
+		EXPECT_EQ(Ax_l[idx], 0.0f);
+		EXPECT_EQ(Ax_r[idx], 0.0f);
+		EXPECT_EQ(Ay_l[idx], 0.0f);
+		EXPECT_EQ(Ay_r[idx], 0.0f);
+		EXPECT_EQ(Az_l[idx], 0.0f);
+		EXPECT_EQ(Az_r[idx], 0.0f);
+	}
+
+	// Active corner (2, 2, 2): three neighbours, all on the left
+	EXPECT_FLOAT_EQ(Ac[26], 24.0f + o);
+	EXPECT_FLOAT_EQ(Ax_l[26], -8.0f);
+	EXPECT_FLOAT_EQ(Ax_r[26], 0.0f);
+	EXPECT_FLOAT_EQ(Ay_l[26], -8.0f);
+	EXPECT_FLOAT_EQ(Ay_r[26], 0.0f);
+	EXPECT_FLOAT_EQ(Az_l[26], -8.0f);
+	EXPECT_FLOAT_EQ(Az_r[26], 0.0f);
+
+	// Active cell (1, 0, 0) on the grid edge: four neighbours
+	EXPECT_FLOAT_EQ(Ac[1], 32.0f + o);
+	EXPECT_FLOAT_EQ(Ax_l[1], -8.0f);
+	EXPECT_FLOAT_EQ(Ax_r[1], -8.0f);
+	EXPECT_FLOAT_EQ(Ay_l[1], 0.0f);
+	EXPECT_FLOAT_EQ(Ay_r[1], -8.0f);
+	EXPECT_FLOAT_EQ(Az_l[1], 0.0f);
+	EXPECT_FLOAT_EQ(Az_r[1], -8.0f);
+
+	// Active face centre (1, 1, 0): five neighbours
+	EXPECT_FLOAT_EQ(Ac[4], 40.0f + o);
+}
+
 TEST(Poisson3D, SimpleJacobiNoBlockerIdentity)
 {
 	using namespace Vcl::Mathematics::Solver;
@@ -94,4 +152,40 @@ TEST(Poisson3D, SimpleCgNoBlocker)
 	Eigen::VectorXf lhs;
 	lhs.setZero(sol.size());
 	runPoissonTest<ConjugateGradients, Poisson3DCgCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 2e-2f);
+}
+
+TEST(Poisson3D, SimpleJacobiScaledAndShifted)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	float h;
+	Eigen::VectorXf rhs, sol;
+	std::vector<unsigned char> skip;
+	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
+
+	const float k = -2.0f;
+	const float o = 5.0f;
+	shiftPoissonProblem(k, o, rhs, sol, skip);
+
+	Eigen::VectorXf lhs;
+	lhs.setZero(sol.size());
+	runPoissonTest<Jacobi, Poisson3DJacobiCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 2e-2f, k, o);
+}
+
+TEST(Poisson3D, SimpleCgScaledAndShifted)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	float h;
+	Eigen::VectorXf rhs, sol;
+	std::vector<unsigned char> skip;
+	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
+
+	const float k = -2.0f;
+	const float o = 5.0f;
+	shiftPoissonProblem(k, o, rhs, sol, skip);
+
+	Eigen::VectorXf lhs;
+	lhs.setZero(sol.size());
+	runPoissonTest<ConjugateGradients, Poisson3DCgCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 2e-2f, k, o);
 }

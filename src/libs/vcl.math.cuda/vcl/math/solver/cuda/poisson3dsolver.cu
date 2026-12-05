@@ -45,6 +45,8 @@ __device__ void updateStencil(
 	}
 }
 
+// Device version of Vcl::Mathematics::Solver::makePoissonStencil (vcl/math/solver/poisson.h).
+// Masked cells get an empty stencil (Ac = 0); the diagonal shift only applies to active cells.
 extern "C" __global__ void MakePoissonStencil(
 	dim3 dim,
 	float h,
@@ -86,9 +88,10 @@ extern "C" __global__ void MakePoissonStencil(
 			updateStencil(x, X, s, a_c, a_x_r, a_x_l);
 			updateStencil(y, Y, s, a_c, a_y_r, a_y_l);
 			updateStencil(z, Z, s, a_c, a_z_r, a_z_l);
+			a_c += offset;
 		}
 
-		Ac[index] = offset + a_c;
+		Ac[index] = a_c;
 		Ax_l[index] = a_x_l;
 		Ax_r[index] = a_x_r;
 		Ay_l[index] = a_y_l;

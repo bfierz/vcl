@@ -48,6 +48,25 @@ namespace Vcl::Mathematics::Solver
 		}
 	}
 
+	/*!
+	 * \brief Builds the stencil of the Poisson problem (k·Δ + o)·u = f.
+	 *
+	 * The overloads for 1D, 2D and 3D grids share these semantics.
+	 *
+	 * \param dim  Number of cells along each axis
+	 * \param h    Grid spacing
+	 * \param a    Stencil scale k multiplying the discrete Laplacian Δ.
+	 *             The usual Poisson problem uses k = -1.
+	 * \param o    Helmholtz-type diagonal shift. It is added to the centre
+	 *             coefficient Ac of every active cell, never to masked cells.
+	 * \param skip Skip mask. A nonzero entry marks a masked cell: its value is
+	 *             a fixed Dirichlet value that the solvers read but never change.
+	 *
+	 * Masked cells get Ac = 0 and all neighbour coefficients 0. The solvers do
+	 * not receive the skip mask: a cell is active exactly when Ac != 0. Callers
+	 * must therefore not choose an o that cancels the Laplacian part of Ac
+	 * (see docs/adr/0003-poisson-active-cells-from-stencil-centre.md).
+	 */
 	template<typename Real>
 	void makePoissonStencil(
 		unsigned int dim,
@@ -77,14 +96,16 @@ namespace Vcl::Mathematics::Solver
 			if (!skip[index])
 			{
 				Detail::updateStencil(i, dim, s, a_c, a_x_r, a_x_l);
+				a_c += o;
 			}
 
-			Ac[index] = a_c + o;
+			Ac[index] = a_c;
 			Ax_l[index] = a_x_l;
 			Ax_r[index] = a_x_r;
 		}
 	}
 
+	//! \brief Builds the stencil of the Poisson problem (k·Δ + o)·u = f. See the 1D overload.
 	template<typename Real>
 	void makePoissonStencil(
 		Eigen::Vector2ui dim,
@@ -123,9 +144,10 @@ namespace Vcl::Mathematics::Solver
 				{
 					Detail::updateStencil(i, dim.x(), s, a_c, a_x_r, a_x_l);
 					Detail::updateStencil(j, dim.y(), s, a_c, a_y_r, a_y_l);
+					a_c += o;
 				}
 
-				Ac[index] = a_c + o;
+				Ac[index] = a_c;
 				Ax_l[index] = a_x_l;
 				Ax_r[index] = a_x_r;
 				Ay_l[index] = a_y_l;
@@ -134,6 +156,7 @@ namespace Vcl::Mathematics::Solver
 		}
 	}
 
+	//! \brief Builds the stencil of the Poisson problem (k·Δ + o)·u = f. See the 1D overload.
 	template<typename Real>
 	void makePoissonStencil(
 		Eigen::Vector3ui dim,
@@ -183,9 +206,10 @@ namespace Vcl::Mathematics::Solver
 						Detail::updateStencil(i, dim.x(), s, a_c, a_x_r, a_x_l);
 						Detail::updateStencil(j, dim.y(), s, a_c, a_y_r, a_y_l);
 						Detail::updateStencil(k, dim.z(), s, a_c, a_z_r, a_z_l);
+						a_c += o;
 					}
 
-					Ac[index] = a_c + o;
+					Ac[index] = a_c;
 					Ax_l[index] = a_x_l;
 					Ax_r[index] = a_x_r;
 					Ay_l[index] = a_y_l;
