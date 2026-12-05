@@ -69,9 +69,15 @@ namespace Vcl::Compute
 
 		virtual ref_ptr<CommandQueue> createCommandQueue() = 0;
 
+		//! \name Release resources
+		//! Destroy a resource this context created, freeing its memory. Every
+		//! handle to it is invalid afterwards. Releasing a null handle does nothing.
+		//! The default queue (the first queue created) cannot be released.
+		//! \{
 		void release(ref_ptr<Module> h);
 		void release(ref_ptr<Buffer> h);
 		void release(ref_ptr<CommandQueue> h);
+		//! \}
 
 	protected: // Resources
 		//! All allocated buffers on this device

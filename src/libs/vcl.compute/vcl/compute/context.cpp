@@ -25,12 +25,34 @@
 #include <vcl/compute/context.h>
 
 // C++ standard library
+#include <algorithm>
 
 // VCL
 #include <vcl/core/contract.h>
 
 namespace Vcl::Compute
 {
+	namespace
+	{
+		//! Remove the resource 'h' points to from 'owned' and destroy it
+		template<typename T>
+		void releaseOwned(std::vector<Core::owner_ptr<T>>& owned, const Core::ref_ptr<T>& h)
+		{
+			if (!h)
+				return;
+
+			auto it = std::find_if(owned.begin(), owned.end(), [&h](const Core::owner_ptr<T>& p) { return p.get() == h.get(); });
+			VclRequire(it != owned.end(), "Resource is owned by this context.");
+			if (it == owned.end())
+				return;
+
+			// owner_ptr does not delete its object, so the context does it
+			T* resource = it->get();
+			owned.erase(it);
+			delete resource;
+		}
+	}
+
 	Context::ref_ptr<CommandQueue> Context::defaultQueue() const
 	{
 		VclRequire(_queues.size() > 0, "At least one command queue exists.");
@@ -40,12 +62,16 @@ namespace Vcl::Compute
 
 	void Context::release(ref_ptr<Module> h)
 	{
+		releaseOwned(_modules, h);
 	}
 	void Context::release(ref_ptr<Buffer> h)
 	{
+		releaseOwned(_buffers, h);
 	}
 	void Context::release(ref_ptr<CommandQueue> h)
 	{
+		VclRequire(_queues.empty() || h.get() != _queues[0].get(), "The default queue is not released.");
+		releaseOwned(_queues, h);
 	}
 
 }
