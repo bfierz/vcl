@@ -266,6 +266,32 @@ TEST(Poisson3DCuda, JacobiUpdatesActiveGridEdgeLikeCpu)
 	}
 }
 
+TEST(Poisson3DCuda, JacobiWithBlocker)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	const unsigned int nr_pts = 16;
+	float h;
+	Eigen::VectorXf rhs, sol, lhs;
+	std::vector<unsigned char> skip;
+	createPoisson3DBlockerProblem(nr_pts, h, rhs, sol, lhs, skip);
+
+	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 1e-4f);
+}
+
+TEST(Poisson3DCuda, CgWithBlocker)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	const unsigned int nr_pts = 16;
+	float h;
+	Eigen::VectorXf rhs, sol, lhs;
+	std::vector<unsigned char> skip;
+	createPoisson3DBlockerProblem(nr_pts, h, rhs, sol, lhs, skip);
+
+	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 1e-4f);
+}
+
 TEST(Poisson3DCuda, SimpleCgNoBlockerIdentity)
 {
 	using namespace Vcl::Mathematics::Solver;
