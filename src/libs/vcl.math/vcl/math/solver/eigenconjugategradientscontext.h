@@ -102,8 +102,8 @@ namespace Vcl::Mathematics::Solver
 			_dir = _res + _beta * _dir;
 		}
 
-		// beta * d_r = |r - alpha * q|^2, the squared length of the updated residual
-		//! \returns The residual norm |b - A*x|
+		//! \returns The residual ‖f − A·u‖₂, from the squared length of the updated
+		//!          residual beta * d_r = |r - alpha * q|^2
 		double computeError() override
 		{
 			return double(sqrt(fabs(_beta * _residualLength)));

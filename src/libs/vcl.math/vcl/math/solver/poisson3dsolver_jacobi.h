@@ -31,6 +31,7 @@
 // C++ standard library
 #include <array>
 #include <cmath>
+#include <optional>
 
 // VCL
 #include <vcl/math/solver/jacobi.h>
@@ -93,7 +94,7 @@ namespace Vcl::Mathematics::Solver
 		//
 		void precompute() override
 		{
-			_hasError = false;
+			_residual.reset();
 		}
 
 		// A x = b
@@ -127,18 +128,15 @@ namespace Vcl::Mathematics::Solver
 			}
 
 			unknowns = _next;
-			_hasError = false;
+			_residual.reset();
 		}
 
-		//! \returns The residual |b - A x| over the active cells of the current solution
+		//! \returns The residual ‖f − A·u‖₂ over the active cells of the current solution
 		double computeError() override
 		{
-			if (!_hasError)
-			{
-				_error = residualNorm();
-				_hasError = true;
-			}
-			return _error;
+			if (!_residual)
+				_residual = residualNorm();
+			return *_residual;
 		}
 
 		//! Ends the solver and writes the residual of the solution
@@ -181,7 +179,7 @@ namespace Vcl::Mathematics::Solver
 			return q;
 		}
 
-		//! \returns The residual |b - A x| over the active cells
+		//! \returns The residual ‖f − A·u‖₂ over the active cells
 		double residualNorm() const
 		{
 			auto X = static_cast<ptrdiff_t>(_dim.x());
@@ -212,13 +210,11 @@ namespace Vcl::Mathematics::Solver
 			return std::sqrt(acc);
 		}
 
-	private:
 		//! Dimensions of the grid
 		Eigen::Vector3ui _dim;
 
-		//! Residual of the current solution, valid while _hasError is set
-		double _error{ 0 };
-		bool _hasError{ false };
+		//! Residual of the current solution, once computed
+		std::optional<double> _residual;
 
 		//! Laplacian matrix (center, x(l/r), y(l/r), z(l/r))
 		std::array<vector_t, 7> _laplacian;

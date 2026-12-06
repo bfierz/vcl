@@ -79,7 +79,7 @@ namespace Vcl::Mathematics::Solver::Cuda
 		void updateVectors() override;
 
 		//! Reads the reductions of the last iteration back from the device
-		//! \returns The residual |b - A x| over the active cells, sqrt(abs(beta * d_r))
+		//! \returns The residual ‖f − A·u‖₂ over the active cells, sqrt(abs(beta * d_r))
 		double computeError() override;
 
 		//! Called after the last iteration. Writes the residual of the solution

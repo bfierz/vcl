@@ -79,7 +79,7 @@ namespace Vcl::Mathematics::Solver
 
 			x = _next;
 		}
-		//! \returns The residual |b - A x| of the current solution
+		//! \returns The residual ‖b − A·x‖₂ of the current solution
 		double computeError() override
 		{
 			auto& A = *_A;

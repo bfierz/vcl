@@ -147,14 +147,14 @@ namespace Vcl::Mathematics::Solver::Cuda
 
 	void Poisson3DJacobiCtx::precompute()
 	{
-		_hasError = false;
+		_residual.reset();
 	}
 
 	void Poisson3DJacobiCtx::updateSolution()
 	{
 		launchUpdate();
 		_queue->copy(_unknowns.device, _next);
-		_hasError = false;
+		_residual.reset();
 	}
 
 	void Poisson3DJacobiCtx::launchUpdate()
@@ -198,7 +198,7 @@ namespace Vcl::Mathematics::Solver::Cuda
 
 	double Poisson3DJacobiCtx::computeError()
 	{
-		if (!_hasError)
+		if (!_residual)
 		{
 			// The update kernel sums the squared residual of the unknowns it reads.
 			// Run it into the scratch buffer without copying back, so that the sum
@@ -207,10 +207,9 @@ namespace Vcl::Mathematics::Solver::Cuda
 
 			float sum = 0;
 			_queue->read(&sum, _dev_error, true);
-			_error = std::sqrt(double(sum));
-			_hasError = true;
+			_residual = std::sqrt(double(sum));
 		}
-		return _error;
+		return *_residual;
 	}
 
 	void Poisson3DJacobiCtx::finish(double* residual)
