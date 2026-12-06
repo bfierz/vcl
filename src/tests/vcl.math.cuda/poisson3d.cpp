@@ -241,7 +241,7 @@ TEST(Poisson3DCuda, SimpleCgReturnsResultToHost)
 
 	auto queue = default_ctx->defaultQueue();
 	Cuda::Poisson3DCgCtx ctx{ default_ctx, queue, { nr_pts, nr_pts, nr_pts } };
-	ctx.updatePoissonStencil(h, -1, 0, { skip.data(), (int64_t)skip.size() });
+	ctx.updatePoissonStencil(h, -1, 0, { skip.data(), static_cast<int64_t>(skip.size()) });
 	ctx.setData(Eigen::Map<Eigen::VectorXf>{ lhs.data(), lhs.size() }, Eigen::Map<const Eigen::VectorXf>{ rhs.data(), rhs.size() });
 
 	ConjugateGradients solver;
@@ -280,14 +280,16 @@ TEST(Poisson3DCuda, SimpleCgKeepsResultInDeviceBuffer)
 
 	{
 		Cuda::Poisson3DCgCtx ctx{ default_ctx, queue, { nr_pts, nr_pts, nr_pts } };
-		ctx.updatePoissonStencil(h, -1, 0, { skip.data(), (int64_t)skip.size() });
+		ctx.updatePoissonStencil(h, -1, 0, { skip.data(), static_cast<int64_t>(skip.size()) });
 		ctx.setData(unknowns_dev, rhs_dev);
-		ASSERT_EQ(ctx.unknownsBinding(), Cuda::PoissonVectorBinding::BorrowedDevice);
+		EXPECT_EQ(ctx.unknownsBinding(), Cuda::PoissonVectorBinding::BorrowedDevice);
 
 		ConjugateGradients solver;
 		solver.setMaxIterations(10);
 
-		// There is no host memory to copy to, so finishing the solve must not try
+		// There is no host memory to copy to, so finishing the solve must not try.
+		// This is a regression guard: before the fix the result also stayed on the
+		// device. A copy to the missing host map would fault here.
 		double residual = 0;
 		solver.solve(&ctx, &residual);
 	}
