@@ -332,4 +332,12 @@ namespace Vcl::Mathematics::Solver::Cuda
 
 #endif // VCL_PHYSICS_FLUID_CUDA_CG_Q_VERIFY
 	}
+
+	void Poisson3DCgCtx::finish(double* residual)
+	{
+		ConjugateGradientsContext::finish(residual);
+
+		if (_unknowns.isHostMapped())
+			_queue->read(_unknowns.host, _unknowns.device, true);
+	}
 }

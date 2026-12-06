@@ -82,6 +82,11 @@ namespace Vcl::Mathematics::Solver::Cuda
 		//! \{
 		void computeInitialResidual() override;
 		void computeQ() override;
+
+		//! Compute the residual, then copy the solution to the host memory
+		//! passed to `setData`. Device buffers passed by the caller keep the
+		//! solution, and nothing is copied.
+		void finish(double* residual = nullptr) override;
 		//! \}
 
 	private:

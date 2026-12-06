@@ -224,3 +224,79 @@ TEST(Poisson3DCuda, SimpleJacobiScaledAndShifted)
 	lhs.setZero(nr_pts * nr_pts * nr_pts);
 	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 5e-3f, k, o);
 }
+
+TEST(Poisson3DCuda, SimpleCgReturnsResultToHost)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	float h;
+	Eigen::VectorXf rhs, sol;
+	std::vector<unsigned char> skip;
+	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
+
+	// Start from zero, so a result that never leaves the device stays all zeros
+	Eigen::VectorXf lhs;
+	lhs.setZero(nr_pts * nr_pts * nr_pts);
+	const Eigen::VectorXf initial = lhs;
+
+	auto queue = default_ctx->defaultQueue();
+	Cuda::Poisson3DCgCtx ctx{ default_ctx, queue, { nr_pts, nr_pts, nr_pts } };
+	ctx.updatePoissonStencil(h, -1, 0, { skip.data(), (int64_t)skip.size() });
+	ctx.setData(Eigen::Map<Eigen::VectorXf>{ lhs.data(), lhs.size() }, Eigen::Map<const Eigen::VectorXf>{ rhs.data(), rhs.size() });
+
+	ConjugateGradients solver;
+	solver.setMaxIterations(10);
+
+	double residual = 0;
+	solver.solve(&ctx, &residual);
+
+	EXPECT_FALSE(lhs.isZero(0)) << "The solution was not copied back to the host";
+	EXPECT_NE(lhs, initial) << "The host buffer still holds the initial guess";
+}
+
+TEST(Poisson3DCuda, SimpleCgKeepsResultInDeviceBuffer)
+{
+	using namespace Vcl::Core;
+	using namespace Vcl::Compute::Cuda;
+	using namespace Vcl::Mathematics::Solver;
+
+	using Vcl::Compute::BufferAccess;
+	using Vcl::Compute::BufferView;
+
+	float h;
+	Eigen::VectorXf rhs, sol;
+	std::vector<unsigned char> skip;
+	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
+	const auto n = static_cast<size_t>(rhs.size());
+
+	auto queue = default_ctx->defaultQueue();
+
+	// Start from zero, so a solve that leaves the device buffer alone keeps it all zeros
+	const Eigen::VectorXf initial = Eigen::VectorXf::Zero(n);
+	auto unknowns_dev = static_pointer_cast<Buffer>(default_ctx->createBuffer(BufferAccess::None, n * sizeof(float)));
+	auto rhs_dev = static_pointer_cast<Buffer>(default_ctx->createBuffer(BufferAccess::None, n * sizeof(float)));
+	queue->write(BufferView{ unknowns_dev }, initial.data(), false);
+	queue->write(BufferView{ rhs_dev }, rhs.data(), true);
+
+	{
+		Cuda::Poisson3DCgCtx ctx{ default_ctx, queue, { nr_pts, nr_pts, nr_pts } };
+		ctx.updatePoissonStencil(h, -1, 0, { skip.data(), (int64_t)skip.size() });
+		ctx.setData(unknowns_dev, rhs_dev);
+		ASSERT_EQ(ctx.unknownsBinding(), Cuda::PoissonVectorBinding::BorrowedDevice);
+
+		ConjugateGradients solver;
+		solver.setMaxIterations(10);
+
+		// There is no host memory to copy to, so finishing the solve must not try
+		double residual = 0;
+		solver.solve(&ctx, &residual);
+	}
+
+	Eigen::VectorXf result = Eigen::VectorXf::Constant(n, -1.0f);
+	queue->read(result.data(), unknowns_dev, true);
+	EXPECT_FALSE(result.isZero(0)) << "The solution did not reach the device buffer";
+	EXPECT_NE(result, initial) << "The device buffer still holds the initial guess";
+
+	default_ctx->release(rhs_dev);
+	default_ctx->release(unknowns_dev);
+}
