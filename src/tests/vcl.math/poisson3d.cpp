@@ -36,6 +36,7 @@
 
 // Tests
 #include "poisson.h"
+#include "poisson_dirichlet.h"
 
 VCL_BEGIN_EXTERNAL_HEADERS
 // Google test

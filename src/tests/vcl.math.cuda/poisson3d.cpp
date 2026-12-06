@@ -43,6 +43,7 @@
 
 // Tests
 #include "poisson.h"
+#include "../vcl.math/poisson_dirichlet.h"
 
 // Google test
 #include <gtest/gtest.h>

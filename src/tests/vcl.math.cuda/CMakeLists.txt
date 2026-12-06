@@ -31,6 +31,7 @@ set(SOURCE_FILES
 	main.cpp
 	poisson3d.cpp
 	poisson.h
+	../vcl.math/poisson_dirichlet.h
 	redux.cpp
 )
 vcl_add_test(vcl.math.cuda.test)
