@@ -36,6 +36,7 @@
 
 // Tests
 #include "poisson.h"
+#include "poisson_dirichlet.h"
 
 VCL_BEGIN_EXTERNAL_HEADERS
 // Google test
@@ -125,6 +126,19 @@ TEST(Poisson3D, SimpleJacobiNoBlocker)
 	Eigen::VectorXf lhs;
 	lhs.setZero(sol.size());
 	runPoissonTest<Jacobi, Poisson3DJacobiCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 2e-2f);
+}
+
+TEST(Poisson3D, JacobiKeepsNonzeroDirichletBoundary)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	const unsigned int nr_pts = 8;
+	float h;
+	Eigen::VectorXf rhs, sol, lhs;
+	std::vector<unsigned char> skip;
+	createPoisson3DDirichletProblem(nr_pts, h, rhs, sol, lhs, skip);
+
+	runPoissonTest<Jacobi, Poisson3DJacobiCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 1e-4f);
 }
 
 TEST(Poisson3D, SimpleCgNoBlockerIdentity)
