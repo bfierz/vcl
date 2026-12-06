@@ -284,7 +284,7 @@ TEST(Poisson3DCuda, SimpleCgNoBlocker)
 
 	Eigen::VectorXf lhs;
 	lhs.setZero(nr_pts * nr_pts * nr_pts);
-	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 10, 1e-0f);
+	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 2e-2f);
 }
 
 TEST(Poisson3DCuda, SimpleJacobiScaledAndShifted)
