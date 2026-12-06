@@ -35,6 +35,9 @@
 #include <vcl/compute/cuda/platform.h>
 #include <vcl/math/math.h>
 
+// Tests
+#include "../vcl.math/poisson_residual.h"
+
 // Google test
 #include <gtest/gtest.h>
 
@@ -88,8 +91,20 @@ inline void shiftPoissonProblem(float k, float o, Eigen::VectorXf& rhs, const Ei
 	}
 }
 
-template<typename Solver, typename Ctx, typename Dim>
-void runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs, const Eigen::VectorXf& sol, const std::vector<unsigned char>& skip, int max_iters, float eps, float k = -1, float o = 0)
+//! What a solve reported
+struct PoissonSolveResult
+{
+	int iterations;
+	double residual;
+};
+
+/*!
+ * Solves the problem, checks the solution against 'sol' to within 'eps', and checks
+ * that the reported residual is ‖f − A·u‖₂ of the returned solution.
+ * 'precision' is the solver's eps; 0 keeps the solver's default.
+ */
+template<typename Solver, typename Ctx>
+PoissonSolveResult runPoissonTest(Eigen::Vector3ui dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs, const Eigen::VectorXf& sol, const std::vector<unsigned char>& skip, int max_iters, float eps, float k = -1, float o = 0, double precision = 0)
 {
 	using namespace Vcl::Compute::Cuda;
 
@@ -106,11 +121,16 @@ void runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs
 
 	// Execute the poisson solver
 	Solver solver;
-	//solver.setIterationChunkSize(max_iters);
 	solver.setMaxIterations(max_iters);
+	if (precision > 0)
+		solver.setPrecision(precision);
 
-	double residual = 0;
+	double residual = -1;
 	solver.solve(&ctx, &residual);
+
+	// The reported residual is the one of the returned solution
+	const auto expected = poissonResidual(dim.x(), dim.y(), dim.z(), h, k, o, lhs, rhs, skip);
+	EXPECT_NEAR(residual, expected.norm, expected.tolerance()) << "Reported residual";
 
 	// Check for the solution
 	Eigen::VectorXf err;
@@ -129,4 +149,6 @@ void runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs
 		if (skip[i] != 0)
 			EXPECT_EQ(lhs(i), initial(i)) << "Masked cell " << i << " changed";
 	}
+
+	return { solver.nrIterations(), residual };
 }

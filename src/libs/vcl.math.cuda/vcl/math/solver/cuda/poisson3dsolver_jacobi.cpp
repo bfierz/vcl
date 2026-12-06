@@ -24,6 +24,9 @@
  */
 #include <vcl/math/solver/cuda/poisson3dsolver_jacobi.h>
 
+// C++ standard library
+#include <cmath>
+
 // VCL
 #include <vcl/math/ceil.h>
 
@@ -144,10 +147,17 @@ namespace Vcl::Mathematics::Solver::Cuda
 
 	void Poisson3DJacobiCtx::precompute()
 	{
-		_error = 0;
+		_hasError = false;
 	}
 
 	void Poisson3DJacobiCtx::updateSolution()
+	{
+		launchUpdate();
+		_queue->copy(_unknowns.device, _next);
+		_hasError = false;
+	}
+
+	void Poisson3DJacobiCtx::launchUpdate()
 	{
 		// Compute block and grid size
 		// Has to be multiple of 16 (memory alignment) and 32 (warp size)
@@ -184,25 +194,31 @@ namespace Vcl::Mathematics::Solver::Cuda
 			(float*)_unknowns.device->devicePtr(),
 			(float*)_next->devicePtr(),
 			(float*)_dev_error->devicePtr()));
-
-		_queue->copy(_unknowns.device, _next);
 	}
 
 	double Poisson3DJacobiCtx::computeError()
 	{
-		_queue->read(&_error, _dev_error, true);
-		return sqrt(_error) / size();
+		if (!_hasError)
+		{
+			// The update kernel sums the squared residual of the unknowns it reads.
+			// Run it into the scratch buffer without copying back, so that the sum
+			// belongs to the current solution, not to the one before the last update.
+			launchUpdate();
+
+			float sum = 0;
+			_queue->read(&sum, _dev_error, true);
+			_error = std::sqrt(double(sum));
+			_hasError = true;
+		}
+		return _error;
 	}
 
 	void Poisson3DJacobiCtx::finish(double* residual)
 	{
+		if (residual)
+			*residual = computeError();
+
 		if (_unknowns.isHostMapped())
 			_queue->read(_unknowns.host, _unknowns.device, true);
-
-		if (residual)
-		{
-			_queue->read(&_error, _dev_error, true);
-			*residual = _error;
-		}
 	}
 }

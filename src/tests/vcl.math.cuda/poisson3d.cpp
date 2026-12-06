@@ -168,7 +168,7 @@ TEST(Poisson3DCuda, SimpleJacobiNoBlockerIdentity)
 	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
 
 	Eigen::VectorXf lhs = sol;
-	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1, 1e-4f);
+	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1, 1e-4f);
 }
 
 TEST(Poisson3DCuda, SimpleJacobiNoBlocker)
@@ -180,9 +180,15 @@ TEST(Poisson3DCuda, SimpleJacobiNoBlocker)
 	std::vector<unsigned char> skip;
 	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
 
+	// The CPU solver needs about 500 iterations
+	const int max_iters = 1000;
+	const double eps = 1e-2;
+
 	Eigen::VectorXf lhs;
 	lhs.setZero(nr_pts * nr_pts * nr_pts);
-	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 5e-3f);
+	const auto result = runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, max_iters, 5e-3f, -1, 0, eps);
+	EXPECT_LT(result.iterations, max_iters);
+	EXPECT_LT(result.residual, eps);
 }
 
 TEST(Poisson3DCuda, JacobiKeepsNonzeroDirichletBoundary)
@@ -195,7 +201,7 @@ TEST(Poisson3DCuda, JacobiKeepsNonzeroDirichletBoundary)
 	std::vector<unsigned char> skip;
 	createPoisson3DDirichletProblem(nr_pts, h, rhs, sol, lhs, skip);
 
-	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 1e-4f);
+	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 1e-4f);
 }
 
 // Runs a fixed number of Jacobi iterations and returns the solution
@@ -270,7 +276,7 @@ TEST(Poisson3DCuda, SimpleCgNoBlockerIdentity)
 	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
 
 	Eigen::VectorXf lhs = sol;
-	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1, 1e-4f);
+	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1, 1e-4f);
 }
 
 TEST(Poisson3DCuda, SimpleCgNoBlocker)
@@ -284,7 +290,27 @@ TEST(Poisson3DCuda, SimpleCgNoBlocker)
 
 	Eigen::VectorXf lhs;
 	lhs.setZero(nr_pts * nr_pts * nr_pts);
-	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 2e-2f);
+	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 2e-2f);
+}
+
+TEST(Poisson3DCuda, CgStopsWhenResidualIsBelowPrecision)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	// CG reduces the residual of this problem gradually; the CPU solver needs about 40 iterations
+	const unsigned int nr_pts = 16;
+	float h;
+	Eigen::VectorXf rhs, sol, lhs;
+	std::vector<unsigned char> skip;
+	createPoisson3DDirichletProblem(nr_pts, h, rhs, sol, lhs, skip);
+
+	// The precision is compared against the residual norm, not its square
+	const int max_iters = 200;
+	const double eps = 1e-2;
+
+	const auto result = runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, max_iters, 1e-3f, -1, 0, eps);
+	EXPECT_LT(result.iterations, max_iters);
+	EXPECT_LT(result.residual, eps);
 }
 
 TEST(Poisson3DCuda, SimpleJacobiScaledAndShifted)
@@ -302,7 +328,7 @@ TEST(Poisson3DCuda, SimpleJacobiScaledAndShifted)
 
 	Eigen::VectorXf lhs;
 	lhs.setZero(nr_pts * nr_pts * nr_pts);
-	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 5e-3f, k, o);
+	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 5e-3f, k, o);
 }
 
 TEST(Poisson3DCuda, SimpleCgReturnsResultToHost)
