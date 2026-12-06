@@ -151,7 +151,7 @@ public:
 		return std::sqrt(sum);
 	}
 
-	//! Ends the solver and returns the residual
+	//! Ends the solver and writes the residual of the solution
 	void finish(double* residual) override
 	{
 		if (residual)
@@ -293,23 +293,14 @@ inline std::array<unsigned int, 3> gridExtents(unsigned int dim) { return { dim,
 inline std::array<unsigned int, 3> gridExtents(const Eigen::Vector2ui& dim) { return { dim.x(), dim.y(), 1 }; }
 inline std::array<unsigned int, 3> gridExtents(const Eigen::Vector3ui& dim) { return { dim.x(), dim.y(), dim.z() }; }
 
-//! What a solve reported
-struct PoissonSolveResult
-{
-	int iterations;
-	double residual;
-};
-
 /*!
- * Solves the problem, checks the solution against 'sol' to within 'eps', and checks
- * that the reported residual is ‖f − A·u‖₂ of the returned solution.
- * 'precision' is the solver's eps; 0 keeps the solver's default.
+ * Solves the problem in place of 'lhs', and checks that the reported residual is
+ * ‖f − A·u‖₂ of the returned solution. 'precision' is the solver's eps; 0 keeps
+ * the solver's default.
  */
 template<typename Solver, typename Ctx, typename Dim>
-PoissonSolveResult runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs, const Eigen::VectorXf& sol, const std::vector<unsigned char>& skip, int max_iters, float eps, float k = -1, float o = 0, double precision = 0)
+PoissonSolveResult solvePoisson(Dim dim, float h, float k, float o, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs, const std::vector<unsigned char>& skip, int max_iters, double precision = 0)
 {
-	const Eigen::VectorXf initial = lhs;
-
 	Eigen::Map<Eigen::VectorXf> x(lhs.data(), lhs.size());
 	Eigen::Map<Eigen::VectorXf> y(rhs.data(), rhs.size());
 	Eigen::Map<const Eigen::Matrix<unsigned char, Eigen::Dynamic, 1>> boundary(skip.data(), (int64_t)skip.size());
@@ -332,6 +323,20 @@ PoissonSolveResult runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen:
 	const auto expected = poissonResidual(n[0], n[1], n[2], h, k, o, lhs, rhs, skip);
 	EXPECT_NEAR(residual, expected.norm, expected.tolerance()) << "Reported residual";
 
+	return { solver.nrIterations(), residual };
+}
+
+/*!
+ * Solves the problem with solvePoisson, then checks the solution against 'sol'
+ * to within 'solution_tol' and that masked cells kept their initial value.
+ */
+template<typename Solver, typename Ctx, typename Dim>
+PoissonSolveResult runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs, const Eigen::VectorXf& sol, const std::vector<unsigned char>& skip, int max_iters, float solution_tol, float k = -1, float o = 0, double precision = 0)
+{
+	const Eigen::VectorXf initial = lhs;
+
+	const auto result = solvePoisson<Solver, Ctx>(dim, h, k, o, lhs, rhs, skip, max_iters, precision);
+
 	// Check for the solution
 	Eigen::VectorXf err;
 	err.setZero(sol.size());
@@ -341,14 +346,16 @@ PoissonSolveResult runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen:
 	}
 
 	Eigen::VectorXf::Index max_err_idx;
-	EXPECT_LE(err.maxCoeff(&max_err_idx), eps) << "Maximum error at index " << max_err_idx;
+	EXPECT_LE(err.maxCoeff(&max_err_idx), solution_tol) << "Maximum error at index " << max_err_idx;
 
 	// Masked cells keep their initial value
 	for (Eigen::VectorXf::Index i = 0; i < lhs.size(); i++)
 	{
 		if (skip[i] != 0)
+		{
 			EXPECT_EQ(lhs(i), initial(i)) << "Masked cell " << i << " changed";
+		}
 	}
 
-	return { solver.nrIterations(), residual };
+	return result;
 }

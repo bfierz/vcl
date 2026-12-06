@@ -293,6 +293,27 @@ TEST(Poisson3DCuda, SimpleCgNoBlocker)
 	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 2e-2f);
 }
 
+TEST(Poisson3DCuda, CgReportsResidualNormBeforeConvergence)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	// CG needs a few dozen iterations on this problem
+	const unsigned int nr_pts = 16;
+	float h;
+	Eigen::VectorXf rhs, sol, lhs;
+	std::vector<unsigned char> skip;
+	createPoisson3DDirichletProblem(nr_pts, h, rhs, sol, lhs, skip);
+
+	// Stop long before convergence, where the residual is well above 1. There its
+	// norm and its square differ by far more than the tolerance solvePoisson
+	// compares the reported residual with.
+	const int max_iters = 3;
+
+	const auto result = solvePoisson<ConjugateGradients, Cuda::Poisson3DCgCtx>({ nr_pts, nr_pts, nr_pts }, h, -1, 0, lhs, rhs, skip, max_iters);
+	EXPECT_EQ(result.iterations, max_iters);
+	EXPECT_GT(result.residual, 2.0);
+}
+
 TEST(Poisson3DCuda, CgStopsWhenResidualIsBelowPrecision)
 {
 	using namespace Vcl::Mathematics::Solver;

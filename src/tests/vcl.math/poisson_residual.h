@@ -33,6 +33,13 @@
 #include <limits>
 #include <vector>
 
+//! What a solve reported
+struct PoissonSolveResult
+{
+	int iterations;
+	double residual;
+};
+
 //! Residual of a Poisson problem, computed in double precision
 struct PoissonResidual
 {
