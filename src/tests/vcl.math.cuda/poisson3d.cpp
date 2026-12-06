@@ -227,7 +227,7 @@ TEST(Poisson3DCuda, JacobiUpdatesActiveGridEdgeLikeCpu)
 	const auto Z = static_cast<Eigen::VectorXf::Index>(dim.z());
 	const float h = 0.1f;
 
-	// The outermost layer is active. Only an obstacle of masked cells in the middle
+	// The grid edge is active. Only an obstacle of masked cells in the middle
 	// holds a fixed Dirichlet value, which makes the problem well-posed.
 	std::vector<unsigned char> skip(X * Y * Z, 0);
 	Eigen::VectorXf rhs(X * Y * Z);
