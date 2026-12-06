@@ -27,6 +27,7 @@
 #include <vcl/config/global.h>
 
 // C++ Standard Library
+#include <array>
 #include <random>
 
 // Include the relevant parts from the library
@@ -98,15 +99,23 @@ public:
 		}
 	}
 
-	void testResults()
+	//! Read back the four sums (r.r, d.q, r.q, q.q) of the last reduction
+	std::array<float, 4> readResults()
 	{
-		using Vcl::Mathematics::equal;
-
 		_queue->read(_hostR, Vcl::Compute::BufferView(_reduceBuffersR[0], 0, sizeof(float)));
 		_queue->read(_hostG, Vcl::Compute::BufferView(_reduceBuffersG[0], 0, sizeof(float)));
 		_queue->read(_hostA, Vcl::Compute::BufferView(_reduceBuffersA[0], 0, sizeof(float)));
 		_queue->read(_hostB, Vcl::Compute::BufferView(_reduceBuffersB[0], 0, sizeof(float)));
 		_queue->sync();
+
+		return { *_hostR, *_hostG, *_hostB, *_hostA };
+	}
+
+	void testResults()
+	{
+		using Vcl::Mathematics::equal;
+
+		readResults();
 
 		float l1_r = 0;
 		float l1_g = 0;
@@ -140,4 +149,31 @@ TEST(Cuda, Reduction)
 	cg_ctx.setupProblem();
 	cg_ctx.reduceVectors();
 	cg_ctx.testResults();
+}
+
+// Each CG iteration calls reduceVectors on the same context; every call has
+// to start its sums from zero instead of adding to the previous iteration's.
+TEST(Cuda, ReductionRepeatedOnSameContext)
+{
+	using namespace Vcl::Compute::Cuda;
+
+	const size_t problem_size = 400000;
+
+	auto queue = default_ctx->defaultQueue();
+
+	CgContextMock cg_ctx(default_ctx, queue, problem_size);
+	cg_ctx.setupProblem();
+	cg_ctx.reduceVectors();
+	const auto first = cg_ctx.readResults();
+	cg_ctx.reduceVectors();
+	const auto second = cg_ctx.readResults();
+
+	// The atomics may add the block sums in a different order, so allow
+	// float rounding, but nothing near the 2x of an accumulated sum.
+	const char* names[] = { "r.r", "d.q", "r.q", "q.q" };
+	for (size_t i = 0; i < first.size(); i++)
+	{
+		EXPECT_TRUE(Vcl::Mathematics::equal(second[i], first[i], 1e-4f))
+			<< names[i] << ": first " << first[i] << ", second " << second[i];
+	}
 }

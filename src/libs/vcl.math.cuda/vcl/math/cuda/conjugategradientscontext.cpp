@@ -158,6 +158,14 @@ namespace Vcl::Mathematics::Solver::Cuda
 #	endif
 		// Initialise the reduction
 #	if VCL_MATH_CG_CUDA_SHUFFLE_ATOMICS
+		// The kernel accumulates into the first-level buffers with atomicAdd,
+		// so each reduction has to start from zero instead of from the sums
+		// of the previous call.
+		_queue->setZero(_reduceBuffersR[0]);
+		_queue->setZero(_reduceBuffersG[0]);
+		_queue->setZero(_reduceBuffersB[0]);
+		_queue->setZero(_reduceBuffersA[0]);
+
 		CGComputeReductionShuffleAtomics(
 			gridSize,
 			blockSize,
