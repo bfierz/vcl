@@ -62,3 +62,43 @@ TEST(Jacobi, Identity)
 
 	EXPECT_DOUBLE_EQ(residual, 0.0);
 }
+
+TEST(Jacobi, ReportsResidualNormBelowPrecision)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	// Diagonally dominant, so Jacobi converges, a little faster than halving the error each step
+	const int n = 8;
+	Eigen::MatrixXd A = Eigen::MatrixXd::Zero(n, n);
+	Eigen::VectorXd b(n);
+	for (int i = 0; i < n; i++)
+	{
+		A(i, i) = 4;
+		if (i > 0)
+			A(i, i - 1) = -1;
+		if (i < n - 1)
+			A(i, i + 1) = -1;
+		b(i) = i + 1;
+	}
+	Eigen::VectorXd x = Eigen::VectorXd::Zero(n);
+
+	EigenJacobiContext<Eigen::MatrixXd> ctx{ &A, &b };
+	ctx.setX({ x.data(), x.size() });
+
+	const int max_iters = 100;
+	const double eps = 1e-6;
+
+	Jacobi solver;
+	solver.setMaxIterations(max_iters);
+	solver.setPrecision(eps);
+
+	double residual = -1;
+	solver.solve(&ctx, &residual);
+
+	EXPECT_LT(solver.nrIterations(), max_iters);
+	EXPECT_LT(residual, eps);
+
+	// The reported residual is the one of the returned solution
+	const double expected = (b - A * x).norm();
+	EXPECT_NEAR(residual, expected, 1e-12);
+}

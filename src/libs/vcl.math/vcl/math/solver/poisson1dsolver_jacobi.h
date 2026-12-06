@@ -30,6 +30,7 @@
 
 // C++ standard library
 #include <array>
+#include <cmath>
 
 // VCL
 #include <vcl/math/solver/jacobi.h>
@@ -83,7 +84,7 @@ namespace Vcl::Mathematics::Solver
 		//
 		void precompute() override
 		{
-			_error = 0;
+			_hasError = false;
 		}
 
 		// A x = b
@@ -94,14 +95,9 @@ namespace Vcl::Mathematics::Solver
 			auto X = static_cast<const ptrdiff_t>(_dim);
 
 			const auto& Ac = _laplacian[0];
-			const auto& Ax_l = _laplacian[1];
-			const auto& Ax_r = _laplacian[2];
 
 			auto& unknowns = _unknowns;
 			auto& rhs = _rhs;
-
-			// Error
-			float acc = 0;
 
 			// x^{n+1} = D^-1 (b - R x^{n})
 			//                -------------
@@ -109,44 +105,81 @@ namespace Vcl::Mathematics::Solver
 			ptrdiff_t index = 0;
 			for (ptrdiff_t sx = 0; sx < X; sx++, index++)
 			{
-				float q = 0;
-				if (index > 0)
-					q += unknowns[index - 1] * Ax_l[index];
-				if (index < X - 1)
-					q += unknowns[index + 1] * Ax_r[index];
-
-				float n = (rhs[index] - q) / Ac[index];
-				n = (Ac[index] != 0) ? n : unknowns[index];
-
-				_next[index] = n;
-
-				// Compute the error
-				if (Ac[index])
-				{
-					float e = rhs[index] - (Ac[index] * unknowns[index] + q);
-					acc += e * e;
-				}
+				const float q = neighbourSum(index, sx);
+				_next[index] = (Ac[index] != 0) ? (rhs[index] - q) / Ac[index] : unknowns[index];
 			}
 
 			unknowns = _next;
-			_error = acc;
+			_hasError = false;
 		}
 
-		//
+		//! \returns The residual |b - A x| over the active cells of the current solution
 		double computeError() override
 		{
-			return sqrt(_error) / size();
+			if (!_hasError)
+			{
+				_error = residualNorm();
+				_hasError = true;
+			}
+			return _error;
 		}
 
-		//! Ends the solver and returns the residual
-		void finish(double*) override {}
+		//! Ends the solver and writes the residual of the solution
+		void finish(double* residual) override
+		{
+			if (residual)
+				*residual = computeError();
+		}
+
+	private:
+		//! Sum of the neighbour terms of the stencil at a cell, R x^{n}.
+		//! A missing neighbour on the grid edge counts as zero.
+		float neighbourSum(ptrdiff_t index, ptrdiff_t sx) const
+		{
+			auto X = static_cast<ptrdiff_t>(_dim);
+
+			const auto& unknowns = _unknowns;
+			const auto& Ax_l = _laplacian[1];
+			const auto& Ax_r = _laplacian[2];
+
+			float q = 0;
+			if (sx > 0)
+				q += unknowns[index - 1] * Ax_l[index];
+			if (sx < X - 1)
+				q += unknowns[index + 1] * Ax_r[index];
+			return q;
+		}
+
+		//! \returns The residual |b - A x| over the active cells
+		double residualNorm() const
+		{
+			auto X = static_cast<ptrdiff_t>(_dim);
+
+			const auto& Ac = _laplacian[0];
+			const auto& unknowns = _unknowns;
+			const auto& rhs = _rhs;
+
+			double acc = 0;
+			ptrdiff_t index = 0;
+			for (ptrdiff_t sx = 0; sx < X; sx++, index++)
+			{
+				if (Ac[index] != 0)
+				{
+					const float e = rhs[index] - (Ac[index] * unknowns[index] + neighbourSum(index, sx));
+					acc += double(e) * double(e);
+				}
+			}
+
+			return std::sqrt(acc);
+		}
 
 	private:
 		//! Dimensions of the grid
 		unsigned int _dim;
 
-		//! Current error
-		float _error{ 0 };
+		//! Residual of the current solution, valid while _hasError is set
+		double _error{ 0 };
+		bool _hasError{ false };
 
 		//! Laplacian matrix (center, x-left, x-right)
 		std::array<vector_t, 3> _laplacian;

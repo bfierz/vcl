@@ -28,9 +28,17 @@
 #include <vcl/config/global.h>
 #include <vcl/config/eigen.h>
 
+// C++ standard library
+#include <array>
+#include <cmath>
+#include <vector>
+
 // VCL
 #include <vcl/math/solver/jacobi.h>
 #include <vcl/math/math.h>
+
+// Tests
+#include "poisson_residual.h"
 
 VCL_BEGIN_EXTERNAL_HEADERS
 // Google test
@@ -110,10 +118,7 @@ public:
 		return static_cast<int>(_size);
 	}
 
-	void precompute() override
-	{
-		_error = 0;
-	}
+	void precompute() override {}
 
 	// A x = b
 	// -> A = D + R
@@ -130,26 +135,32 @@ public:
 			if (_D(i, i) != 0)
 				unknowns(i) = _next(i);
 		}
-
-		auto e = rhs - _M * unknowns;
-		_error = e.squaredNorm();
 	}
 
-	//
+	//! Residual ‖f − A·u‖₂ over the active cells
 	double computeError() override
 	{
-		return double(sqrt(_error) / size());
+		const vector_t e = _rhs - _M * _unknowns;
+
+		double sum = 0;
+		for (int i = 0; i < e.size(); i++)
+		{
+			if (_D(i, i) != 0)
+				sum += double(e(i)) * double(e(i));
+		}
+		return std::sqrt(sum);
 	}
 
 	//! Ends the solver and returns the residual
-	void finish(double*) override {}
+	void finish(double* residual) override
+	{
+		if (residual)
+			*residual = computeError();
+	}
 
 private:
 	//! Dimensions of the grid
 	unsigned int _size;
-
-	//! Current error
-	float _error{ 0 };
 
 	//! Laplacian matrix
 	matrix_t _M;
@@ -278,8 +289,24 @@ inline void shiftPoissonProblem(float k, float o, Eigen::VectorXf& rhs, const Ei
 	}
 }
 
+inline std::array<unsigned int, 3> gridExtents(unsigned int dim) { return { dim, 1, 1 }; }
+inline std::array<unsigned int, 3> gridExtents(const Eigen::Vector2ui& dim) { return { dim.x(), dim.y(), 1 }; }
+inline std::array<unsigned int, 3> gridExtents(const Eigen::Vector3ui& dim) { return { dim.x(), dim.y(), dim.z() }; }
+
+//! What a solve reported
+struct PoissonSolveResult
+{
+	int iterations;
+	double residual;
+};
+
+/*!
+ * Solves the problem, checks the solution against 'sol' to within 'eps', and checks
+ * that the reported residual is ‖f − A·u‖₂ of the returned solution.
+ * 'precision' is the solver's eps; 0 keeps the solver's default.
+ */
 template<typename Solver, typename Ctx, typename Dim>
-void runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs, const Eigen::VectorXf& sol, const std::vector<unsigned char>& skip, int max_iters, float eps, float k = -1, float o = 0)
+PoissonSolveResult runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs, const Eigen::VectorXf& sol, const std::vector<unsigned char>& skip, int max_iters, float eps, float k = -1, float o = 0, double precision = 0)
 {
 	const Eigen::VectorXf initial = lhs;
 
@@ -294,7 +321,16 @@ void runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs
 	// Execute the poisson solver
 	Solver solver;
 	solver.setMaxIterations(max_iters);
-	solver.solve(&ctx);
+	if (precision > 0)
+		solver.setPrecision(precision);
+
+	double residual = -1;
+	solver.solve(&ctx, &residual);
+
+	// The reported residual is the one of the returned solution
+	const auto n = gridExtents(dim);
+	const auto expected = poissonResidual(n[0], n[1], n[2], h, k, o, lhs, rhs, skip);
+	EXPECT_NEAR(residual, expected.norm, expected.tolerance()) << "Reported residual";
 
 	// Check for the solution
 	Eigen::VectorXf err;
@@ -313,4 +349,6 @@ void runPoissonTest(Dim dim, float h, Eigen::VectorXf& lhs, Eigen::VectorXf& rhs
 		if (skip[i] != 0)
 			EXPECT_EQ(lhs(i), initial(i)) << "Masked cell " << i << " changed";
 	}
+
+	return { solver.nrIterations(), residual };
 }

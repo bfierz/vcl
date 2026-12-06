@@ -126,9 +126,43 @@ TEST(Poisson1D, SimpleJacobiNoBlocker)
 	std::vector<unsigned char> skip;
 	unsigned int nr_pts = createPoisson1DProblem(h, rhs, sol, skip);
 
+	// Jacobi needs about 1500 iterations on 31 active cells
+	const int max_iters = 3000;
+	const double eps = 1e-2;
+
 	Eigen::VectorXf lhs;
 	lhs.setZero(sol.size());
-	runPoissonTest<Jacobi, Poisson1DJacobiCtx<float>, unsigned int>(nr_pts, h, lhs, rhs, sol, skip, 1000, 5e-3f);
+	const auto result = runPoissonTest<Jacobi, Poisson1DJacobiCtx<float>, unsigned int>(nr_pts, h, lhs, rhs, sol, skip, max_iters, 1e-3f, -1, 0, eps);
+	EXPECT_LT(result.iterations, max_iters);
+	EXPECT_LT(result.residual, eps);
+}
+
+TEST(Poisson1D, JacobiReportsResidualWhenCapEqualsChunkSize)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	float h;
+	Eigen::VectorXf rhs, sol;
+	std::vector<unsigned char> skip;
+	unsigned int nr_pts = createPoisson1DProblem(h, rhs, sol, skip);
+
+	Eigen::VectorXf lhs;
+	lhs.setZero(sol.size());
+
+	Poisson1DJacobiCtx<float> ctx{ nr_pts };
+	ctx.updatePoissonStencil(h, -1, 0, { skip.data(), static_cast<int64_t>(skip.size()) });
+	ctx.setData({ lhs.data(), lhs.size() }, { rhs.data(), rhs.size() });
+
+	Jacobi solver;
+	solver.setMaxIterations(10);
+	solver.setIterationChunkSize(10);
+
+	double residual = -1;
+	solver.solve(&ctx, &residual);
+
+	const auto expected = poissonResidual(nr_pts, 1, 1, h, -1, 0, lhs, rhs, skip);
+	EXPECT_EQ(solver.nrIterations(), 10);
+	EXPECT_NEAR(residual, expected.norm, expected.tolerance());
 }
 
 TEST(Poisson1D, SimpleCgNoBlockerIdentity)

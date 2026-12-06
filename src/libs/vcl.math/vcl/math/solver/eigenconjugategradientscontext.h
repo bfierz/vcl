@@ -102,16 +102,17 @@ namespace Vcl::Mathematics::Solver
 			_dir = _res + _beta * _dir;
 		}
 
-		// abs(beta * d_r);
+		// beta * d_r = |r - alpha * q|^2, the squared length of the updated residual
+		//! \returns The residual norm |b - A*x|
 		double computeError() override
 		{
-			return double(fabs(_beta * _residualLength));
+			return double(sqrt(fabs(_beta * _residualLength)));
 		}
 
 		void finish(double* residual = nullptr) override
 		{
 			if (residual)
-				(*residual) = double(sqrt(fabs(_beta * _residualLength)));
+				(*residual) = computeError();
 		}
 
 	protected: // Matrix to solve
