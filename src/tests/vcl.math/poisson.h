@@ -265,6 +265,45 @@ inline unsigned int createPoisson3DProblem(float& h, Eigen::VectorXf& rhs, Eigen
 	return nr_pts;
 }
 
+// Manufactured solution u = x^2 + y^2 + z^2 + 1 on [0, 1]^3. It is nonzero on the whole
+// Dirichlet boundary, and the 7-point stencil is exact for quadratics, so the discrete
+// solution equals u at every cell. The skip mask masks the outermost layer. The initial
+// guess 'lhs' holds u on the masked cells and zero on the active cells.
+inline void createPoisson3DDirichletProblem(unsigned int nr_pts, float& h, Eigen::VectorXf& rhs, Eigen::VectorXf& sol, Eigen::VectorXf& lhs, std::vector<unsigned char>& skip)
+{
+	// Domain [0, 1] x [0, 1] x [0, 1]
+	h = 1.0f / static_cast<float>(nr_pts - 1);
+
+	const auto n = static_cast<Eigen::VectorXf::Index>(nr_pts);
+	rhs.setZero(n * n * n);
+	sol.setZero(n * n * n);
+	lhs.setZero(n * n * n);
+	skip.assign(n * n * n, 0);
+	for (Eigen::VectorXf::Index k = 0; k < n; k++)
+	{
+		for (Eigen::VectorXf::Index j = 0; j < n; j++)
+		{
+			for (Eigen::VectorXf::Index i = 0; i < n; i++)
+			{
+				const auto idx = k * n * n + j * n + i;
+				const float x = i * h;
+				const float y = j * h;
+				const float z = k * h;
+				sol(idx) = x * x + y * y + z * z + 1;
+
+				// rhs = -Laplace(u)
+				rhs(idx) = -6;
+
+				if (i == 0 || i == n - 1 || j == 0 || j == n - 1 || k == 0 || k == n - 1)
+				{
+					skip[idx] = 1;
+					lhs(idx) = sol(idx);
+				}
+			}
+		}
+	}
+}
+
 // Turns a problem with rhs = -Laplace(sol) into one for (k * Laplace + o) * sol = rhs.
 // Masked cells get a nonzero right-hand side that the solver has to ignore.
 inline void shiftPoissonProblem(float k, float o, Eigen::VectorXf& rhs, const Eigen::VectorXf& sol, const std::vector<unsigned char>& skip)

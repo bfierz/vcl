@@ -52,28 +52,34 @@ extern "C" __global__ void PoissonUpdateSolution(
 	const unsigned int z = blockIdx.z * blockDim.z + threadIdx.z;
 	const unsigned int index = X * Y * z + X * y + x;
 
-	if (0 < x && x < X - 1 &&
-		0 < y && y < Y - 1 &&
-		0 < z && z < Z - 1)
+	// Write every cell, so that copying 'next' back to the unknowns never
+	// moves uninitialised memory into the solution
+	if (x < X && y < Y && z < Z)
 	{
-		float q =
-			unknowns[index - 1] * Ax_l[index] +
-			unknowns[index + 1] * Ax_r[index] +
-			unknowns[index - X] * Ay_l[index] +
-			unknowns[index + X] * Ay_r[index] +
-			unknowns[index - X * Y] * Az_l[index] +
-			unknowns[index + X * Y] * Az_r[index];
+		// A missing neighbour on the grid edge counts as zero. The terms are
+		// summed in the same order as in the CPU solver.
+		float q = 0;
+		if (x > 0)
+			q += unknowns[index - 1] * Ax_l[index];
+		if (x < X - 1)
+			q += unknowns[index + 1] * Ax_r[index];
+		if (y > 0)
+			q += unknowns[index - X] * Ay_l[index];
+		if (y < Y - 1)
+			q += unknowns[index + X] * Ay_r[index];
+		if (z > 0)
+			q += unknowns[index - X * Y] * Az_l[index];
+		if (z < Z - 1)
+			q += unknowns[index + X * Y] * Az_r[index];
 
+		// Masked cells (Ac == 0) keep their current value
 		const float c = Ac[index];
-		float n = (rhs[index] - q) / c;
-		n = (c != 0) ? n : unknowns[index];
+		next[index] = (c != 0) ? (rhs[index] - q) / c : unknowns[index];
 
-		next[index] = n;
-
-		// Compute the error
-		if (c)
+		// Sum the squared residual terms of the active cells
+		if (c != 0)
 		{
-			const float e = rhs[index] - (Ac[index] * unknowns[index] + q);
+			const float e = rhs[index] - (c * unknowns[index] + q);
 			atomicAdd(error, e * e);
 		}
 	}

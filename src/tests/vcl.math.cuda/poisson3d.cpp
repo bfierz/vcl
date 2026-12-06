@@ -28,12 +28,16 @@
 #include <vcl/config/eigen.h>
 
 // C++ standard library
+#include <algorithm>
 #include <array>
+#include <cmath>
 #include <random>
+#include <utility>
 #include <vector>
 
 // Include the relevant parts from the library
 #include <vcl/math/solver/poisson3dsolver_cg.h>
+#include <vcl/math/solver/poisson3dsolver_jacobi.h>
 #include <vcl/math/solver/cuda/poisson3dsolver_cg.h>
 #include <vcl/math/solver/cuda/poisson3dsolver_jacobi.h>
 
@@ -178,6 +182,81 @@ TEST(Poisson3DCuda, SimpleJacobiNoBlocker)
 	Eigen::VectorXf lhs;
 	lhs.setZero(nr_pts * nr_pts * nr_pts);
 	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 5e-3f);
+}
+
+TEST(Poisson3DCuda, JacobiKeepsNonzeroDirichletBoundary)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	const unsigned int nr_pts = 16;
+	float h;
+	Eigen::VectorXf rhs, sol, lhs;
+	std::vector<unsigned char> skip;
+	createPoisson3DDirichletProblem(nr_pts, h, rhs, sol, lhs, skip);
+
+	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 1e-4f);
+}
+
+// Runs a fixed number of Jacobi iterations and returns the solution
+template<typename Ctx, typename... CtxArgs>
+Eigen::VectorXf runJacobiIterations(int iterations, float h, const Eigen::VectorXf& initial, Eigen::VectorXf& rhs, const std::vector<unsigned char>& skip, CtxArgs&&... ctx_args)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	Eigen::VectorXf lhs = initial;
+	Ctx ctx{ std::forward<CtxArgs>(ctx_args)... };
+	ctx.updatePoissonStencil(h, -1, 0, { skip.data(), (int64_t)skip.size() });
+	ctx.setData({ lhs.data(), lhs.size() }, { rhs.data(), rhs.size() });
+
+	Jacobi solver;
+	solver.setMaxIterations(iterations);
+	solver.solve(&ctx);
+
+	return lhs;
+}
+
+TEST(Poisson3DCuda, JacobiUpdatesActiveGridEdgeLikeCpu)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	// Not a multiple of the kernel's 8x8x4 block, so some threads fall outside the grid
+	const Eigen::Vector3ui dim{ 12, 10, 9 };
+	const auto X = static_cast<Eigen::VectorXf::Index>(dim.x());
+	const auto Y = static_cast<Eigen::VectorXf::Index>(dim.y());
+	const auto Z = static_cast<Eigen::VectorXf::Index>(dim.z());
+	const float h = 0.1f;
+
+	// The outermost layer is active. Only an obstacle of masked cells in the middle
+	// holds a fixed Dirichlet value, which makes the problem well-posed.
+	std::vector<unsigned char> skip(X * Y * Z, 0);
+	Eigen::VectorXf rhs(X * Y * Z);
+	Eigen::VectorXf initial(X * Y * Z);
+	for (Eigen::VectorXf::Index z = 0; z < Z; z++)
+	{
+		for (Eigen::VectorXf::Index y = 0; y < Y; y++)
+		{
+			for (Eigen::VectorXf::Index x = 0; x < X; x++)
+			{
+				const auto idx = X * Y * z + X * y + x;
+				const bool obstacle = (4 <= x && x < 7) && (4 <= y && y < 6) && (3 <= z && z < 6);
+				skip[idx] = obstacle ? 1 : 0;
+				initial(idx) = obstacle ? 2.0f : 0.0f;
+				rhs(idx) = 1.0f + 0.1f * static_cast<float>(x + 2 * y + 3 * z);
+			}
+		}
+	}
+
+	const int iterations = 50;
+	const Eigen::VectorXf lhs_cpu = runJacobiIterations<Poisson3DJacobiCtx<float>>(iterations, h, initial, rhs, skip, dim);
+	const Eigen::VectorXf lhs_cuda = runJacobiIterations<Cuda::Poisson3DJacobiCtx>(iterations, h, initial, rhs, skip, default_ctx, default_ctx->defaultQueue(), dim);
+
+	for (Eigen::VectorXf::Index i = 0; i < lhs_cpu.size(); i++)
+	{
+		if (skip[i])
+			EXPECT_EQ(lhs_cuda(i), initial(i)) << "Masked cell " << i << " changed";
+		else
+			EXPECT_NEAR(lhs_cuda(i), lhs_cpu(i), 1e-5f * std::max(1.0f, std::abs(lhs_cpu(i)))) << "Cell " << i;
+	}
 }
 
 TEST(Poisson3DCuda, SimpleCgNoBlockerIdentity)
