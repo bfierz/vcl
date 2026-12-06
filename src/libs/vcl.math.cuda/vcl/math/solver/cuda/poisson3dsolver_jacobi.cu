@@ -76,7 +76,7 @@ extern "C" __global__ void PoissonUpdateSolution(
 		const float c = Ac[index];
 		next[index] = (c != 0) ? (rhs[index] - q) / c : unknowns[index];
 
-		// Sum the squared residual terms of the active cells
+		// Sum the squares of the per-cell residual terms of the active cells
 		if (c != 0)
 		{
 			const float e = rhs[index] - (c * unknowns[index] + q);
