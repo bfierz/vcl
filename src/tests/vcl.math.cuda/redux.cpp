@@ -141,3 +141,20 @@ TEST(Cuda, Reduction)
 	cg_ctx.reduceVectors();
 	cg_ctx.testResults();
 }
+
+// Each CG iteration calls reduceVectors on the same context; every call has
+// to start its sums from zero instead of adding to the previous iteration's.
+TEST(Cuda, ReductionRepeatedOnSameContext)
+{
+	using namespace Vcl::Compute::Cuda;
+
+	const size_t problem_size = 400000;
+
+	auto queue = default_ctx->defaultQueue();
+
+	CgContextMock cg_ctx(default_ctx, queue, problem_size);
+	cg_ctx.setupProblem();
+	cg_ctx.reduceVectors();
+	cg_ctx.reduceVectors();
+	cg_ctx.testResults();
+}
