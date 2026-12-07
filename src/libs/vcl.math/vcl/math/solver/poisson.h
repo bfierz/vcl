@@ -88,9 +88,9 @@ namespace Vcl::Mathematics::Solver
 		for (unsigned int i = 0; i < dim; i++)
 		{
 			// Initialize write-back data
-			float a_c = 0;
-			float a_x_l = 0;
-			float a_x_r = 0;
+			Real a_c = 0;
+			Real a_x_l = 0;
+			Real a_x_r = 0;
 
 			const unsigned int index = i;
 			if (!skip[index])
@@ -133,11 +133,11 @@ namespace Vcl::Mathematics::Solver
 			for (typename Eigen::Vector2ui::Scalar i = 0; i < dim.x(); i++)
 			{
 				// Initialize write-back data
-				float a_c = 0;
-				float a_x_l = 0;
-				float a_x_r = 0;
-				float a_y_l = 0;
-				float a_y_r = 0;
+				Real a_c = 0;
+				Real a_x_l = 0;
+				Real a_x_r = 0;
+				Real a_y_l = 0;
+				Real a_y_r = 0;
 
 				const typename Eigen::Vector2ui::Scalar index = j * dim.x() + i;
 				if (!skip[index])
@@ -192,13 +192,13 @@ namespace Vcl::Mathematics::Solver
 				for (typename Eigen::Vector2ui::Scalar i = 0; i < dim.x(); i++)
 				{
 					// Initialize write-back data
-					float a_c = 0;
-					float a_x_l = 0;
-					float a_x_r = 0;
-					float a_y_l = 0;
-					float a_y_r = 0;
-					float a_z_l = 0;
-					float a_z_r = 0;
+					Real a_c = 0;
+					Real a_x_l = 0;
+					Real a_x_r = 0;
+					Real a_y_l = 0;
+					Real a_y_r = 0;
+					Real a_z_l = 0;
+					Real a_z_r = 0;
 
 					const typename Eigen::Vector2ui::Scalar index = k * slab + j * dim.x() + i;
 					if (!skip[index])

@@ -41,6 +41,14 @@
 
 namespace Vcl::Mathematics::Solver::Cuda
 {
+	/*!
+	 * \brief CUDA CG context for the 3D Poisson problem (k·Δ + o)·u = f.
+	 *
+	 * The CUDA solvers are float-only: the stencil, the unknowns, the right-hand
+	 * side and every device-side temporary are float. Unlike the CPU contexts in
+	 * vcl.math, they have no Real template parameter. Use the CPU contexts for
+	 * double precision.
+	 */
 	class Poisson3DCgCtx : public ConjugateGradientsContext
 	{
 		using vector_t = Eigen::Matrix<float, Eigen::Dynamic, 1>;

@@ -103,7 +103,7 @@ namespace Vcl::Mathematics::Solver
 			{
 				for (ptrdiff_t sx = 0; sx < X; sx++, index++)
 				{
-					float q = 0;
+					real_t q = 0;
 					q += unknowns[index] * Ac[index];
 					if (sx > 0)
 						q += unknowns[index - 1] * Ax_l[index];
@@ -142,7 +142,7 @@ namespace Vcl::Mathematics::Solver
 			{
 				for (ptrdiff_t sx = 0; sx < X; sx++, index++)
 				{
-					float q = 0;
+					real_t q = 0;
 					q += d[index] * Ac[index];
 					if (sx > 0)
 						q += d[index - 1] * Ax_l[index];

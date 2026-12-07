@@ -275,3 +275,29 @@ TEST(Poisson3D, SimpleCgScaledAndShifted)
 	lhs.setZero(sol.size());
 	runPoissonTest<ConjugateGradients, Poisson3DCgCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 2e-2f, k, o);
 }
+
+// A residual of 1e-9 is far below what float arithmetic reaches on this stencil,
+// so these pass only if the context computes in double.
+TEST(Poisson3D, JacobiInDouble)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	float h;
+	Eigen::VectorXf rhs, sol;
+	std::vector<unsigned char> skip;
+	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
+
+	runDoublePoissonTest<Jacobi, Poisson3DJacobiCtx<double>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, rhs, skip, 1000, 1e-9);
+}
+
+TEST(Poisson3D, CgInDouble)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	float h;
+	Eigen::VectorXf rhs, sol;
+	std::vector<unsigned char> skip;
+	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
+
+	runDoublePoissonTest<ConjugateGradients, Poisson3DCgCtx<double>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, rhs, skip, nr_pts * nr_pts * nr_pts, 1e-9);
+}
