@@ -109,9 +109,14 @@ TEST(Poisson2D, SimpleJacobiNoBlocker)
 	std::vector<unsigned char> skip;
 	unsigned int nr_pts = createPoisson2DProblem(h, rhs, sol, skip);
 
+	const int max_iters = 1000;
+	const double eps = 1e-2;
+
 	Eigen::VectorXf lhs;
 	lhs.setZero(sol.size());
-	runPoissonTest<Jacobi, Poisson2DJacobiCtx<float>, Eigen::Vector2ui>({ nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 5e-3f);
+	const auto result = runPoissonTest<Jacobi, Poisson2DJacobiCtx<float>, Eigen::Vector2ui>({ nr_pts, nr_pts }, h, lhs, rhs, sol, skip, max_iters, 5e-3f, -1, 0, eps);
+	EXPECT_LT(result.iterations, max_iters);
+	EXPECT_LT(result.residual, eps);
 }
 
 TEST(Poisson2D, SimpleCgNoBlockerIdentity)

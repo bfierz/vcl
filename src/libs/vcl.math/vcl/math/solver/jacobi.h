@@ -56,10 +56,10 @@ namespace Vcl::Mathematics::Solver
 		// -> x^{n+1} = c + C x^{n}
 		virtual void updateSolution() = 0;
 
-		//! Computes the remaining error of the problem
+		//! \returns The residual ‖f − A·u‖₂ over the active cells of the current solution
 		virtual double computeError() = 0;
 
-		//! Ends the solver and returns the residual
+		//! Ends the solver and writes the residual of the solution, if \p residual is set
 		virtual void finish(double* residual) = 0;
 	};
 

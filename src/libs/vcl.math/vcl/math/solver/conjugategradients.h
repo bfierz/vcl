@@ -60,10 +60,10 @@ namespace Vcl::Mathematics::Solver
 		// d = r + beta * d
 		virtual void updateVectors() = 0;
 
-		// abs(beta * d_r);
+		//! \returns The residual ‖f − A·u‖₂ over the active cells, sqrt(abs(beta * d_r))
 		virtual double computeError() = 0;
 
-		//! Ends the solver and returns the residual
+		//! Ends the solver and writes the residual of the solution, if \p residual is set
 		virtual void finish(double* residual) = 0;
 	};
 

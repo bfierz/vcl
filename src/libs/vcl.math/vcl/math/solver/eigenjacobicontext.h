@@ -67,10 +67,7 @@ namespace Vcl::Mathematics::Solver
 		{
 			return static_cast<int>(_size);
 		}
-		void precompute() override
-		{
-			_error = 0;
-		}
+		void precompute() override {}
 		void updateSolution() override
 		{
 			// x^{n+1} = D^-1 (b - R x^{n})
@@ -82,20 +79,19 @@ namespace Vcl::Mathematics::Solver
 
 			x = _next;
 		}
+		//! \returns The residual ‖b − A·x‖₂ of the current solution
 		double computeError() override
 		{
 			auto& A = *_A;
 			auto& x = _x;
 			auto& b = *_b;
 
-			_error = (b - A * x).norm();
-
-			return _error / size();
+			return double((b - A * x).norm());
 		}
 		void finish(double* residual) override
 		{
 			if (residual)
-				(*residual) = _error;
+				(*residual) = computeError();
 		}
 		//! \}
 
@@ -105,9 +101,6 @@ namespace Vcl::Mathematics::Solver
 		const vector_t* _b;
 
 	private:
-		//! Current error
-		real_t _error{ 0 };
-
 		//! Size of the problem
 		size_t _size;
 

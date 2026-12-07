@@ -63,16 +63,10 @@ namespace Vcl::Mathematics::Solver
 			// x^{n+1} = c + C x^{n}
 			ctx->updateSolution();
 
-			if (sub_iteration == _chunkSize)
+			// Check the residual at the end of every chunk and after the last iteration
+			if (sub_iteration == _chunkSize || iteration == _maxIterations)
 			{
-				if (_maxIterations == _chunkSize)
-				{
-					break;
-				}
-
-				// Check if the error is small enough
-				double err = ctx->computeError();
-				if (err < _eps)
+				if (ctx->computeError() < _eps)
 				{
 					break;
 				}
@@ -82,13 +76,8 @@ namespace Vcl::Mathematics::Solver
 			}
 		}
 
-		// Finalize the CG
+		// Report the residual of the last check
 		_iterations = iteration;
-		if (residual != nullptr && _maxIterations == _chunkSize)
-		{
-			ctx->computeError();
-		}
-
 		ctx->finish(residual);
 
 		return true;

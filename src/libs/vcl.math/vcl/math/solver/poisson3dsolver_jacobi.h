@@ -30,6 +30,8 @@
 
 // C++ standard library
 #include <array>
+#include <cmath>
+#include <optional>
 
 // VCL
 #include <vcl/math/solver/jacobi.h>
@@ -92,7 +94,7 @@ namespace Vcl::Mathematics::Solver
 		//
 		void precompute() override
 		{
-			_error = 0;
+			_residual.reset();
 		}
 
 		// A x = b
@@ -105,18 +107,9 @@ namespace Vcl::Mathematics::Solver
 			auto Z = static_cast<const ptrdiff_t>(_dim.z());
 
 			const auto& Ac = _laplacian[0];
-			const auto& Ax_l = _laplacian[1];
-			const auto& Ax_r = _laplacian[2];
-			const auto& Ay_l = _laplacian[3];
-			const auto& Ay_r = _laplacian[4];
-			const auto& Az_l = _laplacian[5];
-			const auto& Az_r = _laplacian[6];
 
 			auto& unknowns = _unknowns;
 			auto& rhs = _rhs;
-
-			// Error
-			float acc = 0;
 
 			// x^{n+1} = D^-1 (b - R x^{n})
 			//                -------------
@@ -128,54 +121,100 @@ namespace Vcl::Mathematics::Solver
 				{
 					for (ptrdiff_t sx = 0; sx < X; sx++, index++)
 					{
-						float q = 0;
-						if (sx > 0)
-							q += unknowns[index - 1] * Ax_l[index];
-						if (sx < X - 1)
-							q += unknowns[index + 1] * Ax_r[index];
-						if (sy > 0)
-							q += unknowns[index - X] * Ay_l[index];
-						if (sy < Y - 1)
-							q += unknowns[index + X] * Ay_r[index];
-						if (sz > 0)
-							q += unknowns[index - X * Y] * Az_l[index];
-						if (sz < Z - 1)
-							q += unknowns[index + X * Y] * Az_r[index];
-
-						float n = (rhs[index] - q) / Ac[index];
-						n = (Ac[index] != 0) ? n : unknowns[index];
-
-						_next[index] = n;
-
-						// Compute the error
-						if (Ac[index])
-						{
-							float e = rhs[index] - (Ac[index] * unknowns[index] + q);
-							acc += e * e;
-						}
+						const float q = neighbourSum(index, sx, sy, sz);
+						_next[index] = (Ac[index] != 0) ? (rhs[index] - q) / Ac[index] : unknowns[index];
 					}
 				}
 			}
 
 			unknowns = _next;
-			_error = acc;
+			_residual.reset();
 		}
 
-		//
+		//! \returns The residual ‖f − A·u‖₂ over the active cells of the current solution
 		double computeError() override
 		{
-			return sqrt(_error) / size();
+			if (!_residual)
+				_residual = residualNorm();
+			return *_residual;
 		}
 
-		//! Ends the solver and returns the residual
-		void finish(double*) override {}
+		//! Ends the solver and writes the residual of the solution
+		void finish(double* residual) override
+		{
+			if (residual)
+				*residual = computeError();
+		}
 
 	private:
+		//! Sum of the neighbour terms of the stencil at a cell, R x^{n}.
+		//! A missing neighbour on the grid edge counts as zero.
+		float neighbourSum(ptrdiff_t index, ptrdiff_t sx, ptrdiff_t sy, ptrdiff_t sz) const
+		{
+			auto X = static_cast<ptrdiff_t>(_dim.x());
+			auto Y = static_cast<ptrdiff_t>(_dim.y());
+			auto Z = static_cast<ptrdiff_t>(_dim.z());
+
+			const auto& unknowns = _unknowns;
+			const auto& Ax_l = _laplacian[1];
+			const auto& Ax_r = _laplacian[2];
+			const auto& Ay_l = _laplacian[3];
+			const auto& Ay_r = _laplacian[4];
+			const auto& Az_l = _laplacian[5];
+			const auto& Az_r = _laplacian[6];
+
+			float q = 0;
+			if (sx > 0)
+				q += unknowns[index - 1] * Ax_l[index];
+			if (sx < X - 1)
+				q += unknowns[index + 1] * Ax_r[index];
+			if (sy > 0)
+				q += unknowns[index - X] * Ay_l[index];
+			if (sy < Y - 1)
+				q += unknowns[index + X] * Ay_r[index];
+			if (sz > 0)
+				q += unknowns[index - X * Y] * Az_l[index];
+			if (sz < Z - 1)
+				q += unknowns[index + X * Y] * Az_r[index];
+			return q;
+		}
+
+		//! \returns The residual ‖f − A·u‖₂ over the active cells
+		double residualNorm() const
+		{
+			auto X = static_cast<ptrdiff_t>(_dim.x());
+			auto Y = static_cast<ptrdiff_t>(_dim.y());
+			auto Z = static_cast<ptrdiff_t>(_dim.z());
+
+			const auto& Ac = _laplacian[0];
+			const auto& unknowns = _unknowns;
+			const auto& rhs = _rhs;
+
+			double acc = 0;
+			ptrdiff_t index = 0;
+			for (ptrdiff_t sz = 0; sz < Z; sz++)
+			{
+				for (ptrdiff_t sy = 0; sy < Y; sy++)
+				{
+					for (ptrdiff_t sx = 0; sx < X; sx++, index++)
+					{
+						if (Ac[index] != 0)
+						{
+							const float e = rhs[index] - (Ac[index] * unknowns[index] + neighbourSum(index, sx, sy, sz));
+							acc += double(e) * double(e);
+						}
+					}
+				}
+			}
+
+			return std::sqrt(acc);
+		}
+
 		//! Dimensions of the grid
 		Eigen::Vector3ui _dim;
 
-		//! Current error
-		float _error{ 0 };
+		//! Residual of the current solution, once computed
+		std::optional<double> _residual;
 
 		//! Laplacian matrix (center, x(l/r), y(l/r), z(l/r))
 		std::array<vector_t, 7> _laplacian;

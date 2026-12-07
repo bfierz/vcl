@@ -24,6 +24,9 @@
  */
 #include <vcl/math/cuda/conjugategradientscontext.h>
 
+// C++ standard library
+#include <cmath>
+
 // VCL
 #include <vcl/compute/cuda/buffer.h>
 #include <vcl/compute/cuda/kernel.h>
@@ -286,21 +289,16 @@ namespace Vcl::Mathematics::Solver::Cuda
 		if (abs(*_hostG) > 0.0f)
 			alpha = *_hostR / *_hostG;
 
+		// beta * d_r = |r - alpha * q|^2, the squared length of the updated residual
 		float beta = *_hostR - (2.0f * alpha) * *_hostB + (alpha * alpha) * *_hostA;
-		return abs(beta);
+		return std::sqrt(std::abs(double(beta)));
 	}
 
 	void ConjugateGradientsContext::finish(double* residual)
 	{
+		// Read the reductions back, as the solver does not check the error after every iteration
 		if (residual)
-		{
-			float alpha = 0.0f;
-			if (abs(*_hostG) > 0.0f)
-				alpha = *_hostR / *_hostG;
-
-			float beta = *_hostR - (2.0f * alpha) * *_hostB + (alpha * alpha) * *_hostA;
-			*residual = abs(beta);
-		}
+			*residual = computeError();
 	}
 }
 #endif // VCL_CUDA_SUPPORT

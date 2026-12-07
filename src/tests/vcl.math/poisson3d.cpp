@@ -123,9 +123,14 @@ TEST(Poisson3D, SimpleJacobiNoBlocker)
 	std::vector<unsigned char> skip;
 	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
 
+	const int max_iters = 200;
+	const double eps = 1e-2;
+
 	Eigen::VectorXf lhs;
 	lhs.setZero(sol.size());
-	runPoissonTest<Jacobi, Poisson3DJacobiCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 2e-2f);
+	const auto result = runPoissonTest<Jacobi, Poisson3DJacobiCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, max_iters, 2e-2f, -1, 0, eps);
+	EXPECT_LT(result.iterations, max_iters);
+	EXPECT_LT(result.residual, eps);
 }
 
 TEST(Poisson3D, JacobiKeepsNonzeroDirichletBoundary)
@@ -166,6 +171,47 @@ TEST(Poisson3D, SimpleCgNoBlocker)
 	Eigen::VectorXf lhs;
 	lhs.setZero(sol.size());
 	runPoissonTest<ConjugateGradients, Poisson3DCgCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 2e-2f);
+}
+
+TEST(Poisson3D, CgReportsResidualNormBeforeConvergence)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	// CG needs a few dozen iterations on this problem
+	const unsigned int nr_pts = 16;
+	float h;
+	Eigen::VectorXf rhs, sol, lhs;
+	std::vector<unsigned char> skip;
+	createPoisson3DDirichletProblem(nr_pts, h, rhs, sol, lhs, skip);
+
+	// Stop long before convergence, where the residual is well above 1. There its
+	// norm and its square differ by far more than the tolerance solvePoisson
+	// compares the reported residual with.
+	const int max_iters = 3;
+
+	const auto result = solvePoisson<ConjugateGradients, Poisson3DCgCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, -1, 0, lhs, rhs, skip, max_iters);
+	EXPECT_EQ(result.iterations, max_iters);
+	EXPECT_GT(result.residual, 2.0);
+}
+
+TEST(Poisson3D, CgStopsWhenResidualIsBelowPrecision)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	// CG reduces the residual of this problem gradually, over a few dozen iterations
+	const unsigned int nr_pts = 16;
+	float h;
+	Eigen::VectorXf rhs, sol, lhs;
+	std::vector<unsigned char> skip;
+	createPoisson3DDirichletProblem(nr_pts, h, rhs, sol, lhs, skip);
+
+	// The precision is compared against the residual norm, not its square
+	const int max_iters = 200;
+	const double eps = 1e-2;
+
+	const auto result = runPoissonTest<ConjugateGradients, Poisson3DCgCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, max_iters, 1e-3f, -1, 0, eps);
+	EXPECT_LT(result.iterations, max_iters);
+	EXPECT_LT(result.residual, eps);
 }
 
 TEST(Poisson3D, SimpleJacobiScaledAndShifted)

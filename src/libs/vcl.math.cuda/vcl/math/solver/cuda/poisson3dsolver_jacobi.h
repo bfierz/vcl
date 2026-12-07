@@ -31,6 +31,7 @@
 
 // C++ standard library
 #include <array>
+#include <optional>
 
 // VCL
 #include <vcl/compute/cuda/buffer.h>
@@ -84,16 +85,21 @@ namespace Vcl::Mathematics::Solver::Cuda
 		int size() const override;
 		void precompute() override;
 		void updateSolution() override;
+		//! \returns The residual ‖f − A·u‖₂ over the active cells of the current solution
 		double computeError() override;
 		void finish(double* residual) override;
 		//! \}
 
 	private:
+		//! Runs one Jacobi sweep from the unknowns into the 'next' buffer. Sums the
+		//! squared residual of the unknowns over the active cells into the error buffer.
+		void launchUpdate();
+
 		//! Dimensions of the grid
 		Eigen::Vector3ui _dim;
 
-		//! Current error
-		float _error{ 0 };
+		//! Residual of the current solution, once computed
+		std::optional<double> _residual;
 
 		// Device context
 		ref_ptr<Compute::Context> _ownerCtx;
