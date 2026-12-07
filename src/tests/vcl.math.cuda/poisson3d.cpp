@@ -204,22 +204,37 @@ TEST(Poisson3DCuda, JacobiKeepsNonzeroDirichletBoundary)
 	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 1e-4f);
 }
 
-// Runs a fixed number of Jacobi iterations and returns the solution
-template<typename Ctx, typename... CtxArgs>
-Eigen::VectorXf runJacobiIterations(int iterations, float h, const Eigen::VectorXf& initial, Eigen::VectorXf& rhs, const std::vector<unsigned char>& skip, CtxArgs&&... ctx_args)
+// Runs a solver for at most 'iterations' iterations and returns the solution.
+// The default precision (double epsilon) is far below the true error a float solve
+// reaches. CG may still stop early once its recursively updated residual drops below
+// it, but by then the solution has stopped changing.
+template<typename Solver, typename Ctx, typename... CtxArgs>
+Eigen::VectorXf runSolverIterations(int iterations, float h, const Eigen::VectorXf& initial, Eigen::VectorXf& rhs, const std::vector<unsigned char>& skip, CtxArgs&&... ctx_args)
 {
-	using namespace Vcl::Mathematics::Solver;
-
 	Eigen::VectorXf lhs = initial;
 	Ctx ctx{ std::forward<CtxArgs>(ctx_args)... };
 	ctx.updatePoissonStencil(h, -1, 0, { skip.data(), (int64_t)skip.size() });
 	ctx.setData({ lhs.data(), lhs.size() }, { rhs.data(), rhs.size() });
 
-	Jacobi solver;
+	Solver solver;
 	solver.setMaxIterations(iterations);
 	solver.solve(&ctx);
 
 	return lhs;
+}
+
+// Expects a CUDA solution to match the CPU solution of the same problem cell by cell,
+// within 'tolerance' scaled by the magnitude of the CPU value (at least 1). Masked
+// cells must keep their initial value exactly.
+void expectMatchesCpu(const Eigen::VectorXf& lhs_cuda, const Eigen::VectorXf& lhs_cpu, const Eigen::VectorXf& initial, const std::vector<unsigned char>& skip, float tolerance)
+{
+	for (Eigen::VectorXf::Index i = 0; i < lhs_cpu.size(); i++)
+	{
+		if (skip[i])
+			EXPECT_EQ(lhs_cuda(i), initial(i)) << "Masked cell " << i << " changed";
+		else
+			EXPECT_NEAR(lhs_cuda(i), lhs_cpu(i), tolerance * std::max(1.0f, std::abs(lhs_cpu(i)))) << "Cell " << i;
+	}
 }
 
 TEST(Poisson3DCuda, JacobiUpdatesActiveGridEdgeLikeCpu)
@@ -254,16 +269,80 @@ TEST(Poisson3DCuda, JacobiUpdatesActiveGridEdgeLikeCpu)
 	}
 
 	const int iterations = 50;
-	const Eigen::VectorXf lhs_cpu = runJacobiIterations<Poisson3DJacobiCtx<float>>(iterations, h, initial, rhs, skip, dim);
-	const Eigen::VectorXf lhs_cuda = runJacobiIterations<Cuda::Poisson3DJacobiCtx>(iterations, h, initial, rhs, skip, default_ctx, default_ctx->defaultQueue(), dim);
+	const Eigen::VectorXf lhs_cpu = runSolverIterations<Jacobi, Poisson3DJacobiCtx<float>>(iterations, h, initial, rhs, skip, dim);
+	const Eigen::VectorXf lhs_cuda = runSolverIterations<Jacobi, Cuda::Poisson3DJacobiCtx>(iterations, h, initial, rhs, skip, default_ctx, default_ctx->defaultQueue(), dim);
 
-	for (Eigen::VectorXf::Index i = 0; i < lhs_cpu.size(); i++)
+	expectMatchesCpu(lhs_cuda, lhs_cpu, initial, skip, 1e-5f);
+}
+
+// CPU vs CUDA agreement. Each solver runs twice on the same problem: stopped well
+// before convergence, which compares the iterations themselves, and run to
+// convergence, which compares the answers. On this problem a float CPU solve differs
+// from a double one by at most about 2.5e-6, relative to max(1, |u|). The tolerances
+// leave room above that for fused multiply-adds on the GPU, and, for CG, for the
+// CUDA reductions summing in a different order than the CPU loops.
+template<typename Solver, typename CpuCtx, typename CudaCtx>
+void runCpuCudaAgreementTest(int partial_iterations, float partial_tolerance, int converged_iterations, float converged_tolerance)
+{
+	float h;
+	Eigen::VectorXf rhs, sol;
+	std::vector<unsigned char> skip;
+	const unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
+	const Eigen::Vector3ui dim{ nr_pts, nr_pts, nr_pts };
+	const Eigen::VectorXf initial = Eigen::VectorXf::Zero(rhs.size());
+
+	for (const auto& [iterations, tolerance] : { std::pair{ partial_iterations, partial_tolerance }, std::pair{ converged_iterations, converged_tolerance } })
 	{
-		if (skip[i])
-			EXPECT_EQ(lhs_cuda(i), initial(i)) << "Masked cell " << i << " changed";
-		else
-			EXPECT_NEAR(lhs_cuda(i), lhs_cpu(i), 1e-5f * std::max(1.0f, std::abs(lhs_cpu(i)))) << "Cell " << i;
+		SCOPED_TRACE(testing::Message() << iterations << " iterations");
+
+		const Eigen::VectorXf lhs_cpu = runSolverIterations<Solver, CpuCtx>(iterations, h, initial, rhs, skip, dim);
+		const Eigen::VectorXf lhs_cuda = runSolverIterations<Solver, CudaCtx>(iterations, h, initial, rhs, skip, default_ctx, default_ctx->defaultQueue(), dim);
+
+		// Guard against two backends that agree because neither did anything
+		EXPECT_FALSE(lhs_cpu.isZero(0)) << "The CPU solve left the initial guess unchanged";
+
+		expectMatchesCpu(lhs_cuda, lhs_cpu, initial, skip, tolerance);
 	}
+}
+
+TEST(Poisson3DCuda, JacobiAgreesWithCpu)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	runCpuCudaAgreementTest<Jacobi, Poisson3DJacobiCtx<float>, Cuda::Poisson3DJacobiCtx>(50, 1e-5f, 1000, 5e-5f);
+}
+
+TEST(Poisson3DCuda, CgAgreesWithCpu)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	runCpuCudaAgreementTest<ConjugateGradients, Poisson3DCgCtx<float>, Cuda::Poisson3DCgCtx>(10, 1e-4f, 16 * 16 * 16, 1e-4f);
+}
+
+TEST(Poisson3DCuda, JacobiWithBlocker)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	const unsigned int nr_pts = 16;
+	float h;
+	Eigen::VectorXf rhs, sol, lhs;
+	std::vector<unsigned char> skip;
+	createPoisson3DObstacleProblem(nr_pts, h, rhs, sol, lhs, skip);
+
+	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 1e-4f);
+}
+
+TEST(Poisson3DCuda, CgWithBlocker)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	const unsigned int nr_pts = 16;
+	float h;
+	Eigen::VectorXf rhs, sol, lhs;
+	std::vector<unsigned char> skip;
+	createPoisson3DObstacleProblem(nr_pts, h, rhs, sol, lhs, skip);
+
+	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 1e-4f);
 }
 
 TEST(Poisson3DCuda, SimpleCgNoBlockerIdentity)

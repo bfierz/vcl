@@ -69,3 +69,27 @@ inline void createPoisson3DDirichletProblem(unsigned int nr_pts, float& h, Eigen
 		}
 	}
 }
+
+// The problem from createPoisson3DDirichletProblem with an obstacle: a box of masked
+// cells inside the grid, holding u. Active cells lie between the obstacle and the
+// grid edge on every side. The box has different extents along each axis, so mixing
+// up two axes moves it. The stencil is still exact for u, so the discrete solution
+// equals u at every cell. Needs nr_pts >= 8.
+inline void createPoisson3DObstacleProblem(unsigned int nr_pts, float& h, Eigen::VectorXf& rhs, Eigen::VectorXf& sol, Eigen::VectorXf& lhs, std::vector<unsigned char>& skip)
+{
+	createPoisson3DDirichletProblem(nr_pts, h, rhs, sol, lhs, skip);
+
+	const auto n = static_cast<Eigen::VectorXf::Index>(nr_pts);
+	for (Eigen::VectorXf::Index k = n / 4; k < 3 * n / 4; k++)
+	{
+		for (Eigen::VectorXf::Index j = 3 * n / 8; j < 3 * n / 4; j++)
+		{
+			for (Eigen::VectorXf::Index i = n / 4; i < n / 2; i++)
+			{
+				const auto idx = k * n * n + j * n + i;
+				skip[idx] = 1;
+				lhs(idx) = sol(idx);
+			}
+		}
+	}
+}
