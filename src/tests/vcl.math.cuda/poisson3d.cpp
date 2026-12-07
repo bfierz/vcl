@@ -205,8 +205,9 @@ TEST(Poisson3DCuda, JacobiKeepsNonzeroDirichletBoundary)
 }
 
 // Runs a solver for at most 'iterations' iterations and returns the solution.
-// The default precision (double epsilon) is far below what a float solve reaches,
-// so in practice the solver runs all of them.
+// The default precision (double epsilon) is far below the true error a float solve
+// reaches. CG may still stop early once its recursively updated residual drops below
+// it, but by then the solution has stopped changing.
 template<typename Solver, typename Ctx, typename... CtxArgs>
 Eigen::VectorXf runSolverIterations(int iterations, float h, const Eigen::VectorXf& initial, Eigen::VectorXf& rhs, const std::vector<unsigned char>& skip, CtxArgs&&... ctx_args)
 {
