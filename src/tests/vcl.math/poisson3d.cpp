@@ -154,7 +154,7 @@ TEST(Poisson3D, JacobiWithBlocker)
 	float h;
 	Eigen::VectorXf rhs, sol, lhs;
 	std::vector<unsigned char> skip;
-	createPoisson3DBlockerProblem(nr_pts, h, rhs, sol, lhs, skip);
+	createPoisson3DObstacleProblem(nr_pts, h, rhs, sol, lhs, skip);
 
 	runPoissonTest<Jacobi, Poisson3DJacobiCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 1e-4f);
 }
@@ -167,7 +167,7 @@ TEST(Poisson3D, CgWithBlocker)
 	float h;
 	Eigen::VectorXf rhs, sol, lhs;
 	std::vector<unsigned char> skip;
-	createPoisson3DBlockerProblem(nr_pts, h, rhs, sol, lhs, skip);
+	createPoisson3DObstacleProblem(nr_pts, h, rhs, sol, lhs, skip);
 
 	runPoissonTest<ConjugateGradients, Poisson3DCgCtx<float>, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 1e-4f);
 }

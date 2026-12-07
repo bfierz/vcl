@@ -75,7 +75,7 @@ inline void createPoisson3DDirichletProblem(unsigned int nr_pts, float& h, Eigen
 // grid edge on every side. The box has different extents along each axis, so mixing
 // up two axes moves it. The stencil is still exact for u, so the discrete solution
 // equals u at every cell. Needs nr_pts >= 8.
-inline void createPoisson3DBlockerProblem(unsigned int nr_pts, float& h, Eigen::VectorXf& rhs, Eigen::VectorXf& sol, Eigen::VectorXf& lhs, std::vector<unsigned char>& skip)
+inline void createPoisson3DObstacleProblem(unsigned int nr_pts, float& h, Eigen::VectorXf& rhs, Eigen::VectorXf& sol, Eigen::VectorXf& lhs, std::vector<unsigned char>& skip)
 {
 	createPoisson3DDirichletProblem(nr_pts, h, rhs, sol, lhs, skip);
 

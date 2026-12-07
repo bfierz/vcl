@@ -205,7 +205,8 @@ TEST(Poisson3DCuda, JacobiKeepsNonzeroDirichletBoundary)
 }
 
 // Runs a solver for at most 'iterations' iterations and returns the solution.
-// The default precision stops a solver only when its residual reaches zero.
+// The default precision (double epsilon) is far below what a float solve reaches,
+// so in practice the solver runs all of them.
 template<typename Solver, typename Ctx, typename... CtxArgs>
 Eigen::VectorXf runSolverIterations(int iterations, float h, const Eigen::VectorXf& initial, Eigen::VectorXf& rhs, const std::vector<unsigned char>& skip, CtxArgs&&... ctx_args)
 {
@@ -224,7 +225,7 @@ Eigen::VectorXf runSolverIterations(int iterations, float h, const Eigen::Vector
 // Expects a CUDA solution to match the CPU solution of the same problem cell by cell,
 // within 'tolerance' scaled by the magnitude of the CPU value (at least 1). Masked
 // cells must keep their initial value exactly.
-inline void expectMatchesCpu(const Eigen::VectorXf& lhs_cuda, const Eigen::VectorXf& lhs_cpu, const Eigen::VectorXf& initial, const std::vector<unsigned char>& skip, float tolerance)
+void expectMatchesCpu(const Eigen::VectorXf& lhs_cuda, const Eigen::VectorXf& lhs_cpu, const Eigen::VectorXf& initial, const std::vector<unsigned char>& skip, float tolerance)
 {
 	for (Eigen::VectorXf::Index i = 0; i < lhs_cpu.size(); i++)
 	{
@@ -325,7 +326,7 @@ TEST(Poisson3DCuda, JacobiWithBlocker)
 	float h;
 	Eigen::VectorXf rhs, sol, lhs;
 	std::vector<unsigned char> skip;
-	createPoisson3DBlockerProblem(nr_pts, h, rhs, sol, lhs, skip);
+	createPoisson3DObstacleProblem(nr_pts, h, rhs, sol, lhs, skip);
 
 	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 1e-4f);
 }
@@ -338,7 +339,7 @@ TEST(Poisson3DCuda, CgWithBlocker)
 	float h;
 	Eigen::VectorXf rhs, sol, lhs;
 	std::vector<unsigned char> skip;
-	createPoisson3DBlockerProblem(nr_pts, h, rhs, sol, lhs, skip);
+	createPoisson3DObstacleProblem(nr_pts, h, rhs, sol, lhs, skip);
 
 	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 1e-4f);
 }
