@@ -339,10 +339,10 @@ void runDoublePoissonTest(Dim dim, float h, const Eigen::VectorXf& rhs, const st
 {
 	Eigen::VectorXd f = rhs.cast<double>();
 	Eigen::VectorXd u = Eigen::VectorXd::Zero(f.size());
-	Eigen::Map<const Eigen::Matrix<unsigned char, Eigen::Dynamic, 1>> boundary(skip.data(), static_cast<Eigen::Index>(skip.size()));
+	Eigen::Map<const Eigen::Matrix<unsigned char, Eigen::Dynamic, 1>> skip_mask(skip.data(), static_cast<Eigen::Index>(skip.size()));
 
 	Ctx ctx{ dim };
-	ctx.updatePoissonStencil(double(h), -1.0, 0.0, boundary);
+	ctx.updatePoissonStencil(double(h), -1.0, 0.0, skip_mask);
 	ctx.setData({ u.data(), u.size() }, { f.data(), f.size() });
 
 	Solver solver;
@@ -356,8 +356,8 @@ void runDoublePoissonTest(Dim dim, float h, const Eigen::VectorXf& rhs, const st
 	EXPECT_LT(residual, precision) << "Reported residual";
 
 	const auto n = gridExtents(dim);
-	const auto expected = poissonResidual(n[0], n[1], n[2], double(h), -1.0, 0.0, u, f, skip);
-	EXPECT_LT(expected.norm, precision) << "Residual of the solution";
+	const auto recomputed = poissonResidual(n[0], n[1], n[2], double(h), -1.0, 0.0, u, f, skip);
+	EXPECT_LT(recomputed.norm, precision) << "Residual of the solution";
 }
 
 /*!
