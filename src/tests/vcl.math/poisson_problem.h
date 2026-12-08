@@ -1,0 +1,119 @@
+/*
+ * This file is part of the Visual Computing Library (VCL) release under the
+ * MIT license.
+ *
+ * Copyright (c) 2026 Basil Fierz
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+#pragma once
+
+// VCL configuration
+#include <vcl/config/global.h>
+#include <vcl/config/eigen.h>
+
+// C++ standard library
+#include <cmath>
+#include <vector>
+
+// VCL
+#include <vcl/math/math.h>
+
+// Google test
+#include <gtest/gtest.h>
+
+// Problem generators and checks shared by the CPU (vcl.math) and CUDA
+// (vcl.math.cuda) Poisson tests
+
+/*!
+ * Creates (-Δ)·u = f on [0, 1]³ with 'nr_pts' points per axis and the exact
+ * solution u = sin(πx)·sin(πy)·sin(πz). The cells on the grid edge are masked.
+ *
+ * \returns 'nr_pts'
+ */
+inline unsigned int makePoisson3DProblem(unsigned int nr_pts, float& h, Eigen::VectorXf& rhs, Eigen::VectorXf& sol, std::vector<unsigned char>& boundary)
+{
+	using Vcl::Mathematics::pi;
+
+	// Domain [0, 1] x [0, 1] x [0, 1]
+	h = 1.0f / static_cast<float>(nr_pts - 1);
+
+	// Right-hand side and exact solution of the poisson problem
+	rhs.setZero(nr_pts * nr_pts * nr_pts);
+	sol.setZero(nr_pts * nr_pts * nr_pts);
+	boundary.assign(nr_pts * nr_pts * nr_pts, 0);
+	for (Eigen::VectorXf::Index k = 0; k < static_cast<Eigen::VectorXf::Index>(nr_pts); k++)
+	{
+		for (Eigen::VectorXf::Index j = 0; j < static_cast<Eigen::VectorXf::Index>(nr_pts); j++)
+		{
+			for (Eigen::VectorXf::Index i = 0; i < static_cast<Eigen::VectorXf::Index>(nr_pts); i++)
+			{
+				float x = 0 + i * h;
+				float y = 0 + j * h;
+				float z = 0 + k * h;
+				sol(k * nr_pts * nr_pts + j * nr_pts + i) = sin(pi<float>() * x) * sin(pi<float>() * y) * sin(pi<float>() * z);
+				rhs(k * nr_pts * nr_pts + j * nr_pts + i) = 3 * pi<float>() * pi<float>() * sin(pi<float>() * x) * sin(pi<float>() * y) * sin(pi<float>() * z);
+
+				if (i == 0 || i == nr_pts - 1 || j == 0 || j == nr_pts - 1 || k == 0 || k == nr_pts - 1)
+					boundary[k * nr_pts * nr_pts + j * nr_pts + i] = 1;
+			}
+		}
+	}
+
+	return nr_pts;
+}
+
+// Turns a problem with rhs = -Laplace(sol) into one for (k * Laplace + o) * sol = rhs.
+// Masked cells get a nonzero right-hand side that the solver has to ignore.
+inline void shiftPoissonProblem(float k, float o, Eigen::VectorXf& rhs, const Eigen::VectorXf& sol, const std::vector<unsigned char>& skip)
+{
+	for (Eigen::VectorXf::Index i = 0; i < rhs.size(); i++)
+	{
+		if (skip[i] != 0)
+			rhs(i) = 1;
+		else
+			rhs(i) = -k * rhs(i) + o * sol(i);
+	}
+}
+
+//! Checks that 'lhs' matches 'sol' to within 'tol' in every cell
+inline void expectSolutionNear(const Eigen::VectorXf& lhs, const Eigen::VectorXf& sol, float tol)
+{
+	Eigen::VectorXf err;
+	err.setZero(sol.size());
+	for (Eigen::VectorXf::Index i = 0; i < sol.size(); i++)
+	{
+		err(i) = fabs(lhs(i) - sol(i));
+	}
+
+	Eigen::VectorXf::Index max_err_idx;
+	EXPECT_LE(err.maxCoeff(&max_err_idx), tol) << "Maximum error at index " << max_err_idx;
+}
+
+//! Checks that every masked cell of 'lhs' kept its value from 'initial'
+inline void expectMaskedCellsUnchanged(const Eigen::VectorXf& lhs, const Eigen::VectorXf& initial, const std::vector<unsigned char>& skip)
+{
+	for (Eigen::VectorXf::Index i = 0; i < lhs.size(); i++)
+	{
+		if (skip[i] != 0)
+		{
+			EXPECT_EQ(lhs(i), initial(i)) << "Masked cell " << i << " changed";
+		}
+	}
+}
