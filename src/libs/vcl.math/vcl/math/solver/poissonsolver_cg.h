@@ -73,12 +73,16 @@ namespace Vcl::Mathematics::Solver
 		// d = r = b - A*x
 		void computeInitialResidual() override
 		{
-			const auto& Ac = _stencil.centre();
-			const auto& x = this->_x;
+			// Raw pointers, so that the cell loop does not reload them
+			const real_t* Ac = _stencil.centre().data();
+			const real_t* x = this->_x.data();
+			const real_t* rhs = _rhs.data();
+			real_t* res = this->_res.data();
 
 			// r = (b - A x)
-			_stencil.forEachCell(x, [&](Eigen::Index index, real_t q) {
-				this->_res[index] = (Ac[index] != 0) ? (_rhs[index] - (Ac[index] * x[index] + q)) : 0;
+			_stencil.forEachCell(this->_x, [=](Eigen::Index index, real_t q) {
+				const real_t r = rhs[index] - (Ac[index] * x[index] + q);
+				res[index] = (Ac[index] != 0) ? r : 0;
 			});
 
 			this->_dir = this->_res;
@@ -87,11 +91,14 @@ namespace Vcl::Mathematics::Solver
 		// q = A*d
 		void computeQ() override
 		{
-			const auto& Ac = _stencil.centre();
-			const auto& d = this->_dir;
+			// Raw pointers, so that the cell loop does not reload them
+			const real_t* Ac = _stencil.centre().data();
+			const real_t* d = this->_dir.data();
+			real_t* out = this->_q.data();
 
-			_stencil.forEachCell(d, [&](Eigen::Index index, real_t q) {
-				this->_q[index] = (Ac[index] != 0) ? (Ac[index] * d[index] + q) : 0;
+			_stencil.forEachCell(this->_dir, [=](Eigen::Index index, real_t q) {
+				const real_t Ad = Ac[index] * d[index] + q;
+				out[index] = (Ac[index] != 0) ? Ad : 0;
 			});
 		}
 

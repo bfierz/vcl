@@ -115,21 +115,53 @@ namespace Vcl::Mathematics::Solver
 			const auto ext = extents();
 			const std::array<ptrdiff_t, 3> stride = { 1, ext[0], ext[0] * ext[1] };
 
-			ptrdiff_t index = 0;
+			// Raw pointers keep the coefficient lookups out of the cell loop
+			const real_t* xs = x.data();
+			std::array<const real_t*, N> left_coeffs;
+			std::array<const real_t*, N> right_coeffs;
+			for (int axis = 0; axis < N; axis++)
+			{
+				left_coeffs[axis] = _coeffs[leftSlot(axis)].data();
+				right_coeffs[axis] = _coeffs[rightSlot(axis)].data();
+			}
+
+			// Whether a cell has a neighbour on each side, per axis. The edge flags of
+			// the x axis are constants of the visit below, so the inner loop over the
+			// interior of a row has no edge checks.
+			std::array<bool, N> has_left;
+			std::array<bool, N> has_right;
+			const auto visit = [&](ptrdiff_t index, bool x_left, bool x_right) {
+				real_t q = 0;
+				addNeighbours(q, xs, index, x_left, x_right, stride[0], left_coeffs[0], right_coeffs[0]);
+				if constexpr (N > 1)
+					addNeighbours(q, xs, index, has_left[1], has_right[1], stride[1], left_coeffs[1], right_coeffs[1]);
+				if constexpr (N > 2)
+					addNeighbours(q, xs, index, has_left[2], has_right[2], stride[2], left_coeffs[2], right_coeffs[2]);
+				f(static_cast<Eigen::Index>(index), q);
+			};
+
+			const ptrdiff_t last_x = ext[0] - 1;
+			ptrdiff_t row = 0;
 			for (ptrdiff_t sz = 0; sz < ext[2]; sz++)
 			{
-				for (ptrdiff_t sy = 0; sy < ext[1]; sy++)
+				if constexpr (N > 2)
 				{
-					for (ptrdiff_t sx = 0; sx < ext[0]; sx++, index++)
+					has_left[2] = sz > 0;
+					has_right[2] = sz < ext[2] - 1;
+				}
+				for (ptrdiff_t sy = 0; sy < ext[1]; sy++, row += ext[0])
+				{
+					if constexpr (N > 1)
 					{
-						real_t q = 0;
-						addNeighbours<0>(q, x, index, sx, ext, stride);
-						if constexpr (N > 1)
-							addNeighbours<1>(q, x, index, sy, ext, stride);
-						if constexpr (N > 2)
-							addNeighbours<2>(q, x, index, sz, ext, stride);
-						f(static_cast<Eigen::Index>(index), q);
+						has_left[1] = sy > 0;
+						has_right[1] = sy < ext[1] - 1;
 					}
+
+					visit(row, false, last_x > 0);
+					for (ptrdiff_t sx = 1; sx < last_x; sx++)
+						visit(row + sx, true, true);
+					if (last_x > 0)
+						visit(row + last_x, true, false);
 				}
 			}
 		}
@@ -155,15 +187,14 @@ namespace Vcl::Mathematics::Solver
 				return { static_cast<ptrdiff_t>(_dim.x()), static_cast<ptrdiff_t>(_dim.y()), static_cast<ptrdiff_t>(_dim.z()) };
 		}
 
-		//! Adds the terms of the two neighbours of the cell \p index along \p Axis,
-		//! where \p s is the cell's position on that axis
-		template<int Axis, typename Vector>
-		void addNeighbours(real_t& q, const Vector& x, ptrdiff_t index, ptrdiff_t s, const std::array<ptrdiff_t, 3>& ext, const std::array<ptrdiff_t, 3>& stride) const
+		//! Adds the terms of the two neighbours of the cell \p index along one axis,
+		//! skipping a side that lies outside the grid. \p stride is the axis' index step.
+		static void addNeighbours(real_t& q, const real_t* x, ptrdiff_t index, bool has_left, bool has_right, ptrdiff_t stride, const real_t* left, const real_t* right)
 		{
-			if (s > 0)
-				q += x[index - stride[Axis]] * _coeffs[leftSlot(Axis)][index];
-			if (s < ext[Axis] - 1)
-				q += x[index + stride[Axis]] * _coeffs[rightSlot(Axis)][index];
+			if (has_left)
+				q += x[index - stride] * left[index];
+			if (has_right)
+				q += x[index + stride] * right[index];
 		}
 
 		template<size_t... Slot>
