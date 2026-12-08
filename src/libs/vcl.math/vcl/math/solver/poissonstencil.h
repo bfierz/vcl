@@ -112,6 +112,9 @@ namespace Vcl::Mathematics::Solver
 		template<typename Vector, typename Func>
 		void forEachCell(const Vector& x, Func&& f) const
 		{
+			if (size() == 0)
+				return;
+
 			const auto ext = extents();
 			const std::array<ptrdiff_t, 3> stride = { 1, ext[0], ext[0] * ext[1] };
 

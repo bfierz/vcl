@@ -49,30 +49,30 @@ namespace
 	unsigned int cellCount(const Eigen::Vector2ui& dim) { return dim.x() * dim.y(); }
 	unsigned int cellCount(const Eigen::Vector3ui& dim) { return dim.x() * dim.y() * dim.z(); }
 
-	//! Skip mask that fixes the cells on the grid boundary (Dirichlet values) and leaves the interior active
-	std::vector<unsigned char> boundaryMask(const Eigen::Vector2ui& dim)
+	//! Skip mask that masks the cells on the grid edge (fixed Dirichlet values) and leaves all other cells active
+	std::vector<unsigned char> edgeSkipMask(const Eigen::Vector2ui& dim)
 	{
 		std::vector<unsigned char> skip(cellCount(dim), 0);
-		for (unsigned int j = 0; j < dim.y(); j++)
-			for (unsigned int i = 0; i < dim.x(); i++)
-				skip[j * dim.x() + i] = (i == 0 || j == 0 || i == dim.x() - 1 || j == dim.y() - 1) ? 1 : 0;
+		for (unsigned int y = 0; y < dim.y(); y++)
+			for (unsigned int x = 0; x < dim.x(); x++)
+				skip[y * dim.x() + x] = (x == 0 || y == 0 || x == dim.x() - 1 || y == dim.y() - 1) ? 1 : 0;
 		return skip;
 	}
-	std::vector<unsigned char> boundaryMask(const Eigen::Vector3ui& dim)
+	std::vector<unsigned char> edgeSkipMask(const Eigen::Vector3ui& dim)
 	{
 		std::vector<unsigned char> skip(cellCount(dim), 0);
-		for (unsigned int k = 0; k < dim.z(); k++)
-			for (unsigned int j = 0; j < dim.y(); j++)
-				for (unsigned int i = 0; i < dim.x(); i++)
+		for (unsigned int z = 0; z < dim.z(); z++)
+			for (unsigned int y = 0; y < dim.y(); y++)
+				for (unsigned int x = 0; x < dim.x(); x++)
 				{
-					const bool edge = i == 0 || j == 0 || k == 0 || i == dim.x() - 1 || j == dim.y() - 1 || k == dim.z() - 1;
-					skip[(k * dim.y() + j) * dim.x() + i] = edge ? 1 : 0;
+					const bool edge = x == 0 || y == 0 || z == 0 || x == dim.x() - 1 || y == dim.y() - 1 || z == dim.z() - 1;
+					skip[(z * dim.y() + y) * dim.x() + x] = edge ? 1 : 0;
 				}
 		return skip;
 	}
 
 	/*!
-	 * Solves (-Δ)·u = 1 with zero Dirichlet values on the grid boundary for a
+	 * Solves (-Δ)·u = 1 with zero Dirichlet values on the grid edge for a
 	 * fixed number of iterations. The precision is set to zero so that the
 	 * solver never stops early.
 	 */
@@ -81,7 +81,7 @@ namespace
 	{
 		const auto n = static_cast<Eigen::Index>(cellCount(dim));
 		const float h = 1.0f / static_cast<float>(dim.x() - 1);
-		const auto skip = boundaryMask(dim);
+		const auto skip = edgeSkipMask(dim);
 		Eigen::Map<const Eigen::Matrix<unsigned char, Eigen::Dynamic, 1>> skip_map(skip.data(), n);
 
 		Eigen::VectorXf rhs = Eigen::VectorXf::Ones(n);

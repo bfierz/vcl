@@ -141,7 +141,7 @@ namespace Vcl::Mathematics::Solver
 		//! Residual of the current solution, once computed
 		std::optional<real_t> _residual;
 
-		//! Left-hand side
+		//! Unknowns u, updated in place
 		map_t _unknowns;
 
 		//! Right-hand side

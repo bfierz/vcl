@@ -124,3 +124,15 @@ TEST(PoissonStencil, ForEachCellReportsNeighbourTermsOn3DGrid)
 	const std::vector<float> expected{ 7.0f, 8.0f, 9.0f, 10.0f, 11.0f, 12.0f, 13.0f, 14.0f };
 	EXPECT_EQ(neighbourTerms(stencil, x), expected);
 }
+
+TEST(PoissonStencil, ForEachCellVisitsNothingOnEmptyGrid)
+{
+	using namespace Vcl::Mathematics::Solver;
+
+	PoissonStencil<float, 2> stencil{ Eigen::Vector2ui{ 0, 3 } };
+	const Eigen::VectorXf x;
+
+	int visits = 0;
+	stencil.forEachCell(x, [&visits](Eigen::Index, float) { visits++; });
+	EXPECT_EQ(visits, 0);
+}
