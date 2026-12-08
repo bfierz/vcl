@@ -50,6 +50,7 @@ set(SOURCE
 	vcl/math/solver/poisson2dsolver_jacobi.h
 	vcl/math/solver/poisson3dsolver_cg.h
 	vcl/math/solver/poisson3dsolver_jacobi.h
+	vcl/math/solver/poissonstencil.h
 
 	vcl/math/apd33.cpp
 	vcl/math/apd33.h
