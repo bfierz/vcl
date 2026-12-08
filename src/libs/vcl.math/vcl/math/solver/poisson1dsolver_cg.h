@@ -92,11 +92,11 @@ namespace Vcl::Mathematics::Solver
 			ptrdiff_t index = 0;
 			for (ptrdiff_t sx = 0; sx < X; sx++, index++)
 			{
-				float q_c = unknowns[index] * Ac[index];
-				float q_l = (index > 0) ? unknowns[index - 1] * Ax_l[index] : 0;
-				float q_r = (index < X - 1) ? unknowns[index + 1] * Ax_r[index] : 0;
+				real_t q_c = unknowns[index] * Ac[index];
+				real_t q_l = (index > 0) ? unknowns[index - 1] * Ax_l[index] : 0;
+				real_t q_r = (index < X - 1) ? unknowns[index + 1] * Ax_r[index] : 0;
 
-				float q = q_c + q_l + q_r;
+				real_t q = q_c + q_l + q_r;
 				q = (Ac[index] != 0) ? (rhs[index] - q) : 0;
 
 				this->_res[index] = q;
@@ -119,7 +119,7 @@ namespace Vcl::Mathematics::Solver
 			ptrdiff_t index = 0;
 			for (ptrdiff_t sx = 0; sx < X; sx++, index++)
 			{
-				float q = 0;
+				real_t q = 0;
 				q += d[index] * Ac[index];
 				if (index > 0)
 					q += d[index - 1] * Ax_l[index];

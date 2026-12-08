@@ -115,7 +115,7 @@ namespace Vcl::Mathematics::Solver
 			{
 				for (ptrdiff_t sx = 0; sx < X; sx++, index++)
 				{
-					const float q = neighbourSum(index, sx, sy);
+					const real_t q = neighbourSum(index, sx, sy);
 					_next[index] = (Ac[index] != 0) ? (rhs[index] - q) / Ac[index] : unknowns[index];
 				}
 			}
@@ -142,7 +142,7 @@ namespace Vcl::Mathematics::Solver
 	private:
 		//! Sum of the neighbour terms of the stencil at a cell, R x^{n}.
 		//! A missing neighbour on the grid edge counts as zero.
-		float neighbourSum(ptrdiff_t index, ptrdiff_t sx, ptrdiff_t sy) const
+		real_t neighbourSum(ptrdiff_t index, ptrdiff_t sx, ptrdiff_t sy) const
 		{
 			auto X = static_cast<ptrdiff_t>(_dim.x());
 			auto Y = static_cast<ptrdiff_t>(_dim.y());
@@ -153,7 +153,7 @@ namespace Vcl::Mathematics::Solver
 			const auto& Ay_l = _laplacian[3];
 			const auto& Ay_r = _laplacian[4];
 
-			float q = 0;
+			real_t q = 0;
 			if (sx > 0)
 				q += unknowns[index - 1] * Ax_l[index];
 			if (sx < X - 1)
@@ -166,7 +166,7 @@ namespace Vcl::Mathematics::Solver
 		}
 
 		//! \returns The residual ‖f − A·u‖₂ over the active cells
-		double residualNorm() const
+		real_t residualNorm() const
 		{
 			auto X = static_cast<ptrdiff_t>(_dim.x());
 			auto Y = static_cast<ptrdiff_t>(_dim.y());
@@ -175,7 +175,7 @@ namespace Vcl::Mathematics::Solver
 			const auto& unknowns = _unknowns;
 			const auto& rhs = _rhs;
 
-			double acc = 0;
+			real_t acc = 0;
 			ptrdiff_t index = 0;
 			for (ptrdiff_t sy = 0; sy < Y; sy++)
 			{
@@ -183,8 +183,8 @@ namespace Vcl::Mathematics::Solver
 				{
 					if (Ac[index] != 0)
 					{
-						const float e = rhs[index] - (Ac[index] * unknowns[index] + neighbourSum(index, sx, sy));
-						acc += double(e) * double(e);
+						const real_t e = rhs[index] - (Ac[index] * unknowns[index] + neighbourSum(index, sx, sy));
+						acc += e * e;
 					}
 				}
 			}
@@ -196,7 +196,7 @@ namespace Vcl::Mathematics::Solver
 		Eigen::Vector2ui _dim;
 
 		//! Residual of the current solution, once computed
-		std::optional<double> _residual;
+		std::optional<real_t> _residual;
 
 		//! Laplacian matrix (center, x(l/r), y(l/r))
 		std::array<vector_t, 5> _laplacian;

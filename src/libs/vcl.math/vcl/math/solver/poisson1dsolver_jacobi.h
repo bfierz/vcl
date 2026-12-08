@@ -106,7 +106,7 @@ namespace Vcl::Mathematics::Solver
 			ptrdiff_t index = 0;
 			for (ptrdiff_t sx = 0; sx < X; sx++, index++)
 			{
-				const float q = neighbourSum(index, sx);
+				const real_t q = neighbourSum(index, sx);
 				_next[index] = (Ac[index] != 0) ? (rhs[index] - q) / Ac[index] : unknowns[index];
 			}
 
@@ -132,7 +132,7 @@ namespace Vcl::Mathematics::Solver
 	private:
 		//! Sum of the neighbour terms of the stencil at a cell, R x^{n}.
 		//! A missing neighbour on the grid edge counts as zero.
-		float neighbourSum(ptrdiff_t index, ptrdiff_t sx) const
+		real_t neighbourSum(ptrdiff_t index, ptrdiff_t sx) const
 		{
 			auto X = static_cast<ptrdiff_t>(_dim);
 
@@ -140,7 +140,7 @@ namespace Vcl::Mathematics::Solver
 			const auto& Ax_l = _laplacian[1];
 			const auto& Ax_r = _laplacian[2];
 
-			float q = 0;
+			real_t q = 0;
 			if (sx > 0)
 				q += unknowns[index - 1] * Ax_l[index];
 			if (sx < X - 1)
@@ -149,7 +149,7 @@ namespace Vcl::Mathematics::Solver
 		}
 
 		//! \returns The residual ‖f − A·u‖₂ over the active cells
-		double residualNorm() const
+		real_t residualNorm() const
 		{
 			auto X = static_cast<ptrdiff_t>(_dim);
 
@@ -157,14 +157,14 @@ namespace Vcl::Mathematics::Solver
 			const auto& unknowns = _unknowns;
 			const auto& rhs = _rhs;
 
-			double acc = 0;
+			real_t acc = 0;
 			ptrdiff_t index = 0;
 			for (ptrdiff_t sx = 0; sx < X; sx++, index++)
 			{
 				if (Ac[index] != 0)
 				{
-					const float e = rhs[index] - (Ac[index] * unknowns[index] + neighbourSum(index, sx));
-					acc += double(e) * double(e);
+					const real_t e = rhs[index] - (Ac[index] * unknowns[index] + neighbourSum(index, sx));
+					acc += e * e;
 				}
 			}
 
@@ -175,7 +175,7 @@ namespace Vcl::Mathematics::Solver
 		unsigned int _dim;
 
 		//! Residual of the current solution, once computed
-		std::optional<double> _residual;
+		std::optional<real_t> _residual;
 
 		//! Laplacian matrix (center, x-left, x-right)
 		std::array<vector_t, 3> _laplacian;

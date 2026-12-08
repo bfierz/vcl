@@ -327,6 +327,40 @@ PoissonSolveResult solvePoisson(Dim dim, float h, float k, float o, Eigen::Vecto
 }
 
 /*!
+ * Solves (-Δ)·u = f in double precision from a zero initial guess, with the
+ * solver's eps set to 'precision'. Checks that the solve converged before
+ * 'max_iters', and that the reported residual and the residual of the returned
+ * solution, recomputed independently, are both below 'precision'. Pick a
+ * 'precision' far below what float arithmetic can reach, so that a context that
+ * computes in float fails.
+ */
+template<typename Solver, typename Ctx, typename Dim>
+void runDoublePoissonTest(Dim dim, float h, const Eigen::VectorXf& rhs, const std::vector<unsigned char>& skip, int max_iters, double precision)
+{
+	Eigen::VectorXd f = rhs.cast<double>();
+	Eigen::VectorXd u = Eigen::VectorXd::Zero(f.size());
+	Eigen::Map<const Eigen::Matrix<unsigned char, Eigen::Dynamic, 1>> skip_mask(skip.data(), static_cast<Eigen::Index>(skip.size()));
+
+	Ctx ctx{ dim };
+	ctx.updatePoissonStencil(double(h), -1.0, 0.0, skip_mask);
+	ctx.setData({ u.data(), u.size() }, { f.data(), f.size() });
+
+	Solver solver;
+	solver.setMaxIterations(max_iters);
+	solver.setPrecision(precision);
+
+	double residual = -1;
+	solver.solve(&ctx, &residual);
+
+	EXPECT_LT(solver.nrIterations(), max_iters) << "Did not converge";
+	EXPECT_LT(residual, precision) << "Reported residual";
+
+	const auto n = gridExtents(dim);
+	const auto recomputed = poissonResidual(n[0], n[1], n[2], double(h), -1.0, 0.0, u, f, skip);
+	EXPECT_LT(recomputed.norm, precision) << "Residual of the solution";
+}
+
+/*!
  * Solves the problem with solvePoisson, then checks the solution against 'sol'
  * to within 'solution_tol' and that masked cells kept their initial value.
  */
