@@ -35,8 +35,10 @@
 // VCL
 #include <vcl/math/math.h>
 
+VCL_BEGIN_EXTERNAL_HEADERS
 // Google test
 #include <gtest/gtest.h>
+VCL_END_EXTERNAL_HEADERS
 
 // Problem generators and checks shared by the CPU (vcl.math) and CUDA
 // (vcl.math.cuda) Poisson tests
