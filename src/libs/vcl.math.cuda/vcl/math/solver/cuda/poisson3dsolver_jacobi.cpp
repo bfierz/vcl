@@ -43,8 +43,6 @@ namespace Vcl::Mathematics::Solver::Cuda
 	, _ownerCtx(ctx)
 	, _queue(queue)
 	{
-		using namespace Vcl::Mathematics;
-
 		// Create buffers
 		size_t size = dim.x() * dim.y() * dim.z();
 
@@ -130,14 +128,14 @@ namespace Vcl::Mathematics::Solver::Cuda
 			h,
 			k,
 			o,
-			(float*)_laplacian[0]->devicePtr(),
-			(float*)_laplacian[1]->devicePtr(),
-			(float*)_laplacian[2]->devicePtr(),
-			(float*)_laplacian[3]->devicePtr(),
-			(float*)_laplacian[4]->devicePtr(),
-			(float*)_laplacian[5]->devicePtr(),
-			(float*)_laplacian[6]->devicePtr(),
-			(const unsigned char*)skip.devicePtr()));
+			reinterpret_cast<float*>(_laplacian[0]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[1]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[2]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[3]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[4]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[5]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[6]->devicePtr()),
+			reinterpret_cast<const unsigned char*>(skip.devicePtr())));
 	}
 
 	int Poisson3DJacobiCtx::size() const
@@ -182,18 +180,17 @@ namespace Vcl::Mathematics::Solver::Cuda
 			_dim.x(),
 			_dim.y(),
 			_dim.z(),
-			(float*)_laplacian[0]->devicePtr(),
-			(float*)_laplacian[1]->devicePtr(),
-			(float*)_laplacian[2]->devicePtr(),
-			(float*)_laplacian[3]->devicePtr(),
-			(float*)_laplacian[4]->devicePtr(),
-			(float*)_laplacian[5]->devicePtr(),
-			(float*)_laplacian[6]->devicePtr(),
-			(float*)_rhs.device->devicePtr(),
-
-			(float*)_unknowns.device->devicePtr(),
-			(float*)_next->devicePtr(),
-			(float*)_dev_error->devicePtr()));
+			reinterpret_cast<float*>(_laplacian[0]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[1]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[2]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[3]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[4]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[5]->devicePtr()),
+			reinterpret_cast<float*>(_laplacian[6]->devicePtr()),
+			reinterpret_cast<float*>(_rhs.device->devicePtr()),
+			reinterpret_cast<float*>(_unknowns.device->devicePtr()),
+			reinterpret_cast<float*>(_next->devicePtr()),
+			reinterpret_cast<float*>(_dev_error->devicePtr())));
 	}
 
 	double Poisson3DJacobiCtx::computeError()
@@ -207,14 +204,14 @@ namespace Vcl::Mathematics::Solver::Cuda
 
 			float sum = 0;
 			_queue->read(&sum, _dev_error, true);
-			_residual = std::sqrt(double(sum));
+			_residual = std::sqrt(static_cast<double>(sum));
 		}
 		return *_residual;
 	}
 
 	void Poisson3DJacobiCtx::finish(double* residual)
 	{
-		if (residual)
+		if (residual != nullptr)
 			*residual = computeError();
 
 		if (_unknowns.isHostMapped())

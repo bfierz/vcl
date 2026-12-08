@@ -101,9 +101,6 @@ namespace Vcl::Mathematics::Solver::Cuda
 		//! Dimensions of the grid
 		Eigen::Vector3ui _dim;
 
-		//! Current error
-		float _error{ 0 };
-
 		//! Laplacian matrix (center, x(l/r), y(l/r), z(l/r))
 		std::array<ref_ptr<Compute::Cuda::Buffer>, 7> _laplacian;
 

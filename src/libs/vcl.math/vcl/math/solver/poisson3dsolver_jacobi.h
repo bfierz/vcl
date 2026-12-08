@@ -47,7 +47,7 @@ namespace Vcl::Mathematics::Solver
 		using map_t = Eigen::Map<vector_t>;
 
 	public:
-		Poisson3DJacobiCtx(Eigen::Vector3ui dim)
+		explicit Poisson3DJacobiCtx(Eigen::Vector3ui dim)
 		: _dim(dim)
 		, _unknowns(nullptr, dim.x() * dim.y() * dim.z())
 		, _rhs(nullptr, dim.x() * dim.y() * dim.z())
@@ -142,7 +142,7 @@ namespace Vcl::Mathematics::Solver
 		//! Ends the solver and writes the residual of the solution
 		void finish(double* residual) override
 		{
-			if (residual)
+			if (residual != nullptr)
 				*residual = computeError();
 		}
 

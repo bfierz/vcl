@@ -46,7 +46,7 @@ namespace Vcl::Mathematics::Solver
 		using map_t = Eigen::Map<vector_t>;
 
 	public:
-		Poisson1DCgCtx(unsigned int dim)
+		explicit Poisson1DCgCtx(unsigned int dim)
 		: EigenCgBaseContext<Real, Eigen::Dynamic>{ dim }
 		, _dim{ dim }
 		, _rhs{ nullptr, static_cast<Eigen::Index>(dim) }

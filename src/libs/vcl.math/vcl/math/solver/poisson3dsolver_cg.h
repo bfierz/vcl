@@ -46,7 +46,7 @@ namespace Vcl::Mathematics::Solver
 		using map_t = Eigen::Map<vector_t>;
 
 	public:
-		Poisson3DCgCtx(Eigen::Vector3ui dim)
+		explicit Poisson3DCgCtx(Eigen::Vector3ui dim)
 		: EigenCgBaseContext<Real, Eigen::Dynamic>{ dim.x() * dim.y() * dim.z() }
 		, _dim{ dim }
 		, _rhs{ nullptr, static_cast<Eigen::Index>(dim.x() * dim.y() * dim.z()) }

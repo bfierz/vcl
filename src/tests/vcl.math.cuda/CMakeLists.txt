@@ -32,6 +32,7 @@ set(SOURCE_FILES
 	poisson3d.cpp
 	poisson.h
 	../vcl.math/poisson_dirichlet.h
+	../vcl.math/poisson_problem.h
 	../vcl.math/poisson_residual.h
 	redux.cpp
 )
