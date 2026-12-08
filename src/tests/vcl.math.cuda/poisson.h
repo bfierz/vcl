@@ -42,9 +42,9 @@
 // Google test
 #include <gtest/gtest.h>
 
-inline unsigned int createPoisson3DProblem(float& h, Eigen::VectorXf& rhs, Eigen::VectorXf& sol, std::vector<unsigned char>& boundary)
+inline unsigned int createPoisson3DProblem(float& h, Eigen::VectorXf& rhs, Eigen::VectorXf& sol, std::vector<unsigned char>& skip)
 {
-	return makePoisson3DProblem(16, h, rhs, sol, boundary);
+	return makePoisson3DProblem(16, h, rhs, sol, skip);
 }
 
 extern Vcl::owner_ptr<Vcl::Compute::Cuda::Context> default_ctx;

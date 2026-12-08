@@ -49,17 +49,17 @@ VCL_END_EXTERNAL_HEADERS
  *
  * \returns 'nr_pts'
  */
-inline unsigned int makePoisson3DProblem(unsigned int nr_pts, float& h, Eigen::VectorXf& rhs, Eigen::VectorXf& sol, std::vector<unsigned char>& boundary)
+inline unsigned int makePoisson3DProblem(unsigned int nr_pts, float& h, Eigen::VectorXf& rhs, Eigen::VectorXf& sol, std::vector<unsigned char>& skip)
 {
 	using Vcl::Mathematics::pi;
 
 	// Domain [0, 1] x [0, 1] x [0, 1]
 	h = 1.0f / static_cast<float>(nr_pts - 1);
 
-	// Right-hand side and exact solution of the poisson problem
+	// Right-hand side and exact solution of the Poisson problem
 	rhs.setZero(nr_pts * nr_pts * nr_pts);
 	sol.setZero(nr_pts * nr_pts * nr_pts);
-	boundary.assign(nr_pts * nr_pts * nr_pts, 0);
+	skip.assign(nr_pts * nr_pts * nr_pts, 0);
 	for (Eigen::VectorXf::Index k = 0; k < static_cast<Eigen::VectorXf::Index>(nr_pts); k++)
 	{
 		for (Eigen::VectorXf::Index j = 0; j < static_cast<Eigen::VectorXf::Index>(nr_pts); j++)
@@ -73,7 +73,7 @@ inline unsigned int makePoisson3DProblem(unsigned int nr_pts, float& h, Eigen::V
 				rhs(k * nr_pts * nr_pts + j * nr_pts + i) = 3 * pi<float>() * pi<float>() * sin(pi<float>() * x) * sin(pi<float>() * y) * sin(pi<float>() * z);
 
 				if (i == 0 || i == nr_pts - 1 || j == 0 || j == nr_pts - 1 || k == 0 || k == nr_pts - 1)
-					boundary[k * nr_pts * nr_pts + j * nr_pts + i] = 1;
+					skip[k * nr_pts * nr_pts + j * nr_pts + i] = 1;
 			}
 		}
 	}

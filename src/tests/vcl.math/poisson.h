@@ -242,9 +242,9 @@ inline unsigned int createPoisson2DProblem(float& h, Eigen::VectorXf& rhs, Eigen
 	return nr_pts;
 }
 
-inline unsigned int createPoisson3DProblem(float& h, Eigen::VectorXf& rhs, Eigen::VectorXf& sol, std::vector<unsigned char>& boundary)
+inline unsigned int createPoisson3DProblem(float& h, Eigen::VectorXf& rhs, Eigen::VectorXf& sol, std::vector<unsigned char>& skip)
 {
-	return makePoisson3DProblem(8, h, rhs, sol, boundary);
+	return makePoisson3DProblem(8, h, rhs, sol, skip);
 }
 
 inline std::array<unsigned int, 3> gridExtents(unsigned int dim) { return { dim, 1, 1 }; }

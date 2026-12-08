@@ -188,7 +188,6 @@ namespace Vcl::Mathematics::Solver::Cuda
 			reinterpret_cast<float*>(_laplacian[5]->devicePtr()),
 			reinterpret_cast<float*>(_laplacian[6]->devicePtr()),
 			reinterpret_cast<float*>(_rhs.device->devicePtr()),
-
 			reinterpret_cast<float*>(_unknowns.device->devicePtr()),
 			reinterpret_cast<float*>(_next->devicePtr()),
 			reinterpret_cast<float*>(_dev_error->devicePtr())));
