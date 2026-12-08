@@ -93,7 +93,7 @@ namespace Vcl::Mathematics::Solver
 			Real a_x_r = 0;
 
 			const unsigned int index = i;
-			if (!skip[index])
+			if (skip[index] == 0)
 			{
 				Detail::updateStencil(i, dim, s, a_c, a_x_r, a_x_l);
 				a_c += o;
@@ -140,7 +140,7 @@ namespace Vcl::Mathematics::Solver
 				Real a_y_r = 0;
 
 				const typename Eigen::Vector2ui::Scalar index = j * dim.x() + i;
-				if (!skip[index])
+				if (skip[index] == 0)
 				{
 					Detail::updateStencil(i, dim.x(), s, a_c, a_x_r, a_x_l);
 					Detail::updateStencil(j, dim.y(), s, a_c, a_y_r, a_y_l);
@@ -183,13 +183,13 @@ namespace Vcl::Mathematics::Solver
 		Az_l.setZero();
 		Az_r.setZero();
 
-		const typename Eigen::Vector2ui::Scalar slab = dim.x() * dim.y();
+		const unsigned int slab = dim.x() * dim.y();
 
-		for (typename Eigen::Vector2ui::Scalar k = 0; k < dim.z(); k++)
+		for (unsigned int k = 0; k < dim.z(); k++)
 		{
-			for (typename Eigen::Vector2ui::Scalar j = 0; j < dim.y(); j++)
+			for (unsigned int j = 0; j < dim.y(); j++)
 			{
-				for (typename Eigen::Vector2ui::Scalar i = 0; i < dim.x(); i++)
+				for (unsigned int i = 0; i < dim.x(); i++)
 				{
 					// Initialize write-back data
 					Real a_c = 0;
@@ -200,8 +200,8 @@ namespace Vcl::Mathematics::Solver
 					Real a_z_l = 0;
 					Real a_z_r = 0;
 
-					const typename Eigen::Vector2ui::Scalar index = k * slab + j * dim.x() + i;
-					if (!skip[index])
+					const unsigned int index = k * slab + j * dim.x() + i;
+					if (skip[index] == 0)
 					{
 						Detail::updateStencil(i, dim.x(), s, a_c, a_x_r, a_x_l);
 						Detail::updateStencil(j, dim.y(), s, a_c, a_y_r, a_y_l);
