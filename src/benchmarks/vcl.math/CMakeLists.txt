@@ -126,3 +126,15 @@ if(OPENCL_FOUND AND VCL_OPENCL_SUPPORT)
 		vcl_math_opencl
 	)
 endif()
+
+# Performance benchmarks for the CPU Poisson solvers
+set(POISSON_PERF_SOURCE_FILES
+	poisson_performance.cpp
+)
+add_executable(vcl.math.poisson.performance "")
+vcl_target_sources(vcl.math.poisson.performance "" ${POISSON_PERF_SOURCE_FILES})
+set_target_properties(vcl.math.poisson.performance PROPERTIES FOLDER benchmarks)
+target_link_libraries(vcl.math.poisson.performance
+	vcl.math
+	benchmark::benchmark
+)

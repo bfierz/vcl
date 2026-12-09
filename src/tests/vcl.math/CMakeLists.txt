@@ -37,6 +37,7 @@ set(SOURCE_FILES
 	poisson_dirichlet.h
 	poisson_problem.h
 	poisson_residual.h
+	poisson_stencil.cpp
 	poldecomp33.cpp
 	qr33.cpp
 	rotation33.cpp
