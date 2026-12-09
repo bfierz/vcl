@@ -52,7 +52,7 @@ struct Kernel
 std::vector<Kernel> parseCudaKernels(std::string cuda_toolkit_root, const std::vector<std::string>& params);
 
 //! Write the module source: the embedded kernel binary and one launch wrapper per kernel
-void createWrappers(std::ostream& ofs, const std::vector<Kernel>& kernels, const std::string& module);
+void createWrappers(std::ostream& os, const std::vector<Kernel>& kernels, const std::string& module);
 
 //! Write the header declaring the launch wrappers that createWrappers defines
 void createWrapperPrototypes(std::ostream& os, const std::vector<Kernel>& kernels);

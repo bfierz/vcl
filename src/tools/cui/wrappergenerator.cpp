@@ -105,7 +105,7 @@ static std::string renderSignature(const Kernel& kernel)
 	return signature.render(signature_data);
 }
 
-void createWrappers(std::ostream& ofs, const std::vector<Kernel>& kernels, const std::string& module)
+void createWrappers(std::ostream& os, const std::vector<Kernel>& kernels, const std::string& module)
 {
 	using namespace kainjow::mustache;
 
@@ -119,7 +119,7 @@ void createWrappers(std::ostream& ofs, const std::vector<Kernel>& kernels, const
 		if (++cnt % 16 == 0)
 			ss << "\n\t";
 	}
-	ofs << mod.render({ "module_binary", ss.str().c_str() });
+	os << mod.render({ "module_binary", ss.str().c_str() });
 
 	for (auto& kernel : kernels)
 	{
@@ -152,7 +152,7 @@ void createWrappers(std::ostream& ofs, const std::vector<Kernel>& kernels, const
 		func_data.set("cu_param_set_size", std::to_string(param_set_size));
 		func_data.set("cu_params", cu_params);
 
-		ofs << func.render(func_data);
+		os << func.render(func_data);
 	}
 }
 

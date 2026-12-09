@@ -39,11 +39,25 @@ namespace
 	// A kernel as libclang reports 'extern "C" __global__ void Scale(unsigned int n, float* __restrict__ data)'
 	Kernel scaleKernel()
 	{
-		return { "Scale",
-				 {
-					 { "n", "unsigned int", 4, 4, false, false, false },
-					 { "data", "float *__restrict", 8, 8, false, true, true },
-				 } };
+		Parameter n;
+		n.Name = "n";
+		n.TypeName = "unsigned int";
+		n.Alignment = 4;
+		n.Size = 4;
+		n.IsConst = false;
+		n.IsRestricted = false;
+		n.IsPointer = false;
+
+		Parameter data;
+		data.Name = "data";
+		data.TypeName = "float *__restrict";
+		data.Alignment = 8;
+		data.Size = 8;
+		data.IsConst = false;
+		data.IsRestricted = true;
+		data.IsPointer = true;
+
+		return { "Scale", { n, data } };
 	}
 
 	std::string renderPrototypes(const std::vector<Kernel>& kernels)
