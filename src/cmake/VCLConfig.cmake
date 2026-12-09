@@ -110,7 +110,7 @@ function(vcl_configure tgt)
 	# Configure MSVC compiler
 	if(VCL_COMPILER_MSVC)
 		# Disable buffer security checks
-		target_compile_options(${tgt} PRIVATE "$<$<CONFIG:RELEASE>:/GS->")
+		target_compile_options(${tgt} PRIVATE "$<$<AND:$<CONFIG:RELEASE>,$<COMPILE_LANGUAGE:CXX>>:/GS->")
 		# * Enable level 4 warnings
 		target_compile_options(${tgt} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:/W4>")
 		# * Exceptions

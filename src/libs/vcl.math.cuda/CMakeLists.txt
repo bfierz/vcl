@@ -54,6 +54,8 @@ vcl_configure(vcl_math_cuda_kernels)
 vcl_target_sources(vcl_math_cuda_kernels "vcl/math" ${VCL_MATH_CUDA_CU})
 set_target_properties(vcl_math_cuda_kernels PROPERTIES FOLDER libs)
 set_target_properties(vcl_math_cuda_kernels PROPERTIES CUDA_PTX_COMPILATION ON)
+# Device code calls std::numeric_limits (e.g. in the McAdams SVD kernel)
+target_compile_options(vcl_math_cuda_kernels PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:--expt-relaxed-constexpr>)
 target_link_libraries(vcl_math_cuda_kernels
 	vcl_core
 	vcl_core_cuda
@@ -73,7 +75,7 @@ endforeach()
 add_custom_command(
   OUTPUT ${module_files}
   COMMAND ${CMAKE_COMMAND}
-    "-DCUI_COMMAND=${EXECUTABLE_OUTPUT_PATH}/$<CONFIG>/cui"
+    "-DCUI_COMMAND=$<TARGET_FILE:cui>"
     "-DWORK_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
     "-DINCLUDE_DIRS=$<TARGET_PROPERTY:vcl_math_cuda_kernels,INCLUDE_DIRECTORIES>"
     "-DSOURCES=${cu_files}"
