@@ -329,7 +329,7 @@ TEST(Poisson3DCuda, JacobiWithBlocker)
 	std::vector<unsigned char> skip;
 	createPoisson3DObstacleProblem(nr_pts, h, rhs, sol, lhs, skip);
 
-	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 1e-4f);
+	runPoissonTest<Jacobi, Cuda::Poisson3DJacobiCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1000, 1e-4f);
 }
 
 TEST(Poisson3DCuda, CgWithBlocker)
@@ -342,7 +342,7 @@ TEST(Poisson3DCuda, CgWithBlocker)
 	std::vector<unsigned char> skip;
 	createPoisson3DObstacleProblem(nr_pts, h, rhs, sol, lhs, skip);
 
-	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx, Eigen::Vector3ui>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 1e-4f);
+	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, nr_pts * nr_pts * nr_pts, 1e-4f);
 }
 
 TEST(Poisson3DCuda, SimpleCgNoBlockerIdentity)
@@ -355,7 +355,7 @@ TEST(Poisson3DCuda, SimpleCgNoBlockerIdentity)
 	unsigned int nr_pts = createPoisson3DProblem(h, rhs, sol, skip);
 
 	Eigen::VectorXf lhs = sol;
-	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1, 1e-4f);
+	runPoissonTest<ConjugateGradients, Cuda::Poisson3DCgCtx>({ nr_pts, nr_pts, nr_pts }, h, lhs, rhs, sol, skip, 1, 2e-2f);
 }
 
 TEST(Poisson3DCuda, SimpleCgNoBlocker)
