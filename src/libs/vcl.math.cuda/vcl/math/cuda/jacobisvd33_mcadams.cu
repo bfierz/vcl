@@ -24,6 +24,8 @@
  */
 #include <vcl/core/cuda/common.inc>
 
+#include <limits>
+
 template<typename T, int I, int J>
 class MatrixArrayStorage
 {
