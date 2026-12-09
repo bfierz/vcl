@@ -86,7 +86,9 @@ add_custom_command(
     "-DHEADERS=${module_headers}"
     -P ${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/VclCudaPackPtx.cmake
   VERBATIM
-  DEPENDS vcl_math_cuda_kernels
+  # The kernel object library only orders the build; depending on its PTX files
+  # reruns cui (and so updates the wrapper headers) when a kernel changes
+  DEPENDS vcl_math_cuda_kernels $<TARGET_OBJECTS:vcl_math_cuda_kernels> cui
   COMMENT "Generate CUDA kernel C++ bindings"
 )
 

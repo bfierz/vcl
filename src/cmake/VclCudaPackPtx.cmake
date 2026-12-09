@@ -52,5 +52,8 @@ foreach(idx RANGE ${file_indexer})
                     OUTPUT_VARIABLE output
                     ERROR_VARIABLE error_var
                     )
+    if(NOT result EQUAL 0)
+      message(FATAL_ERROR "cui failed on ${src}:\n${output}${error_var}")
+    endif()
   endif()
 endforeach()
