@@ -32,7 +32,7 @@
 #include <gtest/gtest.h>
 
 // cui
-#include <kernelwrapper.h>
+#include "kernelwrapper.h"
 
 namespace
 {
