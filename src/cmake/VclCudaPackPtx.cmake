@@ -38,13 +38,14 @@ foreach(idx RANGE ${file_indexer})
   list(GET OBJECTS ${idx} obj)
   list(GET SOURCES ${idx} src)
   list(GET OUTPUTS ${idx} out)
+  list(GET HEADERS ${idx} header)
 
   get_filename_component(obj_ext ${obj} EXT)
   get_filename_component(obj_name ${obj} NAME_WE)
   get_filename_component(obj_dir ${obj} DIRECTORY)
 
   if(obj_ext MATCHES ".ptx")
-    set(args ${include_dir_param} -m ${obj} -o ${out} ${src})
+    set(args ${include_dir_param} -m ${obj} -o ${out} --header-file ${header} ${src})
     execute_process(COMMAND "${CUI_COMMAND}" ${args}
                     WORKING_DIRECTORY ${WORK_DIR}
                     RESULT_VARIABLE result

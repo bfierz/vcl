@@ -33,7 +33,8 @@
 #include <vcl/compute/cuda/module.h>
 #include <vcl/math/ceil.h>
 
-CUresult JacobiSVD33McAdams(dim3 gridDim, dim3 blockDim, unsigned int dynamicSharedMemory, CUstream stream, int size, int capacity, const float* __restrict memA, float* __restrict memU, float* __restrict memV, float* __restrict memS);
+// Generated kernel launch wrappers
+#include "jacobisvd33_mcadams_module.h"
 
 namespace Vcl::Mathematics::Cuda
 {
