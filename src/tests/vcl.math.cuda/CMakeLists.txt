@@ -30,6 +30,7 @@ set(SOURCE_FILES
 	cg_add.cpp
 	main.cpp
 	poisson3d.cpp
+	poisson3d_cg_steps.cpp
 	poisson.h
 	../vcl.math/poisson_dirichlet.h
 	../vcl.math/poisson_problem.h
