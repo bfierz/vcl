@@ -39,6 +39,8 @@
 #include <vcl/graphics/d3d12/commandqueue.h>
 
 namespace Vcl { namespace Graphics { namespace D3D12 {
+
+	//! \brief Device types
 	enum class DeviceType
 	{
 		Hardware,
@@ -98,6 +100,7 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 		//! \name Feature Support
 		//! \{
 		D3D12_RAYTRACING_TIER _raytracingTier{ D3D12_RAYTRACING_TIER_NOT_SUPPORTED };
+		D3D12_MESH_SHADER_TIER _meshShaderTier{ D3D12_MESH_SHADER_TIER_NOT_SUPPORTED };
 		//! \}
 	};
 }}}

@@ -105,10 +105,16 @@ namespace Vcl { namespace Graphics { namespace D3D12 {
 		VCL_DIRECT3D_SAFE_CALL(_d3dDevice.As(&device5));
 		if (device5)
 		{
-			D3D12_FEATURE_DATA_D3D12_OPTIONS5 caps = {};
-			if (SUCCEEDED(device5->CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS5, &caps, sizeof(caps))))
+			D3D12_FEATURE_DATA_D3D12_OPTIONS5 caps5 = {};
+			if (SUCCEEDED(device5->CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS5, &caps5, sizeof(caps5))))
 			{
-				_raytracingTier = caps.RaytracingTier;
+				_raytracingTier = caps5.RaytracingTier;
+			}
+
+			D3D12_FEATURE_DATA_D3D12_OPTIONS7 caps7 = {};
+			if (SUCCEEDED(device5->CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS7, &caps7, sizeof(caps7))))
+			{
+				_meshShaderTier = caps7.MeshShaderTier;
 			}
 		}
 

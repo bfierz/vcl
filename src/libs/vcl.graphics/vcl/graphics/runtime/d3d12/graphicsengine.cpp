@@ -266,6 +266,14 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 		_cmdList->Dispatch(thread_group_count_x, thread_group_count_y, thread_group_count_z);
 	}
 
+	void CommandBuffer::dispatchMesh(
+		unsigned int thread_group_count_x,
+		unsigned int thread_group_count_y,
+		unsigned int thread_group_count_z)
+	{
+		_cmdList->DispatchMesh(thread_group_count_x, thread_group_count_y, thread_group_count_z);
+	}
+
 	GraphicsEngine::GraphicsEngine(
 		ref_ptr<Device> device,
 		const SwapChainDescription& swap_chain_desc)

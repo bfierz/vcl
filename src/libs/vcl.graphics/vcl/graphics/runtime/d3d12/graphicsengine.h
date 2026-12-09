@@ -243,8 +243,13 @@ namespace Vcl { namespace Graphics { namespace Runtime { namespace D3D12 {
 			unsigned int thread_group_count_y,
 			unsigned int thread_group_count_z);
 
+		void dispatchMesh(
+			unsigned int thread_group_count_x,
+			unsigned int thread_group_count_y,
+			unsigned int thread_group_count_z);
+
 	private:
-		Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList4> _cmdList;
+		Microsoft::WRL::ComPtr<ID3D12GraphicsCommandList7> _cmdList;
 
 		PipelineState* _currentGraphicsPipeline{ nullptr };
 	};
