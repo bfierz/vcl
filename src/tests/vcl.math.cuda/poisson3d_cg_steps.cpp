@@ -54,8 +54,10 @@ namespace
 	public:
 		using Base::Base;
 
+		//! Residual vector r = f - A·u (the glossary's residual is its norm)
 		Eigen::VectorXf residual() const { return _res; }
 		Eigen::VectorXf direction() const { return _dir; }
+		//! q = A·d
 		Eigen::VectorXf q() const { return _q; }
 	};
 
@@ -68,8 +70,10 @@ namespace
 	public:
 		using Base::Base;
 
+		//! Residual vector r = f - A·u (the glossary's residual is its norm)
 		Eigen::VectorXf residual() const { return read(_devResidual); }
 		Eigen::VectorXf direction() const { return read(_devDirection); }
+		//! q = A·d
 		Eigen::VectorXf q() const { return read(_devQ); }
 		Eigen::VectorXf unknowns() const { return read(_devX); }
 
@@ -89,8 +93,10 @@ namespace
 	}
 
 	//! Expects 'actual' to match 'expected' in every cell, grid edge included. The
-	//! tolerance is relative to the largest magnitude in 'expected': each cell sums
-	//! stencil terms of about that size, so float rounding scales with it.
+	//! tolerance is relative to the largest magnitude in 'expected'. The stencil
+	//! terms each cell sums are that large or a few times larger, so float rounding
+	//! scales with it. On the problem below, the CPU kernels with and without
+	//! fused multiply-adds differ by about 1/30 of the tolerance.
 	void expectCellsMatch(const Eigen::VectorXf& actual, const Eigen::VectorXf& expected, const Eigen::Vector3ui& dim, float tolerance)
 	{
 		ASSERT_EQ(actual.size(), expected.size());
@@ -123,8 +129,8 @@ namespace
 }
 
 // Runs the CG kernels one step at a time on the CPU and CUDA contexts, and compares
-// the residual, the direction and q = A·d after each step. CgAgreesWithCpu only
-// compares the final solution, so it cannot tell which kernel is wrong.
+// the residual vector, the direction and q = A·d after each step. CgAgreesWithCpu
+// compares only solutions, not these vectors, so it cannot tell which kernel is wrong.
 TEST(Poisson3DCuda, CgStepsMatchCpu)
 {
 	// Not a multiple of the kernels' 8x8x4 block, so some threads fall outside the grid
@@ -168,11 +174,11 @@ TEST(Poisson3DCuda, CgStepsMatchCpu)
 	cuda.updatePoissonStencil(h, k, o, { skip.data(), n });
 	cuda.setData(Eigen::Map<Eigen::VectorXf>{ lhs_cuda.data(), n }, Eigen::Map<const Eigen::VectorXf>{ rhs.data(), n });
 
-	// d = r = b - A·x
+	// d = r = f - A·u
 	cpu.computeInitialResidual();
 	cuda.computeInitialResidual();
 	{
-		SCOPED_TRACE("Residual r = b - A·x");
+		SCOPED_TRACE("Residual vector r = f - A·u");
 		expectCellsMatch(cuda.residual(), cpu.residual(), dim, 1e-5f);
 	}
 	{
@@ -188,7 +194,7 @@ TEST(Poisson3DCuda, CgStepsMatchCpu)
 		expectCellsMatch(cuda.q(), cpu.q(), dim, 1e-5f);
 	}
 
-	// One update x += alpha·d. The direction is zero in masked cells, so they keep their value.
+	// One update u += alpha·d. The direction is zero in masked cells, so they keep their value.
 	cpu.reduceVectors();
 	cpu.updateVectors();
 	cuda.reduceVectors();
@@ -197,12 +203,12 @@ TEST(Poisson3DCuda, CgStepsMatchCpu)
 	const Eigen::VectorXf x_cuda = cuda.unknowns();
 	EXPECT_NE(x_cuda, initial) << "The CUDA update left the unknowns unchanged";
 	EXPECT_NE(lhs_cpu, initial) << "The CPU update left the unknowns unchanged";
-	for (Index i = 0; i < n; i++)
 	{
-		if (!skip[i])
-			continue;
-
-		EXPECT_EQ(x_cuda(i), initial(i)) << "CUDA changed masked cell " << i;
-		EXPECT_EQ(lhs_cpu(i), initial(i)) << "CPU changed masked cell " << i;
+		SCOPED_TRACE("CUDA unknowns");
+		expectMaskedCellsUnchanged(x_cuda, initial, skip);
+	}
+	{
+		SCOPED_TRACE("CPU unknowns");
+		expectMaskedCellsUnchanged(lhs_cpu, initial, skip);
 	}
 }
