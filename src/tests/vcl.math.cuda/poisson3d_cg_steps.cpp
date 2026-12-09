@@ -129,8 +129,9 @@ namespace
 }
 
 // Runs the CG kernels one step at a time on the CPU and CUDA contexts, and compares
-// the residual vector, the direction and q = A·d after each step. CgAgreesWithCpu
-// compares only solutions, not these vectors, so it cannot tell which kernel is wrong.
+// the residual vector, the direction and q = A·d after the first two steps.
+// CgAgreesWithCpu compares only solutions, not these vectors, so it cannot tell
+// which kernel is wrong. After one update, it checks that masked cells keep their value.
 TEST(Poisson3DCuda, CgStepsMatchCpu)
 {
 	// Not a multiple of the kernels' 8x8x4 block, so some threads fall outside the grid
@@ -142,6 +143,9 @@ TEST(Poisson3DCuda, CgStepsMatchCpu)
 	const float h = 0.1f;
 	const float k = -2.0f;
 	const float o = 0.5f;
+
+	// Relative to the largest magnitude, see expectCellsMatch
+	const float tolerance = 1e-5f;
 
 	// The grid edge is active. Only an obstacle of masked cells in the middle
 	// holds a fixed value. The active unknowns vary from cell to cell, so every
@@ -179,11 +183,11 @@ TEST(Poisson3DCuda, CgStepsMatchCpu)
 	cuda.computeInitialResidual();
 	{
 		SCOPED_TRACE("Residual vector r = f - A·u");
-		expectCellsMatch(cuda.residual(), cpu.residual(), dim, 1e-5f);
+		expectCellsMatch(cuda.residual(), cpu.residual(), dim, tolerance);
 	}
 	{
 		SCOPED_TRACE("Direction d = r");
-		expectCellsMatch(cuda.direction(), cpu.direction(), dim, 1e-5f);
+		expectCellsMatch(cuda.direction(), cpu.direction(), dim, tolerance);
 	}
 
 	// q = A·d
@@ -191,7 +195,7 @@ TEST(Poisson3DCuda, CgStepsMatchCpu)
 	cuda.computeQ();
 	{
 		SCOPED_TRACE("q = A·d");
-		expectCellsMatch(cuda.q(), cpu.q(), dim, 1e-5f);
+		expectCellsMatch(cuda.q(), cpu.q(), dim, tolerance);
 	}
 
 	// One update u += alpha·d. The direction is zero in masked cells, so they keep their value.
@@ -200,12 +204,12 @@ TEST(Poisson3DCuda, CgStepsMatchCpu)
 	cuda.reduceVectors();
 	cuda.updateVectors();
 
-	const Eigen::VectorXf x_cuda = cuda.unknowns();
-	EXPECT_NE(x_cuda, initial) << "The CUDA update left the unknowns unchanged";
+	const Eigen::VectorXf unknowns_cuda = cuda.unknowns();
+	EXPECT_NE(unknowns_cuda, initial) << "The CUDA update left the unknowns unchanged";
 	EXPECT_NE(lhs_cpu, initial) << "The CPU update left the unknowns unchanged";
 	{
 		SCOPED_TRACE("CUDA unknowns");
-		expectMaskedCellsUnchanged(x_cuda, initial, skip);
+		expectMaskedCellsUnchanged(unknowns_cuda, initial, skip);
 	}
 	{
 		SCOPED_TRACE("CPU unknowns");
