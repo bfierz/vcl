@@ -55,7 +55,7 @@ namespace
 		using Base::Base;
 
 		//! Residual vector r = f - A·u (the glossary's residual is its norm)
-		Eigen::VectorXf residual() const { return _res; }
+		Eigen::VectorXf residualVector() const { return _res; }
 		Eigen::VectorXf direction() const { return _dir; }
 		//! q = A·d
 		Eigen::VectorXf q() const { return _q; }
@@ -71,7 +71,7 @@ namespace
 		using Base::Base;
 
 		//! Residual vector r = f - A·u (the glossary's residual is its norm)
-		Eigen::VectorXf residual() const { return read(_devResidual); }
+		Eigen::VectorXf residualVector() const { return read(_devResidual); }
 		Eigen::VectorXf direction() const { return read(_devDirection); }
 		//! q = A·d
 		Eigen::VectorXf q() const { return read(_devQ); }
@@ -102,9 +102,9 @@ namespace
 		ASSERT_EQ(actual.size(), expected.size());
 
 		const float scale = std::max(1.0f, expected.lpNorm<Eigen::Infinity>());
-		const Index X = dim.x();
-		const Index Y = dim.y();
-		const Index Z = dim.z();
+		const auto X = static_cast<Index>(dim.x());
+		const auto Y = static_cast<Index>(dim.y());
+		const auto Z = static_cast<Index>(dim.z());
 
 		// Guard against a comparison that passes because the edge is all zeros
 		int nonzero_edge_cells = 0;
@@ -148,7 +148,7 @@ TEST(Poisson3DCuda, CgStepsMatchCpu)
 	const float tolerance = 1e-5f;
 
 	// The grid edge is active. Only an obstacle of masked cells in the middle
-	// holds a fixed value. The active unknowns vary from cell to cell, so every
+	// holds a fixed Dirichlet value. The active unknowns vary from cell to cell, so every
 	// neighbour term of the stencil changes the residual.
 	std::vector<unsigned char> skip(n, 0);
 	Eigen::VectorXf rhs(n);
@@ -168,10 +168,10 @@ TEST(Poisson3DCuda, CgStepsMatchCpu)
 		}
 	}
 
-	Eigen::VectorXf lhs_cpu = initial;
+	Eigen::VectorXf unknowns_cpu = initial;
 	CpuCgProbe cpu{ dim };
 	cpu.updatePoissonStencil(h, k, o, { skip.data(), n });
-	cpu.setData({ lhs_cpu.data(), n }, { rhs.data(), n });
+	cpu.setData({ unknowns_cpu.data(), n }, { rhs.data(), n });
 
 	Eigen::VectorXf lhs_cuda = initial;
 	CudaCgProbe cuda{ default_ctx, default_ctx->defaultQueue(), dim };
@@ -183,7 +183,7 @@ TEST(Poisson3DCuda, CgStepsMatchCpu)
 	cuda.computeInitialResidual();
 	{
 		SCOPED_TRACE("Residual vector r = f - A·u");
-		expectCellsMatch(cuda.residual(), cpu.residual(), dim, tolerance);
+		expectCellsMatch(cuda.residualVector(), cpu.residualVector(), dim, tolerance);
 	}
 	{
 		SCOPED_TRACE("Direction d = r");
@@ -206,13 +206,13 @@ TEST(Poisson3DCuda, CgStepsMatchCpu)
 
 	const Eigen::VectorXf unknowns_cuda = cuda.unknowns();
 	EXPECT_NE(unknowns_cuda, initial) << "The CUDA update left the unknowns unchanged";
-	EXPECT_NE(lhs_cpu, initial) << "The CPU update left the unknowns unchanged";
+	EXPECT_NE(unknowns_cpu, initial) << "The CPU update left the unknowns unchanged";
 	{
 		SCOPED_TRACE("CUDA unknowns");
 		expectMaskedCellsUnchanged(unknowns_cuda, initial, skip);
 	}
 	{
 		SCOPED_TRACE("CPU unknowns");
-		expectMaskedCellsUnchanged(lhs_cpu, initial, skip);
+		expectMaskedCellsUnchanged(unknowns_cpu, initial, skip);
 	}
 }
