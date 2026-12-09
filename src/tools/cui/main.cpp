@@ -73,6 +73,7 @@ int main(int argc, char* argv[])
 			("I,include", "Additional include directory", cxxopts::value<std::vector<std::string>>())
 			("m,module-file", "Specify the module file to pack.", cxxopts::value<std::string>())
 			("o,output-file", "Specify the output file.", cxxopts::value<std::string>())
+			("header-file", "Specify the output header declaring the kernel wrappers.", cxxopts::value<std::string>())
 			("input-file", "Specify the input file.", cxxopts::value<std::string>())
 			;
 		// clang-format on
@@ -141,6 +142,15 @@ int main(int argc, char* argv[])
 		ww.open(parsed_options["output-file"].as<std::string>(), std::ios_base::binary);
 		createWrappers(ww, kernels, module_buffer);
 		ww.close();
+
+		// Open the optional header declaring the wrappers
+		if (parsed_options.count("header-file"))
+		{
+			std::ofstream header;
+			header.open(parsed_options["header-file"].as<std::string>(), std::ios_base::binary);
+			createWrapperPrototypes(header, kernels);
+			header.close();
+		}
 	} catch (const cxxopts::exceptions::exception& e)
 	{
 		std::cout << "Error parsing options: " << e.what() << std::endl;

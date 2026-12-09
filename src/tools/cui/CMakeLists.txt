@@ -27,7 +27,20 @@ project(cui)
 # Status message
 message(STATUS "Configuring 'cui'")
 
+# Code generation, independent of libclang so it can be unit tested
+add_library(cui_codegen STATIC
+	kernelwrapper.h
+	wrappergenerator.cpp
+)
+set_target_properties(cui_codegen PROPERTIES FOLDER tools)
+target_include_directories(cui_codegen PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(cui_codegen
+	PRIVATE
+		kainjow_mustache::kainjow_mustache
+)
+
 # Configure libclang
+include(FindPackageHandleStandardArgs)
 find_path(
 	LIBCLANG_INCLUDE_DIR clang-c/Index.h
 	REQUIRED
@@ -60,8 +73,8 @@ set_target_properties(cui PROPERTIES FOLDER tools)
 target_include_directories(cui PRIVATE ${LIBCLANG_INCLUDE_DIR})
 
 target_link_libraries(cui
+	cui_codegen
 	vcl_core
 	cxxopts::cxxopts
-	kainjow_mustache::kainjow_mustache
 	${LIBCLANG_LIBRARY}
 )
