@@ -33,12 +33,8 @@
 #include <vcl/math/ceil.h>
 
 #ifdef VCL_CUDA_SUPPORT
-CUresult CGComputeReductionBegin(dim3 gridDim, dim3 blockDim, unsigned int dynamicSharedMemory, CUstream stream, unsigned int n, const float* __restrict g_r, const float* __restrict g_d, const float* __restrict g_q, float* __restrict d_r, float* __restrict d_g, float* __restrict d_b, float* __restrict d_a);
-CUresult CGComputeReductionContinue(dim3 gridDim, dim3 blockDim, unsigned int dynamicSharedMemory, CUstream stream, unsigned int n, const float* __restrict in_d_r, const float* __restrict in_d_g, const float* __restrict in_d_b, const float* __restrict in_d_a, float* __restrict out_d_r, float* __restrict out_d_g, float* __restrict out_d_b, float* __restrict out_d_a);
-CUresult CGComputeReductionShuffleBegin(dim3 gridDim, dim3 blockDim, unsigned int dynamicSharedMemory, CUstream stream, unsigned int n, const float* __restrict g_r, const float* __restrict g_d, const float* __restrict g_q, float* __restrict d_r, float* __restrict d_g, float* __restrict d_b, float* __restrict d_a);
-CUresult CGComputeReductionShuffleContinue(dim3 gridDim, dim3 blockDim, unsigned int dynamicSharedMemory, CUstream stream, unsigned int n, const float* __restrict in_d_r, const float* __restrict in_d_g, const float* __restrict in_d_b, const float* __restrict in_d_a, float* __restrict out_d_r, float* __restrict out_d_g, float* __restrict out_d_b, float* __restrict out_d_a);
-CUresult CGComputeReductionShuffleAtomics(dim3 gridDim, dim3 blockDim, unsigned int dynamicSharedMemory, CUstream stream, unsigned int n, const float* __restrict g_r, const float* __restrict g_d, const float* __restrict g_q, float* __restrict d_r, float* __restrict d_g, float* __restrict d_b, float* __restrict d_a);
-CUresult CGUpdateVectorsEx(dim3 gridDim, dim3 blockDim, unsigned int dynamicSharedMemory, CUstream stream, const unsigned int n, const float* __restrict d_r_ptr, const float* __restrict d_g_ptr, const float* __restrict d_b_ptr, const float* __restrict d_a_ptr, float* __restrict vX, float* __restrict vD, float* __restrict vQ, float* __restrict vR);
+// Generated kernel launch wrappers
+#	include "conjugategradientscontext_module.h"
 
 namespace Vcl::Mathematics::Solver::Cuda
 {

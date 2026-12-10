@@ -30,8 +30,9 @@
 // VCL
 #include <vcl/math/ceil.h>
 
-CUresult MakePoissonStencil(dim3 gridDim, dim3 blockDim, unsigned int dynamicSharedMemory, CUstream stream, dim3 dim, float h, float a, float offset, float* __restrict Ac, float* __restrict Ax_l, float* __restrict Ax_r, float* __restrict Ay_l, float* __restrict Ay_r, float* __restrict Az_l, float* __restrict Az_r, const unsigned char* __restrict skip);
-CUresult PoissonUpdateSolution(dim3 gridDim, dim3 blockDim, unsigned int dynamicSharedMemory, CUstream stream, const unsigned int X, const unsigned int Y, const unsigned int Z, const float* __restrict Ac, const float* __restrict Ax_l, const float* __restrict Ax_r, const float* __restrict Ay_l, const float* __restrict Ay_r, const float* __restrict Az_l, const float* __restrict Az_r, const float* __restrict rhs, float* __restrict unknowns, float* __restrict next, float* __restrict error);
+// Generated kernel launch wrappers
+#include "poisson3dsolver_module.h"
+#include "poisson3dsolver_jacobi_module.h"
 
 namespace Vcl::Mathematics::Solver::Cuda
 {

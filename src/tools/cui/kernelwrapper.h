@@ -25,7 +25,7 @@
 #pragma once
 
 // C++ standard library
-#include <fstream>
+#include <ostream>
 #include <string>
 #include <vector>
 
@@ -51,4 +51,8 @@ struct Kernel
 
 std::vector<Kernel> parseCudaKernels(std::string cuda_toolkit_root, const std::vector<std::string>& params);
 
-void createWrappers(std::ofstream& ofs, const std::vector<Kernel>& kernels, const std::string& module);
+//! Write the module source: the embedded kernel binary and one launch wrapper per kernel
+void createWrappers(std::ostream& os, const std::vector<Kernel>& kernels, const std::string& module);
+
+//! Write the header declaring the launch wrappers that createWrappers defines
+void createWrapperPrototypes(std::ostream& os, const std::vector<Kernel>& kernels);

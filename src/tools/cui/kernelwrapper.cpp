@@ -26,7 +26,6 @@
 
 // C++ standard library
 #include <algorithm>
-#include <iomanip>
 #include <iostream>
 #include <iterator>
 #include <memory>
@@ -35,9 +34,6 @@
 
 // libclang
 #include <clang-c/Index.h>
-
-// Templating library
-#include <kainjow/mustache.hpp>
 
 enum class CudaFunctionType
 {
@@ -297,113 +293,4 @@ std::vector<Kernel> parseCudaKernels(std::string cuda_toolkit_root, const std::v
 	clang_disposeIndex(index);
 
 	return kernels;
-}
-
-constexpr char module_template[] = R"(
-#include <cuda.h>
-#include <memory>
-#include <cstring>
-#include <tuple>
-#include <cuda_runtime.h>
-static unsigned char fatbin_data[] = {
-	{{module_binary}}
-};
-
-static CUmodule loadModule(const void* data)
-{
-	static const auto module = [](const void* data)
-	{
-		CUmodule mod = 0;
-		CUresult err = cuModuleLoadData(&mod, data);
-		std::unique_ptr<struct CUmod_st, CUresult(*)(CUmodule)> module_ptr(mod, cuModuleUnload);
-		return module_ptr;
-	}(data);
-
-	return module.get();
-}
-static CUfunction loadFunction(CUmodule mod, const char* name)
-{
-	CUfunction func;
-	cuModuleGetFunction(&func, mod, name);
-	return func;
-})";
-
-constexpr char function_template[] = R"(
-CUresult {{kernel_name}}(dim3 gridDim, dim3 blockDim, unsigned int dynamicSharedMemory, CUstream stream{{#func_params}}, {{{func_param_type}}} {{{func_param_name}}}{{/func_params}})
-{
-	static const CUmodule module = loadModule(fatbin_data);
-	static const CUfunction func = loadFunction(module, "{{kernel_name}}");
-	
-	unsigned char param_buffer[{{cu_param_set_size}}];
-	long long param_buffer_size = sizeof(param_buffer);
-	{{#cu_params}}
-	std::memcpy(param_buffer + {{{cu_param_offset}}}, &{{{cu_param_name}}}, {{{cu_param_size}}});
-	{{/cu_params}}
-	void* params[] =
-	{
-		CU_LAUNCH_PARAM_BUFFER_POINTER, param_buffer,
-		CU_LAUNCH_PARAM_BUFFER_SIZE,    &param_buffer_size,
-		CU_LAUNCH_PARAM_END
-	};
-	return cuLaunchKernel(func, gridDim.x, gridDim.y, gridDim.z, blockDim.x, blockDim.y, blockDim.z, dynamicSharedMemory, stream, nullptr, params);
-}
-)";
-
-void createWrappers(std::ofstream& ofs, const std::vector<Kernel>& kernels, const std::string& module)
-{
-	using namespace kainjow::mustache;
-
-	mustache mod{ module_template };
-
-	std::stringstream ss;
-	int cnt = 0;
-	for (const auto byte : module)
-	{
-		ss << "0x" << std::setfill('0') << std::hex << std::setw(2) << (unsigned int)(unsigned char)byte << ", ";
-		if (++cnt % 16 == 0)
-			ss << "\n\t";
-	}
-	ofs << mod.render({ "module_binary", ss.str().c_str() });
-
-	for (auto& kernel : kernels)
-	{
-		mustache func{ function_template };
-		data func_data;
-		func_data.set("kernel_name", kernel.Name);
-		data func_params{ data::type::list };
-		for (const auto& param : kernel.Parameters)
-		{
-			data d;
-			d.set("func_param_type", param.TypeName);
-			d.set("func_param_name", param.Name);
-			func_params << d;
-		}
-		func_data.set("func_params", func_params);
-
-#define ALIGN_UP(offset, alignment) (offset) = ((offset) + (alignment) - 1) & ~((alignment) - 1)
-
-		// Compute the size of the kernel parameter buffer
-		long long param_set_size = 0;
-
-		data cu_params{ data::type::list };
-		for (auto& param : kernel.Parameters)
-		{
-			// Update alignment for current parameter
-			param_set_size = ALIGN_UP(param_set_size, param.Alignment);
-
-			// Write the param to the transfer buffer
-			data d;
-			d.set("cu_param_offset", std::to_string(param_set_size));
-			d.set("cu_param_name", param.Name);
-			d.set("cu_param_size", std::to_string(param.Size));
-			cu_params << d;
-
-			// Increment to next parameter
-			param_set_size += param.Size;
-		}
-		func_data.set("cu_param_set_size", std::to_string(param_set_size));
-		func_data.set("cu_params", cu_params);
-
-		ofs << func.render(func_data);
-	}
 }

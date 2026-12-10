@@ -70,10 +70,12 @@ foreach(src ${cu_files})
 
   set(module_file ${CMAKE_CURRENT_BINARY_DIR}/${src_name}_module.cpp)
   list(APPEND module_files ${module_file})
+  set(module_header ${CMAKE_CURRENT_BINARY_DIR}/${src_name}_module.h)
+  list(APPEND module_headers ${module_header})
 endforeach()
 
 add_custom_command(
-  OUTPUT ${module_files}
+  OUTPUT ${module_files} ${module_headers}
   COMMAND ${CMAKE_COMMAND}
     "-DCUI_COMMAND=$<TARGET_FILE:cui>"
     "-DWORK_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
@@ -81,9 +83,12 @@ add_custom_command(
     "-DSOURCES=${cu_files}"
     "-DOBJECTS=$<TARGET_OBJECTS:vcl_math_cuda_kernels>"
     "-DOUTPUTS=${module_files}"
+    "-DHEADERS=${module_headers}"
     -P ${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/VclCudaPackPtx.cmake
   VERBATIM
-  DEPENDS vcl_math_cuda_kernels
+  # The kernel object library only orders the build; depending on its PTX files
+  # reruns cui (and so updates the wrapper headers) when a kernel changes
+  DEPENDS vcl_math_cuda_kernels $<TARGET_OBJECTS:vcl_math_cuda_kernels> cui
   COMMENT "Generate CUDA kernel C++ bindings"
 )
 
@@ -91,8 +96,8 @@ add_custom_command(
 vcl_add_library(vcl_math_cuda)
 vcl_target_sources(vcl_math_cuda "vcl/math" ${VCL_MATH_CUDA_SRC})
 
-target_sources(vcl_math_cuda PRIVATE ${module_files})
-source_group("generated" FILES ${module_files})
+target_sources(vcl_math_cuda PRIVATE ${module_files} ${module_headers})
+source_group("generated" FILES ${module_files} ${module_headers})
 
 add_dependencies(vcl_math_cuda vcl_math_cuda_kernels)
 target_include_directories(vcl_math_cuda PRIVATE ${CMAKE_CURRENT_BINARY_DIR} )

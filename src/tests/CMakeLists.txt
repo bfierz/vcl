@@ -39,6 +39,12 @@ add_subdirectory(vcl.components)
 add_subdirectory(vcl.compute)
 set(test_project vcl.core.test vcl.geometry.test vcl.math.test vcl.components.test vcl.compute.test)
 
+# Tool tests
+if(VCL_BUILD_TOOLS)
+	add_subdirectory(cui)
+	list(APPEND test_project cui.test)
+endif()
+
 # D3D12 related tests
 if(VCL_D3D12_SUPPORT)
 	add_subdirectory(vcl.graphics.d3d12)
