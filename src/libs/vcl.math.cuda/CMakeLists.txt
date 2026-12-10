@@ -38,6 +38,9 @@ set(VCL_MATH_CUDA_SRC
 	vcl/math/solver/cuda/poisson3dsolver_cg.cpp
 	vcl/math/solver/cuda/poisson3dsolver_jacobi.h
 	vcl/math/solver/cuda/poisson3dsolver_jacobi.cpp
+	vcl/math/solver/cuda/poissonstencil3d.h
+	vcl/math/solver/cuda/poissonstencil3d.cpp
+	vcl/math/solver/cuda/poissonstencil3dview.h
 	vcl/math/solver/cuda/poissonvector.h
 )
 set(VCL_MATH_CUDA_CU

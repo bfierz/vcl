@@ -29,14 +29,12 @@
 #include <vcl/config/eigen.h>
 #include <vcl/config/cuda.h>
 
-// C++ standard library
-#include <array>
-
 // VCL
 #include <vcl/compute/cuda/buffer.h>
 #include <vcl/compute/cuda/context.h>
 #include <vcl/compute/cuda/module.h>
 #include <vcl/math/cuda/conjugategradientscontext.h>
+#include <vcl/math/solver/cuda/poissonstencil3d.h>
 #include <vcl/math/solver/cuda/poissonvector.h>
 
 namespace Vcl::Mathematics::Solver::Cuda
@@ -60,7 +58,6 @@ namespace Vcl::Mathematics::Solver::Cuda
 			ref_ptr<Compute::Context> ctx,
 			ref_ptr<Compute::CommandQueue> queue,
 			const Eigen::Vector3ui& dim);
-		~Poisson3DCgCtx() override;
 
 		void setData(map_t unknowns, const_map_t rhs);
 		void setData(ref_ptr<Compute::Cuda::Buffer> unknowns, ref_ptr<Compute::Cuda::Buffer> rhs);
@@ -70,20 +67,20 @@ namespace Vcl::Mathematics::Solver::Cuda
 		//! \param k Scaling constant
 		//! \param o Diagonal offset
 		//! \param skip Blocked cells
-		void updatePoissonStencil(float h, float k, float o, Eigen::Map<const Eigen::Matrix<unsigned char, Eigen::Dynamic, 1>> skip);
+		void updatePoissonStencil(float h, float k, float o, PoissonStencil3D::skip_map_t skip);
 		void updatePoissonStencil(float h, float k, float o, const Compute::Cuda::Buffer& skip);
 
 		//! \name Access internal solver state
 		//! \{
-		std::array<ref_ptr<Compute::Cuda::Buffer>, 7> matrix() const { return _laplacian; }
+		const PoissonStencil3D& stencil() const { return _stencil; }
 
 		//! \returns How the unknowns were passed. If host-mapped, the context owns
 		//!          the device buffer; otherwise it borrows the caller's buffer.
-		PoissonVectorBinding unknownsBinding() const { return _unknowns.binding; }
+		PoissonVectorBinding unknownsBinding() const { return _vectors.unknowns().binding; }
 
 		//! \returns How the right-hand side was passed. If host-mapped, the context
 		//!          owns the device buffer; otherwise it borrows the caller's buffer.
-		PoissonVectorBinding rhsBinding() const { return _rhs.binding; }
+		PoissonVectorBinding rhsBinding() const { return _vectors.rhs().binding; }
 		//! \}
 
 		//! \name Interface implementation
@@ -98,16 +95,10 @@ namespace Vcl::Mathematics::Solver::Cuda
 		//! \}
 
 	private:
-		//! Dimensions of the grid
-		Eigen::Vector3ui _dim;
+		//! Stencil of the problem, with the grid dimensions
+		PoissonStencil3D _stencil;
 
-		//! Laplacian matrix (center, x(l/r), y(l/r), z(l/r))
-		std::array<ref_ptr<Compute::Cuda::Buffer>, 7> _laplacian;
-
-		//! Unknowns (solution vector)
-		PoissonVector<float> _unknowns;
-
-		//! Right-hand side
-		PoissonVector<const float> _rhs;
+		//! Unknowns (solution vector) and right-hand side
+		PoissonVectors _vectors;
 	};
 }

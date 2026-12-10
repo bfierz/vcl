@@ -79,15 +79,15 @@ TEST(Poisson3DCuda, MakeStencil)
 	Cuda::Poisson3DJacobiCtx ctx_dev{ default_ctx, queue, { 10, 10, 10 } };
 	ctx_dev.updatePoissonStencil(0.1f, -1, 0, *skip_dev);
 
-	const auto matrix_cpu = ctx_cpu.matrix();
-	const auto matrix_dev = ctx_dev.matrix();
+	const auto& stencil_cpu = ctx_cpu.stencil().coefficients();
+	const auto& stencil_dev = ctx_dev.stencil().coefficients();
 
 	for (int i = 0; i < 7; i++)
 	{
 		std::vector<float> buf_cpu(10 * 10 * 10, 0);
 		std::vector<float> buf_dev(10 * 10 * 10, 0);
-		queue->read(buf_cpu.data(), matrix_cpu[i], false);
-		queue->read(buf_dev.data(), matrix_dev[i], true);
+		queue->read(buf_cpu.data(), stencil_cpu[i], false);
+		queue->read(buf_dev.data(), stencil_dev[i], true);
 
 		EXPECT_TRUE(std::equal(std::begin(buf_cpu), std::end(buf_cpu), std::begin(buf_dev), [](float a, float b) { return Vcl::Mathematics::equal(a, b); }));
 	}
@@ -125,7 +125,7 @@ TEST(Poisson3DCuda, MakeStencilShiftsOnlyActiveCells)
 	Cuda::Poisson3DJacobiCtx ctx_dev{ default_ctx, queue, { 3, 3, 3 } };
 	ctx_dev.updatePoissonStencil(0.5f, -2.0f, o, *skip_dev);
 
-	for (const auto& matrix : { ctx_cpu.matrix(), ctx_dev.matrix() })
+	for (const auto& stencil : { ctx_cpu.stencil().coefficients(), ctx_dev.stencil().coefficients() })
 	{
 		// Ac, Ax_l, Ax_r, Ay_l, Ay_r, Az_l, Az_r
 		std::array<std::vector<float>, 7> coeffs;
@@ -133,7 +133,7 @@ TEST(Poisson3DCuda, MakeStencilShiftsOnlyActiveCells)
 		{
 			// Fill with a value the stencil never produces, so an unwritten coefficient shows up
 			coeffs[i].assign(n, -1.0f);
-			queue->read(coeffs[i].data(), matrix[i], true);
+			queue->read(coeffs[i].data(), stencil[i], true);
 		}
 
 		// Masked cells have an empty stencil, regardless of o
