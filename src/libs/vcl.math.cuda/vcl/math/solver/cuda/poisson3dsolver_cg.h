@@ -64,9 +64,9 @@ namespace Vcl::Mathematics::Solver::Cuda
 
 		//! \brief Create the poisson stencil
 		//! \param h Grid spacing
-		//! \param k Scaling constant
-		//! \param o Diagonal offset
-		//! \param skip Blocked cells
+		//! \param k Stencil scale
+		//! \param o Diagonal shift
+		//! \param skip Skip mask, one entry per cell
 		void updatePoissonStencil(float h, float k, float o, PoissonStencil3D::skip_map_t skip);
 		void updatePoissonStencil(float h, float k, float o, const Compute::Cuda::Buffer& skip);
 
