@@ -28,10 +28,9 @@
 #include <cmath>
 
 // VCL
-#include <vcl/math/ceil.h>
+#include <vcl/compute/cuda/commandqueue.h>
 
 // Generated kernel launch wrappers
-#include "poisson3dsolver_module.h"
 #include "poisson3dsolver_jacobi_module.h"
 
 namespace Vcl::Mathematics::Solver::Cuda
@@ -40,108 +39,44 @@ namespace Vcl::Mathematics::Solver::Cuda
 		ref_ptr<Compute::Context> ctx,
 		ref_ptr<Compute::CommandQueue> queue,
 		const Eigen::Vector3ui& dim)
-	: _dim(dim)
-	, _ownerCtx(ctx)
+	: _ownerCtx(ctx)
 	, _queue(queue)
+	, _stencil(ctx, queue, dim)
+	, _vectors(ctx, queue)
 	{
-		// Create buffers
-		size_t size = dim.x() * dim.y() * dim.z();
-
-		for (auto& buf : _laplacian)
-			buf = static_pointer_cast<Compute::Cuda::Buffer>(_ownerCtx->createBuffer(Compute::BufferAccess::None, size * sizeof(float)));
-
-		_next = static_pointer_cast<Compute::Cuda::Buffer>(_ownerCtx->createBuffer(Compute::BufferAccess::None, size * sizeof(float)));
+		_next = static_pointer_cast<Compute::Cuda::Buffer>(_ownerCtx->createBuffer(Compute::BufferAccess::None, size() * sizeof(float)));
 		_dev_error = static_pointer_cast<Compute::Cuda::Buffer>(_ownerCtx->createBuffer(Compute::BufferAccess::None, sizeof(float)));
 	}
 
 	Poisson3DJacobiCtx::~Poisson3DJacobiCtx()
 	{
-		for (auto& buf : _laplacian)
-			_ownerCtx->release(buf);
-
 		_ownerCtx->release(_next);
 		_ownerCtx->release(_dev_error);
-
-		_unknowns.release(*_ownerCtx);
-		_rhs.release(*_ownerCtx);
 	}
 
 	void Poisson3DJacobiCtx::setData(map_t unknowns, const_map_t rhs)
 	{
-		_unknowns.mapHost(*_ownerCtx, unknowns.data(), size());
-		_rhs.mapHost(*_ownerCtx, rhs.data(), size());
-
-		_queue->write(_unknowns.device, unknowns.data(), true);
-		_queue->write(_rhs.device, rhs.data(), true);
+		_vectors.setData(unknowns.data(), rhs.data(), size());
 	}
 
 	void Poisson3DJacobiCtx::setData(ref_ptr<Compute::Cuda::Buffer> unknowns, ref_ptr<Compute::Cuda::Buffer> rhs)
 	{
-		_unknowns.borrowDevice(*_ownerCtx, unknowns);
-		_rhs.borrowDevice(*_ownerCtx, rhs);
+		_vectors.setData(std::move(unknowns), std::move(rhs));
 	}
 
-	void Poisson3DJacobiCtx::updatePoissonStencil(float h, float k, float o, Eigen::Map<const Eigen::Matrix<unsigned char, Eigen::Dynamic, 1>> skip)
+	void Poisson3DJacobiCtx::updatePoissonStencil(float h, float k, float o, PoissonStencil3D::skip_map_t skip)
 	{
-		Eigen::VectorXf Ac{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Ax_l{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Ax_r{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Ay_l{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Ay_r{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Az_l{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Az_r{ _dim.x() * _dim.y() * _dim.z() };
-
-		makePoissonStencil(
-			_dim, h, k, o, map_t{ Ac.data(), Ac.size() },
-			map_t{ Ax_l.data(), Ax_l.size() }, map_t{ Ax_r.data(), Ax_r.size() },
-			map_t{ Ay_l.data(), Ay_l.size() }, map_t{ Ay_r.data(), Ay_r.size() },
-			map_t{ Az_l.data(), Az_l.size() }, map_t{ Az_r.data(), Az_r.size() },
-			skip);
-
-		_queue->write(_laplacian[0], Ac.data(), true);
-		_queue->write(_laplacian[1], Ax_l.data(), true);
-		_queue->write(_laplacian[2], Ax_r.data(), true);
-		_queue->write(_laplacian[3], Ay_l.data(), true);
-		_queue->write(_laplacian[4], Ay_r.data(), true);
-		_queue->write(_laplacian[5], Az_l.data(), true);
-		_queue->write(_laplacian[6], Az_r.data(), true);
+		_stencil.update(h, k, o, skip);
 	}
 
 	void Poisson3DJacobiCtx::updatePoissonStencil(float h, float k, float o, const Compute::Cuda::Buffer& skip)
 	{
-		// Compute block and grid size
-		// Has to be multiple of 16 (memory alignment) and 32 (warp size)
-		const dim3 block_size = { 8, 8, 4 };
-		const dim3 grid_size = {
-			ceil(_dim.x(), block_size.x) / block_size.x,
-			ceil(_dim.y(), block_size.y) / block_size.y,
-			ceil(_dim.z(), block_size.z) / block_size.z
-		};
-
-		VCL_CU_SAFE_CALL(MakePoissonStencil(
-			grid_size,
-			block_size,
-			0,
-			*static_pointer_cast<Compute::Cuda::CommandQueue>(_queue),
-
-			// Kernel parameters
-			dim3(_dim.x(), _dim.y(), _dim.z()),
-			h,
-			k,
-			o,
-			reinterpret_cast<float*>(_laplacian[0]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[1]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[2]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[3]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[4]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[5]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[6]->devicePtr()),
-			reinterpret_cast<const unsigned char*>(skip.devicePtr())));
+		_stencil.update(h, k, o, skip);
 	}
 
 	int Poisson3DJacobiCtx::size() const
 	{
-		return _dim.x() * _dim.y() * _dim.z();
+		return _stencil.size();
 	}
 
 	void Poisson3DJacobiCtx::precompute()
@@ -152,44 +87,30 @@ namespace Vcl::Mathematics::Solver::Cuda
 	void Poisson3DJacobiCtx::updateSolution()
 	{
 		launchUpdate();
-		_queue->copy(_unknowns.device, _next);
+		_queue->copy(_vectors.unknowns().device, _next);
 		_residual.reset();
 	}
 
 	void Poisson3DJacobiCtx::launchUpdate()
 	{
-		// Compute block and grid size
-		// Has to be multiple of 16 (memory alignment) and 32 (warp size)
-		const dim3 block_size = { 8, 8, 4 };
-		const dim3 grid_size = {
-			ceil(_dim.x(), block_size.x) / block_size.x,
-			ceil(_dim.y(), block_size.y) / block_size.y,
-			ceil(_dim.z(), block_size.z) / block_size.z
-		};
-
 		// Reset error counter
 		float zero = 0.0f;
 		_queue->fill(_dev_error, &zero, sizeof(float));
 
+		const auto& dim = _stencil.dim();
 		VCL_CU_SAFE_CALL(PoissonUpdateSolution(
-			grid_size,
-			block_size,
+			_stencil.gridSize(),
+			_stencil.blockSize(),
 			0,
 			*static_pointer_cast<Compute::Cuda::CommandQueue>(_queue),
 
 			// Kernel parameters
-			_dim.x(),
-			_dim.y(),
-			_dim.z(),
-			reinterpret_cast<float*>(_laplacian[0]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[1]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[2]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[3]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[4]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[5]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[6]->devicePtr()),
-			reinterpret_cast<float*>(_rhs.device->devicePtr()),
-			reinterpret_cast<float*>(_unknowns.device->devicePtr()),
+			dim.x(),
+			dim.y(),
+			dim.z(),
+			_stencil.view(),
+			reinterpret_cast<float*>(_vectors.rhs().device->devicePtr()),
+			reinterpret_cast<float*>(_vectors.unknowns().device->devicePtr()),
 			reinterpret_cast<float*>(_next->devicePtr()),
 			reinterpret_cast<float*>(_dev_error->devicePtr())));
 	}
@@ -215,7 +136,6 @@ namespace Vcl::Mathematics::Solver::Cuda
 		if (residual != nullptr)
 			*residual = computeError();
 
-		if (_unknowns.isHostMapped())
-			_queue->read(_unknowns.host, _unknowns.device, true);
+		_vectors.copyUnknownsToHost();
 	}
 }

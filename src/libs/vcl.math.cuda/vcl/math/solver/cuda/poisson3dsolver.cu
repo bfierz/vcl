@@ -25,6 +25,10 @@
 #include <vcl/core/cuda/common.inc>
 #include <vcl/core/cuda/math.inc>
 
+// Included relative to this file, so that the kernel wrapper generator finds the
+// stencil type without depending on the include paths
+#include "poissonstencil3dview.h"
+
 __device__ void updateStencil(
 	unsigned int i,
 	unsigned int dim,
@@ -52,13 +56,7 @@ extern "C" __global__ void MakePoissonStencil(
 	float h,
 	float a,
 	float offset,
-	float* __restrict__ Ac,
-	float* __restrict__ Ax_l,
-	float* __restrict__ Ax_r,
-	float* __restrict__ Ay_l,
-	float* __restrict__ Ay_r,
-	float* __restrict__ Az_l,
-	float* __restrict__ Az_r,
+	const Vcl::Mathematics::Solver::Cuda::PoissonStencil3DView stencil,
 	const unsigned char* __restrict__ skip)
 {
 	const unsigned int X = dim.x;
@@ -91,12 +89,12 @@ extern "C" __global__ void MakePoissonStencil(
 			a_c += offset;
 		}
 
-		Ac[index] = a_c;
-		Ax_l[index] = a_x_l;
-		Ax_r[index] = a_x_r;
-		Ay_l[index] = a_y_l;
-		Ay_r[index] = a_y_r;
-		Az_l[index] = a_z_l;
-		Az_r[index] = a_z_r;
+		stencil.centre[index] = a_c;
+		stencil.xLeft[index] = a_x_l;
+		stencil.xRight[index] = a_x_r;
+		stencil.yLeft[index] = a_y_l;
+		stencil.yRight[index] = a_y_r;
+		stencil.zLeft[index] = a_z_l;
+		stencil.zRight[index] = a_z_r;
 	}
 }

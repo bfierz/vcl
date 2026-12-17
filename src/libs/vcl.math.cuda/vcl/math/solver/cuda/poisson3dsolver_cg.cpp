@@ -25,11 +25,9 @@
 #include <vcl/math/solver/cuda/poisson3dsolver_cg.h>
 
 // VCL
-#include <vcl/math/solver/poisson.h>
-#include <vcl/math/ceil.h>
+#include <vcl/compute/cuda/commandqueue.h>
 
 // Generated kernel launch wrappers
-#include "poisson3dsolver_module.h"
 #include "poisson3dsolver_cg_module.h"
 
 namespace Vcl::Mathematics::Solver::Cuda
@@ -39,165 +37,67 @@ namespace Vcl::Mathematics::Solver::Cuda
 		ref_ptr<Compute::CommandQueue> queue,
 		const Eigen::Vector3ui& dim)
 	: ConjugateGradientsContext(ctx, queue, dim.x() * dim.y() * dim.z())
-	, _dim(dim)
+	, _stencil(ctx, queue, dim)
+	, _vectors(ctx, queue)
 	{
-		// Create buffers
-		size_t size = dim.x() * dim.y() * dim.z();
-
-		for (auto& buf : _laplacian)
-			buf = static_pointer_cast<Compute::Cuda::Buffer>(_ownerCtx->createBuffer(Compute::BufferAccess::None, size * sizeof(float)));
-	}
-
-	Poisson3DCgCtx::~Poisson3DCgCtx()
-	{
-		for (auto& buf : _laplacian)
-			_ownerCtx->release(buf);
-
-		_unknowns.release(*_ownerCtx);
-		_rhs.release(*_ownerCtx);
 	}
 
 	void Poisson3DCgCtx::setData(map_t unknowns, const_map_t rhs)
 	{
-		_unknowns.mapHost(*_ownerCtx, unknowns.data(), size());
-		_rhs.mapHost(*_ownerCtx, rhs.data(), size());
-
-		_queue->write(_unknowns.device, unknowns.data(), true);
-		_queue->write(_rhs.device, rhs.data(), true);
-
-		_devX = _unknowns.device;
+		_vectors.setData(unknowns.data(), rhs.data(), size());
+		_devX = _vectors.unknowns().device;
 	}
 
 	void Poisson3DCgCtx::setData(ref_ptr<Compute::Cuda::Buffer> unknowns, ref_ptr<Compute::Cuda::Buffer> rhs)
 	{
-		_unknowns.borrowDevice(*_ownerCtx, unknowns);
-		_rhs.borrowDevice(*_ownerCtx, rhs);
-
-		_devX = _unknowns.device;
+		_vectors.setData(std::move(unknowns), std::move(rhs));
+		_devX = _vectors.unknowns().device;
 	}
 
-	void Poisson3DCgCtx::updatePoissonStencil(float h, float k, float o, Eigen::Map<const Eigen::Matrix<unsigned char, Eigen::Dynamic, 1>> skip)
+	void Poisson3DCgCtx::updatePoissonStencil(float h, float k, float o, PoissonStencil3D::skip_map_t skip)
 	{
-		using Vcl::Mathematics::Solver::makePoissonStencil;
-
-		Eigen::VectorXf Ac{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Ax_l{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Ax_r{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Ay_l{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Ay_r{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Az_l{ _dim.x() * _dim.y() * _dim.z() };
-		Eigen::VectorXf Az_r{ _dim.x() * _dim.y() * _dim.z() };
-
-		makePoissonStencil(
-			_dim, h, k, o, map_t{ Ac.data(), Ac.size() },
-			map_t{ Ax_l.data(), Ax_l.size() }, map_t{ Ax_r.data(), Ax_r.size() },
-			map_t{ Ay_l.data(), Ay_l.size() }, map_t{ Ay_r.data(), Ay_r.size() },
-			map_t{ Az_l.data(), Az_l.size() }, map_t{ Az_r.data(), Az_r.size() },
-			skip);
-
-		_queue->write(_laplacian[0], Ac.data(), true);
-		_queue->write(_laplacian[1], Ax_l.data(), true);
-		_queue->write(_laplacian[2], Ax_r.data(), true);
-		_queue->write(_laplacian[3], Ay_l.data(), true);
-		_queue->write(_laplacian[4], Ay_r.data(), true);
-		_queue->write(_laplacian[5], Az_l.data(), true);
-		_queue->write(_laplacian[6], Az_r.data(), true);
+		_stencil.update(h, k, o, skip);
 	}
 
 	void Poisson3DCgCtx::updatePoissonStencil(float h, float k, float o, const Compute::Cuda::Buffer& skip)
 	{
-		// Compute block and grid size
-		// Has to be multiple of 16 (memory alignment) and 32 (warp size)
-		const dim3 block_size = { 8, 8, 4 };
-		const dim3 grid_size = {
-			ceil(_dim.x(), block_size.x) / block_size.x,
-			ceil(_dim.y(), block_size.y) / block_size.y,
-			ceil(_dim.z(), block_size.z) / block_size.z
-		};
-
-		VCL_CU_SAFE_CALL(MakePoissonStencil(
-			grid_size,
-			block_size,
-			0,
-			*static_pointer_cast<Compute::Cuda::CommandQueue>(_queue),
-
-			// Kernel parameters
-			dim3(_dim.x(), _dim.y(), _dim.z()),
-			h,
-			k,
-			o,
-			reinterpret_cast<float*>(_laplacian[0]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[1]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[2]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[3]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[4]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[5]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[6]->devicePtr()),
-			reinterpret_cast<const unsigned char*>(skip.devicePtr())));
+		_stencil.update(h, k, o, skip);
 	}
 
 	void Poisson3DCgCtx::computeInitialResidual()
 	{
-		// Compute block and grid size
-		// Has to be multiple of 16 (memory alignment) and 32 (warp size)
-		const dim3 block_size = { 8, 8, 4 };
-		const dim3 grid_size = {
-			ceil(_dim.x(), block_size.x) / block_size.x,
-			ceil(_dim.y(), block_size.y) / block_size.y,
-			ceil(_dim.z(), block_size.z) / block_size.z
-		};
-
+		const auto& dim = _stencil.dim();
 		VCL_CU_SAFE_CALL(ComputeInitialResidual(
-			grid_size,
-			block_size,
+			_stencil.gridSize(),
+			_stencil.blockSize(),
 			0,
 			*static_pointer_cast<Compute::Cuda::CommandQueue>(_queue),
 
 			// Kernel parameters
-			_dim.x(),
-			_dim.y(),
-			_dim.z(),
-			reinterpret_cast<float*>(_laplacian[0]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[1]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[2]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[3]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[4]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[5]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[6]->devicePtr()),
-			reinterpret_cast<float*>(_rhs.device->devicePtr()),
-			reinterpret_cast<float*>(_unknowns.device->devicePtr()),
+			dim.x(),
+			dim.y(),
+			dim.z(),
+			_stencil.view(),
+			reinterpret_cast<float*>(_vectors.rhs().device->devicePtr()),
+			reinterpret_cast<float*>(_vectors.unknowns().device->devicePtr()),
 			reinterpret_cast<float*>(_devResidual->devicePtr()),
 			reinterpret_cast<float*>(_devDirection->devicePtr())));
 	}
 
 	void Poisson3DCgCtx::computeQ()
 	{
-		// Compute block and grid size
-		// Has to be multiple of 16 (memory alignment) and 32 (warp size)
-		const dim3 block_size = { 8, 8, 4 };
-		const dim3 grid_size = {
-			ceil(_dim.x(), block_size.x) / block_size.x,
-			ceil(_dim.y(), block_size.y) / block_size.y,
-			ceil(_dim.z(), block_size.z) / block_size.z
-		};
-
+		const auto& dim = _stencil.dim();
 		VCL_CU_SAFE_CALL(ComputeQ(
-			grid_size,
-			block_size,
+			_stencil.gridSize(),
+			_stencil.blockSize(),
 			0,
 			*static_pointer_cast<Compute::Cuda::CommandQueue>(_queue),
 
 			// Kernel parameters
-			_dim.x(),
-			_dim.y(),
-			_dim.z(),
-			reinterpret_cast<float*>(_laplacian[0]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[1]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[2]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[3]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[4]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[5]->devicePtr()),
-			reinterpret_cast<float*>(_laplacian[6]->devicePtr()),
+			dim.x(),
+			dim.y(),
+			dim.z(),
+			_stencil.view(),
 			reinterpret_cast<float*>(_devDirection->devicePtr()),
 			reinterpret_cast<float*>(_devQ->devicePtr())));
 	}
@@ -205,8 +105,6 @@ namespace Vcl::Mathematics::Solver::Cuda
 	void Poisson3DCgCtx::finish(double* residual)
 	{
 		ConjugateGradientsContext::finish(residual);
-
-		if (_unknowns.isHostMapped())
-			_queue->read(_unknowns.host, _unknowns.device, true);
+		_vectors.copyUnknownsToHost();
 	}
 }

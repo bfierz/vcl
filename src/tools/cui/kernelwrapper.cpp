@@ -69,6 +69,33 @@ static std::string readTypeName(CXType type)
 	return result;
 }
 
+// The header declaring a struct passed by value, so that the generated wrappers can
+// include it. Empty for other types, and for structs declared in the kernel source
+// itself, which the wrappers cannot include.
+static std::string readTypeHeader(CXType type)
+{
+	const auto canonical = clang_getCanonicalType(type);
+	if (canonical.kind != CXType_Record)
+		return {};
+
+	const auto location = clang_getCursorLocation(clang_getTypeDeclaration(canonical));
+	if (clang_Location_isFromMainFile(location) != 0)
+		return {};
+
+	CXFile file = nullptr;
+	clang_getExpansionLocation(location, &file, nullptr, nullptr, nullptr);
+	if (file == nullptr)
+		return {};
+
+	auto name = clang_File_tryGetRealPathName(file);
+	std::string result = clang_getCString(name);
+	clang_disposeString(name);
+
+	// Forward slashes work in include directives on every platform
+	std::replace(result.begin(), result.end(), '\\', '/');
+	return result;
+}
+
 class FunctionDeclaration
 {
 public:
@@ -201,6 +228,7 @@ static enum CXChildVisitResult parseFunction(CXCursor cursor, CXCursor parent, C
 		Parameter param;
 		param.Name = readDisplayName(cursor);
 		param.TypeName = readTypeName(type);
+		param.TypeHeader = readTypeHeader(type);
 		param.Alignment = clang_Type_getAlignOf(type);
 		param.Size = clang_Type_getSizeOf(type);
 		param.IsConst = clang_isConstQualifiedType(type) != 0;

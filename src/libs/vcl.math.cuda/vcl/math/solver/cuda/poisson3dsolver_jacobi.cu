@@ -25,18 +25,16 @@
 #include <vcl/core/cuda/common.inc>
 #include <vcl/core/cuda/math.inc>
 
+// Included relative to this file, so that the kernel wrapper generator finds the
+// stencil type without depending on the include paths
+#include "poissonstencil3dview.h"
+
 extern "C" __global__ void PoissonUpdateSolution(
 	const unsigned int X,
 	const unsigned int Y,
 	const unsigned int Z,
 
-	const float* __restrict__ Ac,
-	const float* __restrict__ Ax_l,
-	const float* __restrict__ Ax_r,
-	const float* __restrict__ Ay_l,
-	const float* __restrict__ Ay_r,
-	const float* __restrict__ Az_l,
-	const float* __restrict__ Az_r,
+	const Vcl::Mathematics::Solver::Cuda::PoissonStencil3DView stencil,
 	const float* __restrict__ rhs,
 
 	float* __restrict__ unknowns,
@@ -60,20 +58,20 @@ extern "C" __global__ void PoissonUpdateSolution(
 		// summed in the same order as in the CPU solver.
 		float q = 0;
 		if (x > 0)
-			q += unknowns[index - 1] * Ax_l[index];
+			q += unknowns[index - 1] * stencil.xLeft[index];
 		if (x < X - 1)
-			q += unknowns[index + 1] * Ax_r[index];
+			q += unknowns[index + 1] * stencil.xRight[index];
 		if (y > 0)
-			q += unknowns[index - X] * Ay_l[index];
+			q += unknowns[index - X] * stencil.yLeft[index];
 		if (y < Y - 1)
-			q += unknowns[index + X] * Ay_r[index];
+			q += unknowns[index + X] * stencil.yRight[index];
 		if (z > 0)
-			q += unknowns[index - X * Y] * Az_l[index];
+			q += unknowns[index - X * Y] * stencil.zLeft[index];
 		if (z < Z - 1)
-			q += unknowns[index + X * Y] * Az_r[index];
+			q += unknowns[index + X * Y] * stencil.zRight[index];
 
 		// Masked cells (Ac == 0) keep their current value
-		const float c = Ac[index];
+		const float c = stencil.centre[index];
 		next[index] = (c != 0) ? (rhs[index] - q) / c : unknowns[index];
 
 		// Sum the squares of the per-cell residual terms of the active cells

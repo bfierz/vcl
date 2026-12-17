@@ -26,6 +26,7 @@
 
 // C++ standard library
 #include <iomanip>
+#include <set>
 #include <sstream>
 #include <string>
 
@@ -38,6 +39,7 @@ constexpr char module_template[] = R"(
 #include <cstring>
 #include <tuple>
 #include <cuda_runtime.h>
+{{{type_includes}}}
 static unsigned char fatbin_data[] = {
 	{{module_binary}}
 };
@@ -85,6 +87,21 @@ constexpr char function_template[] = R"(
 }
 )";
 
+// Include directives for the headers declaring the struct parameters, one per header
+static std::string renderTypeIncludes(const std::vector<Kernel>& kernels)
+{
+	std::set<std::string> headers;
+	for (const auto& kernel : kernels)
+		for (const auto& param : kernel.Parameters)
+			if (!param.TypeHeader.empty())
+				headers.insert(param.TypeHeader);
+
+	std::string includes;
+	for (const auto& header : headers)
+		includes += "#include \"" + header + "\"\n";
+	return includes;
+}
+
 static std::string renderSignature(const Kernel& kernel)
 {
 	using namespace kainjow::mustache;
@@ -119,7 +136,10 @@ void createWrappers(std::ostream& os, const std::vector<Kernel>& kernels, const 
 		if (++cnt % 16 == 0)
 			ss << "\n\t";
 	}
-	os << mod.render({ "module_binary", ss.str().c_str() });
+	data module_data;
+	module_data.set("type_includes", renderTypeIncludes(kernels));
+	module_data.set("module_binary", ss.str());
+	os << mod.render(module_data);
 
 	for (auto& kernel : kernels)
 	{
@@ -162,7 +182,7 @@ void createWrapperPrototypes(std::ostream& os, const std::vector<Kernel>& kernel
 		  "\n"
 		  "#include <cuda.h>\n"
 		  "#include <cuda_runtime.h>\n"
-		  "\n";
+	   << renderTypeIncludes(kernels) << "\n";
 	for (const auto& kernel : kernels)
 		os << renderSignature(kernel) << ";\n";
 }

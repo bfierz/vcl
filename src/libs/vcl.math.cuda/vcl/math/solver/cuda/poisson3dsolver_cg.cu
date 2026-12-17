@@ -25,18 +25,16 @@
 #include <vcl/core/cuda/common.inc>
 #include <vcl/core/cuda/math.inc>
 
+// Included relative to this file, so that the kernel wrapper generator finds the
+// stencil type without depending on the include paths
+#include "poissonstencil3dview.h"
+
 extern "C" __global__ void ComputeInitialResidual(
 	const unsigned int X,
 	const unsigned int Y,
 	const unsigned int Z,
 
-	const float* __restrict__ Ac,
-	const float* __restrict__ Ax_l,
-	const float* __restrict__ Ax_r,
-	const float* __restrict__ Ay_l,
-	const float* __restrict__ Ay_r,
-	const float* __restrict__ Az_l,
-	const float* __restrict__ Az_r,
+	const Vcl::Mathematics::Solver::Cuda::PoissonStencil3DView stencil,
 	const float* __restrict__ rhs,
 	const float* __restrict__ unknowns,
 
@@ -52,21 +50,21 @@ extern "C" __global__ void ComputeInitialResidual(
 		y < Y &&
 		z < Z)
 	{
-		const float c = Ac[index];
+		const float c = stencil.centre[index];
 		float Ax = 0.0f;
 		Ax += unknowns[index] * c;
 		if (x > 0)
-			Ax += unknowns[index - 1] * Ax_l[index];
+			Ax += unknowns[index - 1] * stencil.xLeft[index];
 		if (x < X - 1)
-			Ax += unknowns[index + 1] * Ax_r[index];
+			Ax += unknowns[index + 1] * stencil.xRight[index];
 		if (y > 0)
-			Ax += unknowns[index - X] * Ay_l[index];
+			Ax += unknowns[index - X] * stencil.yLeft[index];
 		if (y < Y - 1)
-			Ax += unknowns[index + X] * Ay_r[index];
+			Ax += unknowns[index + X] * stencil.yRight[index];
 		if (z > 0)
-			Ax += unknowns[index - X * Y] * Az_l[index];
+			Ax += unknowns[index - X * Y] * stencil.zLeft[index];
 		if (z < Z - 1)
-			Ax += unknowns[index + X * Y] * Az_r[index];
+			Ax += unknowns[index + X * Y] * stencil.zRight[index];
 
 		const float r = (c != 0.0f) ? rhs[index] - Ax : 0.0f;
 		residual[index] = r;
@@ -79,13 +77,7 @@ extern "C" __global__ void ComputeQ(
 	const unsigned int Y,
 	const unsigned int Z,
 
-	const float* __restrict__ Ac,
-	const float* __restrict__ Ax_l,
-	const float* __restrict__ Ax_r,
-	const float* __restrict__ Ay_l,
-	const float* __restrict__ Ay_r,
-	const float* __restrict__ Az_l,
-	const float* __restrict__ Az_r,
+	const Vcl::Mathematics::Solver::Cuda::PoissonStencil3DView stencil,
 	const float* __restrict__ direction,
 
 	float* __restrict__ q)
@@ -99,21 +91,21 @@ extern "C" __global__ void ComputeQ(
 		y < Y &&
 		z < Z)
 	{
-		const float c = Ac[index];
+		const float c = stencil.centre[index];
 		float Aq = 0.0f;
 		Aq += direction[index] * c;
 		if (x > 0)
-			Aq += direction[index - 1] * Ax_l[index];
+			Aq += direction[index - 1] * stencil.xLeft[index];
 		if (x < X - 1)
-			Aq += direction[index + 1] * Ax_r[index];
+			Aq += direction[index + 1] * stencil.xRight[index];
 		if (y > 0)
-			Aq += direction[index - X] * Ay_l[index];
+			Aq += direction[index - X] * stencil.yLeft[index];
 		if (y < Y - 1)
-			Aq += direction[index + X] * Ay_r[index];
+			Aq += direction[index + X] * stencil.yRight[index];
 		if (z > 0)
-			Aq += direction[index - X * Y] * Az_l[index];
+			Aq += direction[index - X * Y] * stencil.zLeft[index];
 		if (z < Z - 1)
-			Aq += direction[index + X * Y] * Az_r[index];
+			Aq += direction[index + X * Y] * stencil.zRight[index];
 
 		Aq = (c != 0.0f) ? Aq : 0.0f;
 		q[index] = Aq;
