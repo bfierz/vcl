@@ -28,9 +28,9 @@ if [[ ! -d "${index_dir}/.git" ]]; then
   echo "error: index clone ${index_dir} is missing; check out ${index_ref} from ci/conan-index.ref before regenerating conan.lock" >&2
   exit 1
 fi
-index_checkout="$(git -C "${index_dir}" rev-parse --verify HEAD)"
-if [[ "${index_checkout}" != "${index_ref}" ]]; then
-  echo "error: index clone ${index_dir} is at ${index_checkout}, but ci/conan-index.ref pins ${index_ref}; check out the pinned ref before regenerating conan.lock" >&2
+index_head="$(git -C "${index_dir}" rev-parse --verify HEAD)"
+if [[ "${index_head}" != "${index_ref}" ]]; then
+  echo "error: index clone ${index_dir} is at ${index_head}, but ci/conan-index.ref pins ${index_ref}; check out the pinned ref before regenerating conan.lock" >&2
   exit 1
 fi
 if [[ -n "$(git -C "${index_dir}" status --porcelain)" ]]; then
