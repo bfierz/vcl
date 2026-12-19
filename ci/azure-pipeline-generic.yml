@@ -105,11 +105,11 @@ steps:
     displayName: 'Install Conan'
 
   # Conan package cache (binaries built from source or downloaded). The key covers the lockfile, the
-  # host profile and what changes the dependency set of a job (build type, graphics options). A
-  # change to conan.lock or to the profile starts a fresh cache.
+  # index ref, the host profile and what changes the dependency set of a job (build type, graphics
+  # options). A change to conan.lock, ci/conan-index.ref or the profile starts a fresh cache.
   - task: Cache@2
     inputs:
-      key: 'conan | "$(Agent.OS)" | "$(conanProfile)" | "$(buildConfig)" | "$(configGraphicsOpenGL)$(configGraphicsEGL)$(configGraphicsD3D12)" | conan.lock | conan/profiles/$(conanProfile)'
+      key: 'conan | "$(Agent.OS)" | "$(conanProfile)" | "$(buildConfig)" | "$(configGraphicsOpenGL)$(configGraphicsEGL)$(configGraphicsD3D12)" | conan.lock | ci/conan-index.ref | conan/profiles/$(conanProfile)'
       path: '$(CONAN_HOME)/p'
       cacheHitVar: CONAN_CACHE_HIT
     displayName: 'Restore Conan package cache'
@@ -132,7 +132,8 @@ steps:
       if ($IsLinux) {
         $opts += @('-c', 'tools.system.package_manager:mode=install', '-c', 'tools.system.package_manager:sudo=True')
       }
-      # The lockfile pins every recipe revision; a resolution that leaves it fails the install
+      # The lockfile pins ConanCenter recipe revisions and exact index versions; ci/conan-index.ref
+      # pins index recipe content. A resolution that leaves the lockfile fails the install
       conan install . -pr:h=$profile -pr:b=default -s build_type=$(buildConfig) @opts --lockfile=conan.lock --build=missing
       if ($LastExitCode -ne 0) { exit $LastExitCode }
 
