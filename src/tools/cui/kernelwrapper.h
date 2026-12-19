@@ -33,6 +33,9 @@ struct Parameter
 {
 	std::string Name;
 	std::string TypeName;
+	//! Header declaring the parameter's type if it is a struct passed by value,
+	//! empty otherwise. The generated wrappers include it.
+	std::string TypeHeader;
 	long long Alignment;
 	long long Size;
 	bool IsConst;

@@ -60,6 +60,23 @@ namespace
 		return { "Scale", { n, data } };
 	}
 
+	// A kernel taking a struct declared in a header, as libclang reports
+	// 'extern "C" __global__ void Apply(const Ops::Stencil stencil)'
+	Kernel applyKernel(const std::string& name)
+	{
+		Parameter stencil;
+		stencil.Name = "stencil";
+		stencil.TypeName = "const Ops::Stencil";
+		stencil.TypeHeader = "/src/ops/stencil.h";
+		stencil.Alignment = 8;
+		stencil.Size = 16;
+		stencil.IsConst = true;
+		stencil.IsRestricted = false;
+		stencil.IsPointer = false;
+
+		return { name, { stencil } };
+	}
+
 	std::string renderPrototypes(const std::vector<Kernel>& kernels)
 	{
 		std::stringstream header;
@@ -90,4 +107,23 @@ TEST(CuiWrapperPrototypes, MatchTheWrapperDefinitionsInTheModuleSource)
 	createWrappers(source, { scaleKernel() }, "");
 
 	EXPECT_NE(source.str().find("\nCUresult Scale(dim3 gridDim, dim3 blockDim, unsigned int dynamicSharedMemory, CUstream stream, unsigned int n, float *__restrict data)\n{"), std::string::npos) << source.str();
+}
+
+TEST(CuiWrapperPrototypes, IncludeTheHeaderDeclaringAStructParameterOnce)
+{
+	const std::vector<Kernel> kernels = { applyKernel("Apply"), scaleKernel(), applyKernel("ApplyAgain") };
+	const std::string include = "#include \"/src/ops/stencil.h\"\n";
+
+	const auto header = renderPrototypes(kernels);
+	const auto in_header = header.find(include);
+	ASSERT_NE(in_header, std::string::npos) << header;
+	EXPECT_EQ(header.find(include, in_header + 1), std::string::npos) << header;
+	EXPECT_LT(in_header, header.find("CUresult Apply(")) << header;
+
+	std::stringstream source;
+	createWrappers(source, kernels, "");
+	const auto in_source = source.str().find(include);
+	ASSERT_NE(in_source, std::string::npos) << source.str();
+	EXPECT_EQ(source.str().find(include, in_source + 1), std::string::npos) << source.str();
+	EXPECT_LT(in_source, source.str().find("CUresult Apply(")) << source.str();
 }

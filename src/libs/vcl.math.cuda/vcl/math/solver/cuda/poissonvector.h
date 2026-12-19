@@ -29,10 +29,12 @@
 
 // C++ standard library
 #include <type_traits>
+#include <utility>
 
 // VCL
 #include <vcl/compute/cuda/buffer.h>
 #include <vcl/compute/cuda/context.h>
+#include <vcl/compute/commandqueue.h>
 
 namespace Vcl::Mathematics::Solver::Cuda
 {
@@ -99,5 +101,67 @@ namespace Vcl::Mathematics::Solver::Cuda
 			host = nullptr;
 			binding = PoissonVectorBinding::None;
 		}
+	};
+
+	//! \brief The unknowns and the right-hand side of a CUDA Poisson solver
+	//!
+	//! Binds both vectors the way the caller passed them, and releases the
+	//! device buffers it owns.
+	class PoissonVectors
+	{
+	public:
+		PoissonVectors(ref_ptr<Compute::Context> ctx, ref_ptr<Compute::CommandQueue> queue)
+		: _ownerCtx(std::move(ctx))
+		, _queue(std::move(queue))
+		{
+		}
+		~PoissonVectors()
+		{
+			_unknowns.release(*_ownerCtx);
+			_rhs.release(*_ownerCtx);
+		}
+
+		PoissonVectors(const PoissonVectors&) = delete;
+		PoissonVectors& operator=(const PoissonVectors&) = delete;
+
+		//! Use host memory of 'size' floats each, and upload it to device buffers the solver owns
+		void setData(float* unknowns, const float* rhs, size_t size)
+		{
+			_unknowns.mapHost(*_ownerCtx, unknowns, size);
+			_rhs.mapHost(*_ownerCtx, rhs, size);
+
+			_queue->write(_unknowns.device, unknowns, true);
+			_queue->write(_rhs.device, rhs, true);
+		}
+
+		//! Use the caller's device buffers
+		void setData(ref_ptr<Compute::Cuda::Buffer> unknowns, ref_ptr<Compute::Cuda::Buffer> rhs)
+		{
+			_unknowns.borrowDevice(*_ownerCtx, std::move(unknowns));
+			_rhs.borrowDevice(*_ownerCtx, std::move(rhs));
+		}
+
+		//! Copy the unknowns back to the host memory passed to 'setData', if any
+		void copyUnknownsToHost()
+		{
+			if (_unknowns.isHostMapped())
+				_queue->read(_unknowns.host, _unknowns.device, true);
+		}
+
+		const PoissonVector<float>& unknowns() const { return _unknowns; }
+		const PoissonVector<const float>& rhs() const { return _rhs; }
+
+	private:
+		//! Context owning the device buffers
+		ref_ptr<Compute::Context> _ownerCtx;
+
+		//! Queue uploading and reading back the vectors
+		ref_ptr<Compute::CommandQueue> _queue;
+
+		//! Unknowns (solution vector)
+		PoissonVector<float> _unknowns;
+
+		//! Right-hand side
+		PoissonVector<const float> _rhs;
 	};
 }
