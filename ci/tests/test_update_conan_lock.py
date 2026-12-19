@@ -62,7 +62,9 @@ with open("conan.lock", "w") as lockfile:
     conan.chmod(0o755)
 
 
-def run_lock_script(checkout, index, bin_directory):
+def run_lock_script_with_stub(checkout, index, temporary_path):
+    bin_directory = temporary_path / "bin"
+    create_conan_stub(bin_directory)
     environment = os.environ.copy()
     environment["PATH"] = f"{bin_directory}{os.pathsep}{environment['PATH']}"
     environment["VCL_CONAN_INDEX_DIR"] = str(index)
@@ -77,6 +79,11 @@ def run_lock_script(checkout, index, bin_directory):
 
 
 class UpdateConanLockTest(unittest.TestCase):
+    def assert_index_checkout_rejected(self, result, index, pinned_ref):
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(pinned_ref, result.stderr)
+        self.assertIn(str(index), result.stderr)
+
     def test_index_recipes_are_locked_by_version_only(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             temporary_path = Path(temporary_directory)
@@ -84,10 +91,7 @@ class UpdateConanLockTest(unittest.TestCase):
             index_ref = create_index(index)
             checkout = temporary_path / "checkout"
             create_checkout(checkout, index_ref)
-            bin_directory = temporary_path / "bin"
-            create_conan_stub(bin_directory)
-
-            result = run_lock_script(checkout, index, bin_directory)
+            result = run_lock_script_with_stub(checkout, index, temporary_path)
 
             self.assertEqual(result.returncode, 0, result.stderr)
             with (checkout / "conan.lock").open(encoding="utf-8") as lockfile:
@@ -117,14 +121,9 @@ class UpdateConanLockTest(unittest.TestCase):
             git(index, "commit", "--quiet", "-m", "Move index past the pin")
             checkout = temporary_path / "checkout"
             create_checkout(checkout, pinned_ref)
-            bin_directory = temporary_path / "bin"
-            create_conan_stub(bin_directory)
+            result = run_lock_script_with_stub(checkout, index, temporary_path)
 
-            result = run_lock_script(checkout, index, bin_directory)
-
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn(pinned_ref, result.stderr)
-            self.assertIn(str(index), result.stderr)
+            self.assert_index_checkout_rejected(result, index, pinned_ref)
 
     def test_rejects_dirty_index_checkout(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -135,14 +134,9 @@ class UpdateConanLockTest(unittest.TestCase):
             changed_recipe.write_text("# Uncommitted recipe change\n", encoding="utf-8")
             checkout = temporary_path / "checkout"
             create_checkout(checkout, pinned_ref)
-            bin_directory = temporary_path / "bin"
-            create_conan_stub(bin_directory)
+            result = run_lock_script_with_stub(checkout, index, temporary_path)
 
-            result = run_lock_script(checkout, index, bin_directory)
-
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn(pinned_ref, result.stderr)
-            self.assertIn(str(index), result.stderr)
+            self.assert_index_checkout_rejected(result, index, pinned_ref)
 
 
 if __name__ == "__main__":
