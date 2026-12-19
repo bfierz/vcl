@@ -76,7 +76,7 @@ class VclConan(ConanFile):
     def _require_egl(self):
         if self.settings.os == "Windows":
             # Recipe lives in bfierz/conan-index; it exports egl::egl like egl/system
-            self.requires("mcnopper-egl/[*]")
+            self.requires("mcnopper-egl/1.0.19")
         elif self.settings.os != "Emscripten":
             self.requires("egl/system")
 

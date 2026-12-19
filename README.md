@@ -29,8 +29,10 @@ cmake --build --preset conan-release   # Windows: add --config Release
 
 * Host profiles live in `conan/profiles`: `linux-gcc`, `linux-aarch64-gcc`, `linux-arm-gcc`, `macos-apple-clang`, `windows-msvc`, `mingw-w64` and `emscripten`.
   The profile's `compiler.cppstd` is the only source of the C++ standard.
-* `ci/conan-setup-remotes.sh` registers `conancenter` first, then the recipes from [bfierz/conan-index](https://github.com/bfierz/conan-index): through the `b4z` remote when `VCL_CONAN_B4Z_URL` and a read-only token are set, otherwise from a clone pinned in `ci/conan-index.ref`.
-* `conan.lock` is committed and picked up by `conan install`. `ci/update-conan-lock.sh` regenerates it.
+* `ci/conan-setup-remotes.sh` registers `conancenter` first, then the recipes from [bfierz/conan-index](https://github.com/bfierz/conan-index). `ci/conan-index.ref` pins the index commit that supplies their recipe content. When `VCL_CONAN_B4Z_URL` and a read-only token are set, the recipes come from `b4z`, which must be deployed from that same ref; otherwise they come from a local clone checked out at the ref.
+* `conan.lock` is committed and picked up by `conan install`. Exact package versions come from `conanfile.py` and the lock. ConanCenter lock entries also pin recipe revisions. Index entries intentionally keep only the version: b4z and `local-recipes-index` can compute different revision IDs for the same recipe content, so `ci/conan-index.ref` is their recipe-content pin instead. `ci/update-conan-lock.sh` regenerates the lock using the index clone at `VCL_CONAN_INDEX_DIR` (or `.conan-index`) and refuses to run unless that clone is clean and its `HEAD` matches the ref.
+
+  To move the index pin, run [conan-index's **Manual Deploy** workflow](https://github.com/bfierz/conan-index/actions/workflows/deploy.yml) from the new commit for every changed recipe and version, with upload enabled. Then update `ci/conan-index.ref`, check out that commit in the index clone, and regenerate the lock. This deploy-from-the-pin step keeps b4z on the same recipe content; Conan does not verify it by comparing the remote-specific revision IDs.
 * Options are set with `-o "&:<name>=True"` (or in the profile) and select the `VCL_*` CMake options:
 
 | Conan option             | Default | CMake option             | Notes                                                       |
@@ -136,7 +138,7 @@ VCL depends on a number of external libraries. Most are resolved by Conan throug
 | cxxopts                       | MIT        | 3.3.1          | https://github.com/jarro2783/cxxopts         | `build_tools`                            |
 | Mustache                      | BSL-1.0    | 4.1            | https://github.com/kainjow/Mustache          | `build_tools`, cui                       |
 | GLEW                          | BSD/MIT    | 2.2.0          | https://github.com/nigels-com/glew           | `with_opengl`                            |
-| EGL                           |            | system / mcnopper-egl | | `with_egl`: `egl/system` on Linux, `mcnopper-egl` (conan-index) on Windows |
+| EGL                           |            | system / mcnopper-egl 1.0.19 | | `with_egl`: `egl/system` on Linux, `mcnopper-egl` (conan-index) on Windows |
 | Vulkan Headers and Loader     | Apache-2.0 | 1.4.350.0      | https://github.com/KhronosGroup/Vulkan-Headers | `with_vulkan`                          |
 | Vulkan Validation Layers      | Apache-2.0 | 1.4.350.0      | https://github.com/KhronosGroup/Vulkan-ValidationLayers | `with_vulkan_validation`    |
 | SPIRV-Cross                   | Apache-2.0 | cci.20211113   | https://github.com/KhronosGroup/SPIRV-Cross  | `with_vulkan`                            |
